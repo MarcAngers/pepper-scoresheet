@@ -1,51 +1,62 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Redirecting to Pepper Scorekeeper...</title>
+    <title>Pepper Scorekeeper</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <meta http-equiv="refresh" content="0; url='https://script.google.com/macros/s/AKfycbzOHvxq7Ayd3w8HuZiXgFeUNCOu6EpM5RINx0dNM_bt5GmN6siDl5dW8PWA0Z7prCsu/exec'" />
-    
-    <script type="text/javascript">
-        // 2. The JavaScript Redirect (Fallback)
-        // REPLACE THE URL BELOW WITH YOUR GOOGLE APPS SCRIPT URL
-        window.location.href = "https://script.google.com/macros/s/AKfycbzOHvxq7Ayd3w8HuZiXgFeUNCOu6EpM5RINx0dNM_bt5GmN6siDl5dW8PWA0Z7prCsu/exec";
-    </script>
 
+    <!--
+      Full-screen embed of the Google Apps Script web app.
+      Embedding (rather than redirecting) keeps the user on this clean custom URL and
+      hides the "This application was created by a Google Apps Script user" banner that
+      Google renders on its own top-level page. The GAS doGet sets XFrameOptionsMode
+      ALLOWALL, which is what permits this framing.
+
+      NOTE: the app stores game state / device identity in localStorage. Inside a
+      cross-origin iframe, browsers use partitioned storage keyed to this host, so it
+      persists per user — but Safari/iOS may clear script-writable storage after ~7 days
+      of inactivity. If that becomes a problem, revert this file to a plain redirect.
+    -->
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f8f9fa;
-            color: #333;
+        html, body { margin: 0; padding: 0; height: 100%; background-color: #f8f9fa; }
+        #app-frame {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        #loader {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
             text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #333;
         }
-        .loader {
+        .spinner {
             border: 4px solid #f3f3f3;
-            border-top: 4px solid #d63384; /* Matches your Red Team color */
+            border-top: 4px solid #d63384; /* Red Team color */
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 40px; height: 40px;
             animation: spin 1s linear infinite;
-            margin: 0 auto 20px auto;
+            margin: 0 auto 12px auto;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        a { color: #d63384; text-decoration: none; font-weight: bold; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
-    <div>
-        <div class="loader"></div>
+    <div id="loader">
+        <div class="spinner"></div>
         <p>Opening Pepper Scorekeeper...</p>
-        <p><small>If you are not redirected automatically, <a href="https://script.google.com/macros/s/AKfycbzOHvxq7Ayd3w8HuZiXgFeUNCOu6EpM5RINx0dNM_bt5GmN6siDl5dW8PWA0Z7prCsu/exec">click here</a>.</small></p>
     </div>
+
+    <iframe
+        id="app-frame"
+        title="Pepper Scorekeeper"
+        src="https://script.google.com/macros/s/AKfycbzOHvxq7Ayd3w8HuZiXgFeUNCOu6EpM5RINx0dNM_bt5GmN6siDl5dW8PWA0Z7prCsu/exec"
+        onload="var l=document.getElementById('loader'); if(l) l.style.display='none';">
+    </iframe>
 </body>
 </html>

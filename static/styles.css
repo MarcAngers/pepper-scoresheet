@@ -152,3 +152,62 @@
         height: 100%;
         border-radius: 6px;
       }
+
+      /* --- ANIMATIONS / JUICE --- */
+
+      /* "Taking damage" red flash overlay (fires on a scuppled bid) */
+      #damage-flash {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 2000;
+        background: radial-gradient(circle, rgba(220,53,69,0) 45%, rgba(220,53,69,0.85) 100%);
+      }
+      #damage-flash.active { animation: damage-flash 0.5s ease-out; }
+      @keyframes damage-flash {
+        0%   { opacity: 0; }
+        15%  { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      /* Screen shake that pairs with the damage flash */
+      .shake { animation: shake-x 0.5s; }
+      @keyframes shake-x {
+        0%, 100% { transform: translateX(0); }
+        15% { transform: translateX(-10px); }
+        30% { transform: translateX(9px); }
+        45% { transform: translateX(-7px); }
+        60% { transform: translateX(5px); }
+        75% { transform: translateX(-3px); }
+      }
+
+      /* End-of-game winner banner over the scoreboard.
+         pointer-events:none so the Upload button underneath stays clickable. */
+      #win-banner {
+        position: fixed;
+        top: 95px;
+        left: 0;
+        right: 0;
+        z-index: 1900;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+        padding: 0 12px;
+      }
+      #win-banner-text {
+        font-size: clamp(1.8rem, 8vw, 3.4rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-align: center;
+        padding: 12px 26px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.92);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        animation: win-pop 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      }
+      @keyframes win-pop {
+        0%   { transform: scale(0.3); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }

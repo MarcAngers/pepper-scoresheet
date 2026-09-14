@@ -1,25 +1,48 @@
 const STORAGE_KEY = 'pepper_game_v1';
+      const IDENTITY_KEY = 'pepper_identity_v1'; // this device's player name
+      const COPLAY_KEY = 'pepper_coplay_v1';     // cached co-play stats for current identity
       let allPlayers = [];
       let teamLeft = []; // Red
       let teamRight = []; // Black
-      let editingSide = ''; 
+      let editingSide = '';
       let rowCount = 0;
       let gameLocked = false;
       let savedGameData = null; // Holds parsed local storage
-      
+      let savedGamePending = false; // a resume prompt is/was shown this load
+
+      let currentUser = null;  // identity for this device (a player name)
+      let coPlayStats = {};    // { name: { games, lastPlayed } } for currentUser
+
       let currentRowId = null;
-      let currentScoringType = ''; 
-      
+      let currentScoringType = '';
+
+      let isRestoring = false;   // true while replaying a saved game (suppresses effects)
+      let gameWasOver = false;   // tracks the not-over -> over transition for the celebration
+
+      // The google.script.run bridge only exists when served by Google Apps Script.
+      // Guard every call so the UI still works (alphabetical, no identity sync) in
+      // local preview or before the backend is deployed.
+      function gasAvailable() {
+        return typeof google !== 'undefined' && google.script && google.script.run;
+      }
+
       $(document).ready(function() {
         document.getElementById('game-date').valueAsDate = new Date();
         updateDateDisplay();
-        
-        google.script.run.withSuccessHandler(function(players) {
-          allPlayers = players;
-        }).getPlayersFromSheet();
+
+        // CHECK FOR SAVED GAME first so onPlayersLoaded knows whether a resume
+        // prompt is already up (avoids stacking the identity prompt on top of it).
+        checkForSavedGame();
+
+        if (gasAvailable()) {
+          google.script.run.withSuccessHandler(function(players) {
+            allPlayers = players || [];
+            onPlayersLoaded();
+          }).getPlayersFromSheet();
+        }
 
         $('#game-date').on('change', updateDateDisplay);
-        
+
         $('#btn-start-game').click(function() {
           if(!validateTeams()) return;
           // Starting a NEW game means we should clear old storage
@@ -31,9 +54,132 @@ const STORAGE_KEY = 'pepper_game_v1';
 
         $('#btn-unlock-config').click(unlockConfig);
 
-        // CHECK FOR SAVED GAME
-        checkForSavedGame();
+        // Search inputs (static elements inside the modals).
+        $('#player-search').on('input', function() { filterPlayerList($(this).val()); });
+        $('#identity-search').on('input', function() { renderIdentityList($(this).val()); });
+        // Identity list is rebuilt on filter, so use delegated click handling.
+        $('#identity-list').on('click', '.identity-option', function() {
+          selectIdentity($(this).attr('data-name'));
+        });
       });
+
+      // --- IDENTITY ("who am I" on this device) ---
+      function onPlayersLoaded() {
+        const stored = localStorage.getItem(IDENTITY_KEY);
+        // Drop a stale identity (player renamed/removed in the sheet).
+        currentUser = (stored && allPlayers.includes(stored)) ? stored : null;
+        if (stored && !currentUser) localStorage.removeItem(IDENTITY_KEY);
+
+        updateIdentityDisplay();
+
+        if (currentUser) {
+          fetchCoPlayStats(currentUser);
+          prefillIdentityIntoGame();
+        } else if (allPlayers.length && !savedGamePending) {
+          // First launch with no identity and nothing to resume: offer to set it.
+          openIdentityModal();
+        }
+      }
+
+      function updateIdentityDisplay() {
+        $('#identity-label').text(currentUser ? ('You: ' + currentUser) : 'Set who you are');
+      }
+
+      function openIdentityModal() {
+        $('#identity-search').val('');
+        renderIdentityList('');
+        new bootstrap.Modal('#identityModal').show();
+      }
+
+      function renderIdentityList(filter) {
+        const f = (filter || '').toLowerCase();
+        const list = $('#identity-list').empty();
+        allPlayers
+          .filter(p => p.toLowerCase().includes(f))
+          .forEach(p => {
+            const safe = escapeHtml(p);
+            const active = (p === currentUser) ? ' active' : '';
+            list.append(
+              `<button type="button" class="list-group-item list-group-item-action identity-option${active}" data-name="${safe}">${safe}</button>`
+            );
+          });
+      }
+
+      function selectIdentity(name) {
+        currentUser = name;
+        localStorage.setItem(IDENTITY_KEY, name);
+        updateIdentityDisplay();
+        const modal = bootstrap.Modal.getInstance('#identityModal');
+        if (modal) modal.hide();
+        fetchCoPlayStats(name);
+        prefillIdentityIntoGame();
+      }
+
+      // Drop "me" into Team Red by default when starting fresh. Skipped once the game
+      // is locked (started/resumed) or the user has already picked anyone.
+      function prefillIdentityIntoGame() {
+        if (!currentUser || gameLocked) return;
+        if (teamLeft.length > 0 || teamRight.length > 0) return;
+        teamLeft = [currentUser];
+        $('#display-names-left').text(teamLeft.join(', '));
+        $('#label-team-left').text(teamLeft.join('/'));
+        validateTeams();
+      }
+
+      // --- CO-PLAY STATS (frequency + recency, for sorting the player list) ---
+      function fetchCoPlayStats(me) {
+        // Show cached order instantly, then revalidate in the background.
+        const cached = readCoPlayCache(me);
+        if (cached) coPlayStats = cached.stats || {};
+
+        if (!gasAvailable()) return;
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (!res) return;
+            coPlayStats = res.stats || {};
+            writeCoPlayCache(me, res);
+          })
+          .withFailureHandler(function() { /* keep cached/empty order; degrade gracefully */ })
+          .getCoPlayStats(me);
+      }
+
+      function readCoPlayCache(me) {
+        try {
+          const raw = localStorage.getItem(COPLAY_KEY);
+          if (!raw) return null;
+          const obj = JSON.parse(raw);
+          return (obj && obj.me === me) ? obj : null;
+        } catch (e) { return null; }
+      }
+
+      function writeCoPlayCache(me, res) {
+        localStorage.setItem(COPLAY_KEY, JSON.stringify({
+          me: me, gameCount: res.gameCount, stats: res.stats
+        }));
+      }
+
+      // Most-frequent co-players first, recency as tiebreaker, then alphabetical.
+      // Players never played with (no stats) fall to the bottom but stay in the list.
+      function sortByCoPlay(names) {
+        return names.slice().sort((a, b) => {
+          const sa = coPlayStats[a], sb = coPlayStats[b];
+          const ga = sa ? sa.games : 0;
+          const gb = sb ? sb.games : 0;
+          if (gb !== ga) return gb - ga;
+          const la = (sa && sa.lastPlayed) ? sa.lastPlayed : '';
+          const lb = (sb && sb.lastPlayed) ? sb.lastPlayed : '';
+          if (la !== lb) return lb > la ? 1 : -1; // later ISO date first
+          return a.localeCompare(b);
+        });
+      }
+
+      function filterPlayerList(query) {
+        const f = (query || '').toLowerCase();
+        $('#player-checkbox-list .player-option').each(function() {
+          const name = ($(this).attr('data-name') || '').toLowerCase();
+          $(this).toggleClass('d-none', !!f && !name.includes(f));
+        });
+      }
 
       function updateDateDisplay() {
         const dateVal = new Date($('#game-date').val());
@@ -48,6 +194,7 @@ const STORAGE_KEY = 'pepper_game_v1';
                 savedGameData = JSON.parse(raw);
                 if (savedGameData && savedGameData.rows && savedGameData.rows.length > 0) {
                     $('#resume-date').text(savedGameData.date || 'Unknown Date');
+                    savedGamePending = true;
                     new bootstrap.Modal('#resumeModal').show();
                 }
             } catch (e) {
@@ -74,6 +221,9 @@ const STORAGE_KEY = 'pepper_game_v1';
         $('#label-team-right').text(teamRight.length > 0 ? teamRight.join('/') : 'Black');
         
         lockConfig();
+
+        // Suppress all result/celebration effects while replaying the saved rows.
+        isRestoring = true;
 
         // Restore Rows
         savedGameData.rows.forEach(r => {
@@ -103,7 +253,8 @@ const STORAGE_KEY = 'pepper_game_v1';
         
         // Final recalc to ensure all texts/badges are correct
         recalcDealers(); // Re-run dealer text/dropdown logic
-        updateAllScores();
+        updateAllScores(); // sets gameWasOver correctly for a resumed, already-won game
+        isRestoring = false;
       }
 
       function clearSaveAndReset() {
@@ -136,23 +287,39 @@ const STORAGE_KEY = 'pepper_game_v1';
       }
 
       // --- PLAYER & CONFIG LOGIC ---
+      // Player names come from user input / the sheet and get injected into HTML
+      // template strings below, so escape them to avoid broken markup or injection.
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function openPlayerModal(side) {
         if(gameLocked) return;
         editingSide = side;
         const currentSelection = (side === 'left') ? teamLeft : teamRight;
         const otherSelection = (side === 'left') ? teamRight : teamLeft;
         const list = $('#player-checkbox-list').empty();
-        
-        allPlayers.forEach(p => {
-          if(otherSelection.includes(p)) return;
+
+        // Order by how often the current user has played with each person.
+        const available = allPlayers.filter(p => !otherSelection.includes(p));
+        sortByCoPlay(available).forEach(p => {
           const isChecked = currentSelection.includes(p) ? 'checked' : '';
+          const safe = escapeHtml(p);
           list.append(`
-            <label class="list-group-item">
-              <input class="form-check-input me-1" type="checkbox" value="${p}" ${isChecked}>
-              ${p}
+            <label class="list-group-item player-option" data-name="${safe}">
+              <input class="form-check-input me-1" type="checkbox" value="${safe}" ${isChecked}>
+              ${safe}
             </label>
           `);
         });
+
+        $('#player-search').val('');
+        filterPlayerList('');
         new bootstrap.Modal('#playerModal').show();
       }
 
@@ -160,14 +327,16 @@ const STORAGE_KEY = 'pepper_game_v1';
         const name = $('#new-player-name').val().trim();
         if(name && !allPlayers.includes(name)) {
           allPlayers.push(name);
-          google.script.run.addNewPlayerToSheet(name); 
+          if (gasAvailable()) google.script.run.addNewPlayerToSheet(name);
+          const safe = escapeHtml(name);
           $('#player-checkbox-list').prepend(`
-            <label class="list-group-item">
-              <input class="form-check-input me-1" type="checkbox" value="${name}" checked>
-              ${name}
+            <label class="list-group-item player-option" data-name="${safe}">
+              <input class="form-check-input me-1" type="checkbox" value="${safe}" checked>
+              ${safe}
             </label>
           `);
           $('#new-player-name').val('');
+          filterPlayerList($('#player-search').val());
         }
       }
 
@@ -215,8 +384,10 @@ const STORAGE_KEY = 'pepper_game_v1';
 
         rowCount++;
         const rowId = `row-${rowCount}`;
-        const bidderOptions = [...teamLeft, ...teamRight].map(n => `<option value="${n}">${n}</option>`).join('');
-        
+        const bidderOptions = [...teamLeft, ...teamRight].map(n => { const s = escapeHtml(n); return `<option value="${s}">${s}</option>`; }).join('');
+        // A bid of 2 is only allowed in 6-player games.
+        const twoBidOption = (teamLeft.length === 3) ? `<option value="2">2</option>` : '';
+
         const html = `
           <div class="game-row" id="${rowId}" onclick="editRow('${rowId}')">
             <span class="bid-indicator-badge badge-red d-none">Red Team Bid</span>
@@ -234,6 +405,7 @@ const STORAGE_KEY = 'pepper_game_v1';
                 <label class="small text-muted d-block">Bid</label>
                 <select class="form-select form-select-sm bid-val" onchange="updateRowVisuals('${rowId}'); saveState();">
                   <option value="" selected disabled>-</option>
+                  ${twoBidOption}
                   <option value="3">3</option>
                   <option value="4">4</option>
                   <option value="5">5</option>
@@ -361,7 +533,8 @@ const STORAGE_KEY = 'pepper_game_v1';
                 select.append('<option value="" disabled selected>?</option>');
                 
                 allowedPlayers.forEach(p => {
-                    select.append(`<option value="${p}">${p}</option>`);
+                    const s = escapeHtml(p);
+                    select.append(`<option value="${s}">${s}</option>`);
                 });
                 
                 if (savedVal && allowedPlayers.includes(savedVal)) {
@@ -517,7 +690,19 @@ const STORAGE_KEY = 'pepper_game_v1';
         row.find('.bid-suit-text').html(suitText).removeClass('d-none');
         
         row.find('.bid-player').addClass('d-none');
-        row.find('.bid-player-text').html(player).removeClass('d-none');
+        row.find('.bid-player-text').text(player).removeClass('d-none');
+
+        // Result effects (skipped while replaying a saved game).
+        if (!isRestoring) {
+          const isRed = teamLeft.includes(player);
+          if (currentScoringType === 'made' && bidVal === 'Small Pepper') {
+            smallPepperConfetti(isRed);
+          } else if (currentScoringType === 'made' && bidVal === 'Big Pepper') {
+            bigPepperConfetti(isRed);
+          } else if (currentScoringType === 'set') {
+            triggerDamageFx(); // failed bid = "take damage"
+          }
+        }
 
         updateAllScores();
         saveState(); // Save state (row finalized)
@@ -595,17 +780,96 @@ const STORAGE_KEY = 'pepper_game_v1';
 
         if ((redTotal >= 50 && redTeamHadAgency) || (blackTotal >= 50 && blackTeamHadAgency)) {
             gameIsOver = true;
-            if (redTeamHadAgency) $('#score-left').addClass('winner-circle');
+            const isRedWinner = redTeamHadAgency; // when over, the agency team is the one >= 50
+            if (isRedWinner) $('#score-left').addClass('winner-circle');
             else if (blackTeamHadAgency) $('#score-right').addClass('winner-circle');
-            
+
             $('#finish-game-area').removeClass('d-none');
+
+            // Celebrate only on the transition into a win, and never during a resume replay.
+            if (!gameWasOver && !isRestoring) {
+                celebrateWin(isRedWinner);
+                showWinBanner(isRedWinner);
+            }
+            gameWasOver = true;
         } else {
+             if (gameWasOver) hideWinBanner(); // an edit undid the win
+             gameWasOver = false;
              addGameRow();
         }
       }
 
+      // --- ANIMATIONS / JUICE ---
+      // Confetti/celebration effects. All confetti is guarded so a missing CDN (offline)
+      // simply skips it; the CSS shake/flash still work without any library.
+      function teamConfettiColors(isRed) {
+        return isRed
+          ? ['#d63384', '#f78fb3', '#ffd700']  // Red team + gold
+          : ['#212529', '#6c757d', '#ffd700']; // Black team + gold
+      }
+
+      function fireConfetti(opts) {
+        if (typeof confetti === 'function') confetti(opts);
+      }
+
+      function smallPepperConfetti(isRed) {
+        fireConfetti({ particleCount: 70, spread: 60, startVelocity: 35, origin: { y: 0.7 }, colors: teamConfettiColors(isRed) });
+      }
+
+      function bigPepperConfetti(isRed) {
+        const colors = teamConfettiColors(isRed);
+        fireConfetti({ particleCount: 150, spread: 110, startVelocity: 45, origin: { y: 0.65 }, colors });
+        setTimeout(function() { fireConfetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: 0.8 }, colors }); }, 150);
+        setTimeout(function() { fireConfetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: 0.8 }, colors }); }, 150);
+      }
+
+      function celebrateWin(isRed) {
+        const colors = teamConfettiColors(isRed);
+        fireConfetti({ particleCount: 180, spread: 130, startVelocity: 45, origin: { y: 0.45 }, colors });
+        if (typeof confetti !== 'function') return;
+        const end = Date.now() + 1500; // ~1.5s of streamers from both sides
+        (function frame() {
+          confetti({ particleCount: 6, angle: 60, spread: 65, origin: { x: 0 }, colors });
+          confetti({ particleCount: 6, angle: 120, spread: 65, origin: { x: 1 }, colors });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      }
+
+      // Retrigger a CSS animation by removing the class, forcing reflow, re-adding it.
+      function replayAnimation(el, className) {
+        if (!el) return;
+        el.classList.remove(className);
+        void el.offsetWidth;
+        el.classList.add(className);
+      }
+
+      function triggerDamageFx() {
+        replayAnimation(document.getElementById('damage-flash'), 'active');
+        replayAnimation(document.getElementById('sticky-header'), 'shake');
+      }
+
+      function showWinBanner(isRed) {
+        const teamName = isRed
+          ? (teamLeft.length ? teamLeft.join(' / ') : 'Red')
+          : (teamRight.length ? teamRight.join(' / ') : 'Black');
+        const text = $('#win-banner-text');
+        text.text('🏆 ' + teamName + ' win!');
+        text.css('color', isRed ? '#d63384' : '#212529');
+        // Going from d-none (hidden) to shown restarts the CSS win-pop animation.
+        $('#win-banner').removeClass('d-none');
+        // Dismiss on the next click anywhere (a mistaken win, or going back to edit).
+        // Deferred so the very click that ended the game doesn't instantly dismiss it.
+        setTimeout(function() {
+          document.addEventListener('click', hideWinBanner, { once: true });
+        }, 0);
+      }
+
+      function hideWinBanner() {
+        $('#win-banner').addClass('d-none');
+      }
+
       function uploadGameData() {
-        gameHistory = [];
+        const gameHistory = [];
         $('.game-row').each(function() {
             const row = $(this);
             const resType = row.find('.res-type').val();
@@ -641,10 +905,20 @@ const STORAGE_KEY = 'pepper_game_v1';
           history: gameHistory
         };
         
-        google.script.run.withSuccessHandler(function(res) {
-          alert(res);
-          btn.text('Uploaded!');
-          // Clear save on success
-          localStorage.removeItem(STORAGE_KEY);
-        }).saveGameData(JSON.stringify(finalData));
+        google.script.run
+          .withSuccessHandler(function(res) {
+            // Branded in-page modal instead of a native alert(), which would stamp
+            // the long GAS sandbox URL on the dialog and alarm users.
+            $('#upload-result-text').text(res);
+            new bootstrap.Modal('#uploadResultModal').show();
+            btn.text('Uploaded!');
+            // Clear save on success
+            localStorage.removeItem(STORAGE_KEY);
+          })
+          .withFailureHandler(function(err) {
+            $('#upload-result-text').text('Upload failed — please try again. (' + (err && err.message ? err.message : err) + ')');
+            new bootstrap.Modal('#uploadResultModal').show();
+            btn.prop('disabled', false).text('Upload Game Result');
+          })
+          .saveGameData(JSON.stringify(finalData));
       }

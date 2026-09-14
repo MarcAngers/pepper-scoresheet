@@ -66,6 +66,12 @@
             <i class="fas fa-chart-bar me-1"></i> View Stats & Leaderboard
           </a>
         </div>
+
+        <div class="text-center mt-1">
+          <button id="btn-identity" class="btn btn-link text-decoration-none text-muted btn-sm" onclick="openIdentityModal()">
+            <i class="fas fa-user me-1"></i> <span id="identity-label">Set who you are</span>
+          </button>
+        </div>
       </div>
 
       <div id="game-rows-container" class="mt-4"></div>
@@ -86,11 +92,12 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <div class="input-group mb-3">
+            <input type="text" id="player-search" class="form-control mb-2" placeholder="Search names...">
+            <div id="player-checkbox-list" class="list-group" style="max-height: 200px; overflow-y: auto;"></div>
+            <div class="input-group mt-3">
               <input type="text" id="new-player-name" class="form-control" placeholder="Add new name...">
               <button class="btn btn-outline-secondary" onclick="addNewPlayer()">Add</button>
             </div>
-            <div id="player-checkbox-list" class="list-group" style="max-height: 200px; overflow-y: auto;"></div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-primary" onclick="savePlayerSelection()">Done</button>
@@ -131,7 +138,48 @@
       </div>
     </div>
 
+    <div class="modal fade" id="identityModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Who are you?</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-muted">Pick your name so this device remembers you and suggests the people you play with most. You can change or skip this anytime.</p>
+            <input type="text" id="identity-search" class="form-control mb-3" placeholder="Search names...">
+            <div id="identity-list" class="list-group" style="max-height: 240px; overflow-y: auto;"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Skip for now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="uploadResultModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">🌶️ Pepper Scorekeeper</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body text-center">
+            <p id="upload-result-text" class="mb-0"></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-screen overlays for game "juice". pointer-events:none so they never block taps. -->
+    <div id="damage-flash"></div>
+    <div id="win-banner" class="d-none"><div id="win-banner-text"></div></div>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
   </body>

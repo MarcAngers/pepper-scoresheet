@@ -69,31 +69,88 @@ function getPlayersFromSheet() {
 }
 
 function addNewPlayerToSheet(name) {
+  const clean = String(name || '').trim();
+  if (!clean) return false;
+
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName('players');
   if (!sheet) {
     sheet = ss.insertSheet('players');
     sheet.appendRow(['Player Names']);
   }
-  sheet.appendRow([name]);
+
+  // Guard against duplicates here too: the client UI checks before calling, but this
+  // function is also reachable directly via google.script.run and the doGet API.
+  const existing = sheet.getDataRange().getValues().slice(1).flat().filter(String);
+  if (existing.includes(clean)) return false;
+
+  sheet.appendRow([clean]);
   return true;
+}
+
+// Co-play frequency for `me`: how many games `me` shared a table with each other
+// player (partners AND opponents), plus the most recent shared-game date (used as a
+// tiebreaker on the client). Shape: { stats: { name: { games, lastPlayed } }, gameCount }.
+// `gameCount` is a cheap cache-validation token — any new game changes it.
+function getCoPlayStats(me) {
+  const empty = { stats: {}, gameCount: 0 };
+  if (!me) return empty;
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('GameHistory');
+  if (!sheet) return empty;
+
+  const rows = sheet.getDataRange().getValues().slice(1); // skip header row
+  const stats = {};
+
+  rows.forEach(function(r) {
+    const rawJson = r[4]; // JSON Data column
+    if (!rawJson) return;
+
+    let game;
+    try { game = JSON.parse(rawJson); } catch (e) { return; }
+    if (!game || !game.teams) return;
+
+    const players = [].concat(game.teams.red || [], game.teams.black || []);
+    if (players.indexOf(me) === -1) return;
+
+    const date = game.date || ''; // ISO "YYYY-MM-DD" string; lexicographically sortable
+    players.forEach(function(p) {
+      if (p === me) return;
+      if (!stats[p]) stats[p] = { games: 0, lastPlayed: '' };
+      stats[p].games++;
+      if (date > stats[p].lastPlayed) stats[p].lastPlayed = date;
+    });
+  });
+
+  return { stats: stats, gameCount: rows.length };
 }
 
 // --- DATA PROCESSING ENGINE ---
 
 function saveGameData(jsonString) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
   const gameData = JSON.parse(jsonString);
-  
-  // 1. ARCHIVE: Save Raw Data to GameHistory
-  updateGameHistory(ss, gameData, jsonString);
-  
-  // 2. STATS: Update Master Player Stats
-  updateMasterStats(ss, gameData);
-  
-  // 3. RELATIONSHIPS: Update Partner/Opponent Stats
-  updateRelationships(ss, gameData);
-  
+
+  // Serialize writes: each update reads an entire sheet, mutates it in memory, and
+  // writes it back. Without a lock, two concurrent uploads (web UI + Pepper Online
+  // doPost) can read the same snapshot and clobber each other's stats.
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000); // wait up to 30s for any in-progress save to finish
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // 1. ARCHIVE: Save Raw Data to GameHistory
+    updateGameHistory(ss, gameData, jsonString);
+
+    // 2. STATS: Update Master Player Stats
+    updateMasterStats(ss, gameData);
+
+    // 3. RELATIONSHIPS: Update Partner/Opponent Stats
+    updateRelationships(ss, gameData);
+  } finally {
+    lock.releaseLock();
+  }
+
   return "Game Saved & Stats Updated!";
 }
 
@@ -204,8 +261,8 @@ function updateMasterStats(ss, data) {
           if (round.result === 'made') row[12]++;
         }
 
-        // Ladies (Bid 8 + Suit Ladies)
-        if (val === "8" && suit === "Ladies") {
+        // Ladies (any bid with Ladies suit; client only allows this on bids >= 7)
+        if (suit === "Ladies") {
           row[13]++;
         }
 
@@ -216,7 +273,8 @@ function updateMasterStats(ss, data) {
 
         // --- RISK CALCULATION ---
         let risk = 0;
-        if (val === "3" || val === "4") risk = 10;
+        if (val === "2") risk = 5; // 6-player games only
+        else if (val === "3" || val === "4") risk = 10;
         else if (val === "5") risk = 25;
         else if (val === "6") risk = 50;
         else if (val === "7") risk = 75;
@@ -246,12 +304,17 @@ function updateMasterStats(ss, data) {
     // Risk Tolerance (Total Risk / Bids Taken)
     if (row[6] > 0) row[10] = Math.round(row[16] / row[6]);
     
-    // Favorite Suit (Find max of cols 17-22)
-    const suits = {
-      "Spades": row[17], "Hearts": row[18], "Diamonds": row[19], 
-      "Clubs": row[20], "NT": row[21], "Ladies": row[22]
-    };
-    row[15] = Object.keys(suits).reduce((a, b) => suits[a] > suits[b] ? a : b);
+    // Favorite Suit (Find max of cols 17-22). Only meaningful once the player has
+    // actually taken a bid; otherwise leave blank instead of defaulting to a suit.
+    if (row[6] > 0) {
+      const suits = {
+        "Spades": row[17], "Hearts": row[18], "Diamonds": row[19],
+        "Clubs": row[20], "NT": row[21], "Ladies": row[22]
+      };
+      row[15] = Object.keys(suits).reduce((a, b) => suits[b] > suits[a] ? b : a);
+    } else {
+      row[15] = "";
+    }
 
   });
 
