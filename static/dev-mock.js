@@ -49,6 +49,25 @@ if (typeof google === 'undefined') {
           if (SAMPLE_PLAYERS.indexOf(name) === -1) SAMPLE_PLAYERS.push(name);
           setTimeout(function () { cb(true); }, 50);
         },
+        // Stats dashboard feed. The Flask preview serves the real archive from the
+        // "db snapshot" CSVs, so the dashboard previews against production numbers.
+        getStatsData: function (knownCount) {
+          var cb = onSuccess, fail = onFailure;
+          fetch('/dev-data/stats.json')
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (knownCount && Number(knownCount) === data.gameCount) {
+                cb({ unchanged: true, gameCount: data.gameCount });
+              } else {
+                cb(data);
+              }
+            })
+            .catch(fail);
+        },
+        getWebAppUrl: function () {
+          var cb = onSuccess;
+          setTimeout(function () { cb('/dev'); }, 10);
+        },
         saveGameData: function (jsonString) {
           var cb = onSuccess;
           console.log('[dev-mock] saveGameData payload:', jsonString);

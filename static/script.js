@@ -11,6 +11,7 @@ const STORAGE_KEY = 'pepper_game_v1';
       let savedGamePending = false; // a resume prompt is/was shown this load
 
       let currentUser = null;  // identity for this device (a player name)
+      let webAppUrl = null;    // this deployment URL, for the stats dashboard link
       let coPlayStats = {};    // { name: { games, lastPlayed } } for currentUser
 
       let currentRowId = null;
@@ -40,6 +41,8 @@ const STORAGE_KEY = 'pepper_game_v1';
             onPlayersLoaded();
           }).getPlayersFromSheet();
         }
+
+        updateStatsLink();
 
         $('#game-date').on('change', updateDateDisplay);
 
@@ -71,6 +74,7 @@ const STORAGE_KEY = 'pepper_game_v1';
         if (stored && !currentUser) localStorage.removeItem(IDENTITY_KEY);
 
         updateIdentityDisplay();
+        updateStatsLink();
 
         if (currentUser) {
           fetchCoPlayStats(currentUser);
@@ -79,6 +83,29 @@ const STORAGE_KEY = 'pepper_game_v1';
           // First launch with no identity and nothing to resume: offer to set it.
           openIdentityModal();
         }
+      }
+
+      // The stats dashboard is a second page of the same web app (?page=stats). The
+      // UI runs in a sandboxed iframe and cannot read the deployment URL off
+      // window.location, so the backend hands it over. `me` rides along in the query
+      // string because that page may not share this one localStorage origin.
+      function updateStatsLink() {
+        if (!gasAvailable()) {
+          $('#link-stats').attr('href', '/dev/stats' + (currentUser ? '?me=' + encodeURIComponent(currentUser) : ''));
+          return;
+        }
+        if (webAppUrl) { applyStatsLink(); return; }
+        google.script.run.withSuccessHandler(function(url) {
+          webAppUrl = url;
+          applyStatsLink();
+        }).getWebAppUrl();
+      }
+
+      function applyStatsLink() {
+        if (!webAppUrl) return;
+        const sep = webAppUrl.indexOf('?') === -1 ? '?' : '&';
+        const me = currentUser ? '&me=' + encodeURIComponent(currentUser) : '';
+        $('#link-stats').attr('href', webAppUrl + sep + 'page=stats' + me);
       }
 
       function updateIdentityDisplay() {
@@ -109,6 +136,7 @@ const STORAGE_KEY = 'pepper_game_v1';
         currentUser = name;
         localStorage.setItem(IDENTITY_KEY, name);
         updateIdentityDisplay();
+        updateStatsLink();
         const modal = bootstrap.Modal.getInstance('#identityModal');
         if (modal) modal.hide();
         fetchCoPlayStats(name);

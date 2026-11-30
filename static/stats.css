@@ -1,0 +1,393 @@
+/* Pepper stats dashboard styling.
+   Inlined into the single `stats.html` in the GAS project at deploy time, the same
+   way styles.css is inlined into index.html.
+
+   Colour roles are declared once here so every mark is written against a role.
+   The data colours are deliberately few: ONE accent hue carries every magnitude
+   bar, meter and sparkline, the team colours carry team identity (always beside a
+   text label), and the status pair appears only where a glyph or letter repeats
+   the meaning — made/set is never encoded as green-vs-red alone, since that pair
+   is near-indistinguishable under deuteranopia.
+
+   The app is light-only, so this page is too; a dark theme would be a second
+   block of these same roles rather than an automatic flip. */
+:root {
+  --page:        #f8f9fa;  /* matches the scorekeeper body */
+  --surface:     #ffffff;
+  --ink:         #0b0b0b;
+  --ink-2:       #52514e;
+  --ink-muted:   #898781;
+  --hairline:    #e1e0d9;
+  --axis:        #c3c2b7;
+
+  --accent:      #2a78d6;  /* 4.42:1 on the card surface */
+  --accent-track:#b7d3f6;  /* lighter step of the same ramp */
+  --good:        #006300;  /* success text */
+  --good-wash:   rgba(12,163,12,0.14);
+  --bad:         #d03b3b;
+  --bad-wash:    rgba(208,59,59,0.13);
+
+  --team-red:    #d63384;  /* same two the scorekeeper uses */
+  --team-black:  #212529;
+
+  /* Quality bands for a rate: 0-40 / 40-60 / 60-80 / 80+. Validated as a 4-slot
+     palette against this surface — worst CVD separation 8.8 (deutan), worst
+     normal-vision pair 18.0, all four at or above 3:1 on the surface. The red
+     and the green sit at opposite ends on purpose, which is only safe because
+     the colour is redundant here: the fill length already encodes the value and
+     the percentage is printed beside every meter, so nothing is carried by hue
+     alone. Keep that true of any new use. */
+  --lvl-poor:       #cc3333;
+  --lvl-poor-track: #f4d7d7;
+  --lvl-low:        #bf8500;
+  --lvl-low-track:  #efe0b8;
+  --lvl-mid:        #2a78d6;  /* the accent, so 60-80% looks like the old default */
+  --lvl-mid-track:  #b7d3f6;
+  --lvl-high:       #0f7f5b;  /* leans teal, which is what buys it daylight from the red */
+  --lvl-high-track: #c5e3d7;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  padding-bottom: 60px;
+  overflow-x: hidden;
+}
+
+/* --- HEADER / TABS --- */
+.stats-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 0;
+}
+.stats-title { font-size: 1rem; font-weight: 700; margin: 0; white-space: nowrap; }
+.tab-row { display: flex; gap: 6px; }
+.tab-btn {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap; /* a pill that wraps to two lines is not a pill */
+}
+.tab-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.back-link { color: var(--ink-muted); font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
+.back-link:hover { color: var(--ink); }
+
+/* --- PLAYER SWITCH --- */
+.player-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+#btn-pick-player {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#btn-pick-player .switch-hint { font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; }
+#player-name { font-size: 1.1rem; }
+
+/* --- PANELS --- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.panel-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.sub-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 18px 0 8px;
+}
+.panel-foot { font-size: 0.75rem; color: var(--ink-muted); margin: 12px 0 0; }
+.empty-note { font-size: 0.82rem; color: var(--ink-muted); margin: 0; }
+
+/* --- FIGURES --- */
+.hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.hero { min-width: 120px; }
+.hero-value {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  /* proportional figures on purpose: tabular-nums reads loose at this size */
+}
+.hero-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+.tile-row { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
+.tile {
+  flex: 1 1 130px;
+  min-width: 130px;
+  border-left: 2px solid var(--hairline);
+  padding-left: 10px;
+}
+.tile-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.tile-value { font-size: 1.35rem; font-weight: 600; line-height: 1.2; margin-top: 2px; }
+.tile-sub { font-size: 0.72rem; color: var(--ink-muted); }
+
+/* --- MARKS --- */
+.meter {
+  height: 8px;
+  background: var(--accent-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.meter-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+/* Banded rates. The track is tinted to match its fill so a red meter does not
+   sit in a blue trough. */
+.meter.lvl-poor { background: var(--lvl-poor-track); }
+.meter.lvl-poor .meter-fill { background: var(--lvl-poor); }
+.meter.lvl-low { background: var(--lvl-low-track); }
+.meter.lvl-low .meter-fill { background: var(--lvl-low); }
+.meter.lvl-mid { background: var(--lvl-mid-track); }
+.meter.lvl-mid .meter-fill { background: var(--lvl-mid); }
+.meter.lvl-high { background: var(--lvl-high-track); }
+.meter.lvl-high .meter-fill { background: var(--lvl-high); }
+
+/* Leaderboard bars take the band colour but keep the trackless look. */
+.barline.lvl-poor .barline-fill { background: var(--lvl-poor); }
+.barline.lvl-low .barline-fill { background: var(--lvl-low); }
+.barline.lvl-mid .barline-fill { background: var(--lvl-mid); }
+.barline.lvl-high .barline-fill { background: var(--lvl-high); }
+
+.barline { height: 10px; }
+.barline-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0; /* rounded data end, square at the baseline */
+  min-width: 2px;
+}
+
+.chart { width: 100%; height: auto; display: block; }
+.col { fill: var(--accent); }
+.axis-line { stroke: var(--axis); stroke-width: 1; }
+/* Gridlines stay well behind the columns — present enough to read a value off,
+   never competing with the data. */
+.grid-line { stroke: var(--hairline); stroke-width: 1; }
+.axis-text { fill: var(--ink-muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.mark-text { fill: var(--ink-2); font-size: 11px; font-weight: 600; }
+.spark-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.spark-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+
+/* Tall segmented bar: one whole split in two, 2px surface gap, share inside. */
+.segbar { display: flex; gap: 2px; height: 28px; }
+.segbar-part {
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.segbar-text { color: #fff; font-size: 0.78rem; font-weight: 700; }
+.seg-red { background: var(--team-red); }
+.seg-black { background: var(--team-black); }
+.segbar-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.legend-item { font-size: 0.78rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* --- FORM DOTS (letter carries the result, not just the colour) --- */
+.form-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.dot-win { background: var(--good-wash); color: var(--good); }
+.dot-loss { background: var(--bad-wash); color: var(--bad); }
+
+/* --- TABLES (each one doubles as the table view of its bars) --- */
+.table.breakdown, .table.people, .table.board { font-size: 0.85rem; }
+.table.breakdown th, .table.people th, .table.board th { font-weight: 600; }
+.table.breakdown thead th, .table.people thead th, .table.board thead th {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  border-bottom-color: var(--hairline);
+}
+.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table .num-text { font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.table .meter-col { width: 30%; min-width: 92px; }
+.table .meter-col .num-text { display: inline-block; margin-top: 3px; }
+/* The share bar is scaled against the total, so most rows are short by design —
+   it needs room to stay readable at a few percent. */
+.table .share-col { width: 34%; min-width: 96px; }
+.table .share-col .num-text { display: inline-block; margin-top: 3px; }
+.table .rank { width: 2.2rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.board-sub { display: block; font-size: 0.7rem; color: var(--ink-muted); font-weight: 500; }
+.board tr.is-me { background: #eef5fd; }
+.board-controls { margin-bottom: 10px; max-width: 260px; }
+
+.suit-glyph { font-size: 1rem; line-height: 1; }
+.suit-red { color: var(--team-red); }
+
+.rookie-tag, .thin-tag, .you-tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--hairline);
+  color: var(--ink-2);
+  vertical-align: middle;
+}
+.you-tag { background: var(--accent); color: #fff; }
+
+/* --- PEOPLE --- */
+.person-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.person {
+  flex: 1 1 150px;
+  min-width: 150px;
+  border-left: 2px solid var(--hairline);
+  padding-left: 10px;
+}
+.person-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.person-name { display: block; font-size: 1.05rem; font-weight: 600; }
+.person-sub { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+
+/* --- RECORDS --- */
+.record-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.record {
+  flex: 1 1 180px;
+  min-width: 180px;
+  border-left: 2px solid var(--hairline);
+  padding-left: 10px;
+}
+.record-icon { font-size: 0.95rem; }
+.record-value { font-size: 1.2rem; font-weight: 600; margin-left: 4px; }
+.record-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.record-sub { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+
+/* --- BADGES --- */
+/* SHARED: one badge look, drawn by badgeCards() in both the global hall of fame
+   and a player's "Titles held". Any restyling here lands in both places, which
+   is the point — do not fork a variant for one of them. */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.badge-card {
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.badge-icon { font-size: 1.1rem; }
+.badge-title { font-size: 0.8rem; font-weight: 700; }
+.badge-holder { font-size: 0.95rem; font-weight: 600; }
+.badge-value { font-size: 0.78rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.badge-detail { font-size: 0.7rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.badge-blurb { font-size: 0.7rem; color: var(--ink-muted); }
+
+/* Sits under a sub-title to say what a group of badges is measuring. */
+.group-note { font-size: 0.75rem; color: var(--ink-muted); margin: -4px 0 10px; }
+
+/* --- COMPARE ROWS --- */
+.compare-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 3.2rem;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.compare-label { font-size: 0.78rem; color: var(--ink-2); }
+
+/* --- PICKER MODAL --- */
+.player-option { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pick-name { font-weight: 600; }
+.pick-meta { font-size: 0.72rem; color: var(--ink-muted); text-align: right; }
+.player-option.active .pick-meta { color: rgba(255,255,255,0.8); }
+
+/* The title, two pills and the back link stop fitting on one line well above
+   phone width, so the header drops to two rows early: title, then controls. */
+@media (max-width: 767px) {
+  .stats-header .container { flex-wrap: wrap; row-gap: 8px; }
+  .stats-title { flex-basis: 100%; text-align: center; }
+}
+
+@media (max-width: 575px) {
+  .stats-title { font-size: 0.9rem; }
+  .hero-value { font-size: 2.6rem; }
+  /* stack the hero above its tiles, and let the tiles run three across */
+  .hero-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero-row .tile-row { width: 100%; }
+  .tile, .person, .record { flex-basis: 96px; min-width: 96px; }
+  .tile-value { font-size: 1.2rem; }
+  .compare-row { grid-template-columns: 7rem 1fr 2.8rem; }
+  /* The widest breakdown table carries five columns (bid, count, share, made,
+     net points); at 375px the two bar columns have to give up the room. */
+  .table .meter-col { width: 30%; min-width: 68px; }
+  .table .share-col { width: 30%; min-width: 68px; }
+  .table.breakdown { font-size: 0.8rem; }
+  .table.breakdown > :not(caption) > * > * { padding-left: 0.2rem; padding-right: 0.2rem; }
+  .table.breakdown thead th { font-size: 0.62rem; letter-spacing: 0.03em; }
+}
