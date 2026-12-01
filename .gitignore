@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Local-preview data only: exports of the production Google Sheet, read by
+# app.py to build /dev-data/stats.json. This repo is public and these CSVs
+# carry every player's real name and full game history, so they stay out of
+# git permanently. Export your own snapshot to preview with real numbers.
+db snapshot*/
