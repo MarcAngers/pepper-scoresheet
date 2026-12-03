@@ -2,11 +2,13 @@
 // It is copied here for git history only, it does not serve any funtion here.
 
 // --- HTML SERVING & EXTERNAL API ---
-// doGet handles two cases:
+// doGet handles three cases:
 //   1. ?action=getPlayers  → returns JSON list of player names (used by Pepper Online)
-//   2. (no action)         → serves the in-page scorekeeper UI (existing behavior)
+//   2. ?page=stats         → serves the stats dashboard ('stats.html')
+//   3. (neither)           → serves the in-page scorekeeper UI (existing behavior)
 function doGet(e) {
   const action = e && e.parameter ? e.parameter.action : null;
+  const page = e && e.parameter ? e.parameter.page : null;
 
   if (action === 'getPlayers') {
     const players = getPlayersFromSheet();
@@ -27,6 +29,16 @@ function doGet(e) {
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true, added: !existing.includes(name) }))
       .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // ?page=stats -> the stats dashboard (its own single file, 'stats.html', in the
+  // GAS project; see templates/host-stats.html + static/stats.js in the repo).
+  if (page === 'stats') {
+    return HtmlService.createTemplateFromFile('stats')
+        .evaluate()
+        .setTitle('Pepper Stats Dashboard')
+        .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+        .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   }
 
   return HtmlService.createTemplateFromFile('index')
@@ -88,6 +100,48 @@ function addNewPlayerToSheet(name) {
   return true;
 }
 
+// The GameHistory sheet in the live spreadsheet predates the header row that
+// updateGameHistory() writes for a freshly created sheet, so a blind rows.slice(1)
+// silently drops the oldest real game. Detect the header instead of assuming it.
+function readGameHistoryRows_(ss) {
+  const sheet = (ss || SpreadsheetApp.getActiveSpreadsheet()).getSheetByName('GameHistory');
+  if (!sheet) return [];
+  const rows = sheet.getDataRange().getValues();
+  if (!rows.length) return [];
+  const first = rows[0];
+  const looksLikeHeader = String(first[0]).trim() === 'Date' || String(first[4] || '').charAt(0) !== '{';
+  return looksLikeHeader ? rows.slice(1) : rows;
+}
+
+// The scorekeeper UI lives in a sandboxed iframe, so it cannot derive the web app's
+// own URL from window.location. It asks for it instead (to link to ?page=stats).
+function getWebAppUrl() {
+  return ScriptApp.getService().getUrl();
+}
+
+// Feed for the stats dashboard. Deliberately dumb: it hands back the parsed game
+// archive and lets static/stats.js do all the aggregating, so new stats are a
+// stats.html change only — no Code.gs redeploy. `knownCount` is the game count the
+// client already has cached; when it still matches, nothing is sent back down.
+function getStatsData(knownCount) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const rows = readGameHistoryRows_(ss);
+  const count = rows.length;
+
+  if (knownCount && Number(knownCount) === count) {
+    return { unchanged: true, gameCount: count };
+  }
+
+  const games = [];
+  rows.forEach(function(r) {
+    const raw = r[4];
+    if (!raw) return;
+    try { games.push(JSON.parse(raw)); } catch (e) { /* skip unparseable archive row */ }
+  });
+
+  return { gameCount: count, games: games, roster: getPlayersFromSheet() };
+}
+
 // Co-play frequency for `me`: how many games `me` shared a table with each other
 // player (partners AND opponents), plus the most recent shared-game date (used as a
 // tiebreaker on the client). Shape: { stats: { name: { games, lastPlayed } }, gameCount }.
@@ -96,11 +150,9 @@ function getCoPlayStats(me) {
   const empty = { stats: {}, gameCount: 0 };
   if (!me) return empty;
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName('GameHistory');
-  if (!sheet) return empty;
+  const rows = readGameHistoryRows_(SpreadsheetApp.getActiveSpreadsheet());
+  if (!rows.length) return empty;
 
-  const rows = sheet.getDataRange().getValues().slice(1); // skip header row
   const stats = {};
 
   rows.forEach(function(r) {
