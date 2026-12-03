@@ -47,6 +47,43 @@ let regularsOnly = true;
 
 // --- BOOT ---------------------------------------------------------------------
 
+// --- THEME -------------------------------------------------------------------
+// applyTheme() is called below as this file is parsed, in <head>, so the page
+// paints in the right theme instead of flashing white first. data-bs-theme goes
+// on alongside our own attribute, which brings Bootstrap's components with us.
+//
+// The two pages may not share a storage origin (the same reason the scorekeeper
+// passes ?me=), so it passes ?theme= as well; whatever arrives that way wins and
+// is written to this origin's storage. In GAS the real query string belongs to
+// the parent frame, so that can only happen after the bridge answers — hence the
+// stored/system guess first and the URL second.
+const THEME_KEY = 'pepper_theme_v1';
+
+function applyTheme(theme) {
+  const t = theme === 'dark' ? 'dark' : 'light';
+  const el = document.documentElement;
+  el.setAttribute('data-theme', t);
+  el.setAttribute('data-bs-theme', t);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false');
+  return t;
+}
+
+function setTheme(theme) {
+  const t = applyTheme(theme);
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ }
+}
+
+function prefersDark() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
+(function () {
+  let stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) { /* private mode */ }
+  applyTheme(stored || (prefersDark() ? 'dark' : 'light'));
+})();
+
 function gasAvailable() {
   return typeof google !== 'undefined' && google.script && google.script.run;
 }
@@ -54,6 +91,11 @@ function gasAvailable() {
 let booted = false;
 
 $(document).ready(function () {
+  $('#theme-toggle').on('click', function () {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  applyTheme(document.documentElement.getAttribute('data-theme')); // sync aria-checked
+
   // The real query string belongs to the parent frame when GAS serves this page, so
   // ?me=<name> has to be fetched through the bridge before the first render.
   if (typeof google !== 'undefined' && google.script && google.script.url) {
@@ -68,6 +110,8 @@ $(document).ready(function () {
 });
 
 function boot() {
+  const urlTheme = readUrlParam('theme');
+  if (urlTheme) setTheme(urlTheme);
   if (booted) return;
   booted = true;
 
@@ -705,33 +749,259 @@ const OF_GAMES = function (get) {
   return function (c) { return get(c) + ' in ' + plural(c.games, 'game'); };
 };
 
+// --- BADGE ART ----------------------------------------------------------------
+// Every badge is the award rosette from `assets/Pepper Ribbon.jpg`, redrawn in
+// SVG: a pleated scalloped ring, a second pleated layer inside it, two notched
+// tails behind, and a parchment face carrying that badge's glyph. The deployed
+// page is a SINGLE html file in the GAS project, so there is no folder of assets
+// to point at and base64-inlining the art would add megabytes to it. Redrawing
+// the shape also buys the thing the image could not do: the same ribbon in a
+// different colour for every badge, for nothing.
+//
+
+// The bell pepper from the ribbon art, in its own 24x24 box. Traced, not
+// redrawn: the pepper is sealed inside the sticker's white keyline, so a flood
+// fill out from the middle of it lifts the silhouette cleanly — the thing a
+// region trace of a whole painting could never do. Red pixels became the body,
+// green ones the stalk, and the stalk is drawn second because it crosses in
+// front of the shoulder.
+const PEPPER_BODY = 'M7.78 5.08 L9.07 5.20 L9.58 5.39 L10.36 6.02 L11.37 5.55 L12.31 5.51 L11.96 6.37 L11.45 6.92 L10.75 7.19 L9.93 7.11 L9.81 7.39 L9.42 7.70 L10.63 8.17 L12.59 7.62 L14.62 7.54 L14.81 7.31 L14.23 7.15 L13.99 6.84 L14.15 5.71 L14.81 5.82 '
+  + 'L15.32 5.51 L16.22 5.28 L17.24 5.32 L17.94 5.51 L18.96 6.18 L19.78 6.49 L20.13 6.80 L20.64 7.62 L20.91 8.44 L21.07 10.51 L20.76 12.98 L19.50 18.80 L19.11 20.25 L18.21 21.54 L16.69 22.48 L15.21 22.71 L14.62 23.45 L13.49 24.00 L10.16 23.84 L9.54 23.53 '
+  + 'L9.15 23.10 L8.13 23.02 L7.31 22.63 L6.64 22.16 L5.94 21.42 L4.93 19.66 L3.56 14.66 L3.01 12.23 L2.93 10.08 L3.28 8.33 L3.99 6.84 L5.08 6.02 L5.67 5.94 L6.57 5.39Z ';
+const PEPPER_STALK = 'M17.75 0.00 L18.37 0.04 L18.84 0.23 L19.50 0.90 L19.50 1.72 L19.19 2.58 L18.80 2.89 L17.98 2.85 L17.39 2.62 L17.00 2.15 L16.10 2.46 L15.40 3.13 L14.93 3.83 L14.03 5.79 L13.95 6.92 L14.23 7.23 L14.70 7.39 L12.90 7.54 L12.00 7.70 L10.94 8.09 '
+  + 'L10.59 8.09 L9.50 7.70 L9.85 7.47 L9.93 7.19 L10.91 7.23 L11.45 7.00 L12.04 6.37 L12.39 5.63 L12.39 5.28 L13.13 3.71 L14.11 2.35 L15.01 1.45 L15.87 0.82Z ';
+// The one lighter plane the deck paints down a pepper's left side. Hand-drawn —
+// the art renders it as a specular highlight, which does not trace.
+const PEPPER_FACET = 'M7.4 7.8C5.5 9.8 4.7 12.3 4.9 15.2 5.1 18.1 5.9 20.4 6.9 22.1'
+  + ' 5.9 18 6 12.1 7.4 7.8Z';
+
+// Must match --deck-parchment in stats.css: the rosette is drawn by JS, so the
+// one colour the SVG needs is repeated here rather than read from the token.
+// (A var() inside an SVG presentation attribute is not safe on every phone.)
+const DECK_PARCHMENT = '#f5f1e1';
+
+// Sampled straight off the ribbon art. The stalk green is the one colour that
+// does not follow the badge hue — every other part of the ribbon recolours, and
+// the stem staying green is what keeps fifteen of them reading as peppers. The
+// taupe is the under-layer the art shows between the outer pleats and the pepper.
+const STALK_GREEN = '#6f9335';
+const RIBBON_TAUPE = '#a69988';
+const RIBBON_TAUPE_DARK = '#877664';
+// The art's white sticker keyline, which is what stops pleat, tail and face from
+// running into one another. On the parchment card it also outlines the whole thing.
+const RIBBON_EDGE = '#ffffff';
+
+// Mix a hex toward white (amt > 0) or black (amt < 0). The rosette needs two
+// shades of each badge hue for its pleats; this makes the second one.
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) {
+    const x = amt < 0 ? v * (1 + amt) : v + (255 - v) * amt;
+    return ('0' + Math.max(0, Math.min(255, Math.round(x))).toString(16)).slice(-2);
+  });
+  return '#' + ch.join('');
+}
+
+// A five-petal flower in the deck's manner, in the glyphs' own 24x24 box. The
+// colours come through as the "C"/"P" placeholders, so it substitutes like any
+// other glyph markup. `r` is the outer reach, petal tip to centre.
+function flowerAt(cx, cy, r) {
+  let s = '<g fill="C">';
+  for (let i = 0; i < 5; i++) {
+    s += '<ellipse cx="' + cx + '" cy="' + (cy - r * 0.567).toFixed(2)
+      + '" rx="' + (r * 0.279).toFixed(2) + '" ry="' + (r * 0.433).toFixed(2)
+      + '" transform="rotate(' + i * 72 + ' ' + cx + ' ' + cy + ')"/>';
+  }
+  return s + '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.24).toFixed(2) + '" fill="P"/>';
+}
+
+// One entry per key in BADGE_DEFS, so a badge and its art are matched by key and
+// nothing has to stay in list order.
+//
+// `hue` colours the rosette and the glyph; each is a pepper variety from the deck
+// and every one clears 3:1 against the pale pepper it is drawn on. It is
+// decoration, never meaning — the glyph shape and the title carry that, so a
+// reader who cannot separate two ribbons loses nothing.
+//
+// `g` is the glyph, drawn in a 24x24 box laid over the pepper's body. Two
+// placeholders are substituted in: "C" becomes the hue and "P" becomes the
+// parchment, which is how a glyph knocks detail back out of its own filled shape
+// (the keyhole, the broom's bristle lines). An entry may add `box` to place its
+// glyph somewhere other than the default, the way the crown rides high.
+const BADGE_ART = {
+  // raw
+  machine: { hue: '#2f5d35', g: '<path d="M12 3.6V20.4M3.6 12H20.4" fill="none" stroke="C" stroke-width="3.4" stroke-linecap="round"/>' },
+  // the crown has to stay ON the pepper: drawn any higher its points cross onto
+  // the rosette, which is the same hue, and vanish
+  pepperking: { hue: '#8a6a12', box: { scale: 0.76, cx: 32, cy: 31.8 }, g: '<path d="M3.2 15.6 L4.8 4.8 L9.2 9.8 L12 3 L14.8 9.8 L19.2 4.8 L20.8 15.6Z" fill="C"/><path d="M3.6 16.4h16.8v3.4H3.6Z" fill="C"/>' },
+  perfectionist: { hue: '#b03220', g: '<circle cx="12" cy="12" r="9.3" fill="none" stroke="C" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="C" stroke-width="2"/><circle cx="12" cy="12" r="1.9" fill="C"/>' },
+  ladies: { hue: '#8e2f52', g: '<g fill="C"><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2.5" fill="P"/>' },
+  closer: { hue: '#36323f', g: '<path d="M7.6 10.6V7.9a4.4 4.4 0 0 1 8.8 0v2.7" fill="none" stroke="C" stroke-width="2.1"/><rect x="4.9" y="10.2" width="14.2" height="9.8" rx="2.2" fill="C"/><circle cx="12" cy="14.3" r="1.7" fill="P"/><rect x="11.2" y="14.6" width="1.6" height="3.4" rx="0.8" fill="P"/>' },
+
+  // rate
+  needle: { hue: '#1d6b4f', g: '<g fill="C"><rect x="3.6" y="13" width="4.2" height="7.2" rx="1.2"/><rect x="9.9" y="9" width="4.2" height="11.2" rx="1.2"/><rect x="16.2" y="4.4" width="4.2" height="15.8" rx="1.2"/></g>' },
+  // A table mill, drawn off the real thing: screw finial, onion-domed head, two
+  // turned rings at the neck, a WAISTED shaft that pinches in below the neck and
+  // flares to the foot, and two more rings round the base. The waist and the dome
+  // are what make it a grinder rather than a lamp — a straight taper read as a
+  // pawn, a bell and a lampshade in turn. It is far taller than it is wide, so
+  // `box` keeps it a touch under the other glyphs' scale rather than over it.
+  peppermill: { hue: '#8a5a2b', box: { scale: 0.97, cx: 32, cy: 32 }, g: '<rect x="11.1" y="0.2" width="1.8" height="1.6" rx="0.6" fill="C"/><path d="M7.4 6.3C6.9 3.2 9 1.3 12 1.3S17.1 3.2 16.6 6.3Z" fill="C"/><path d="M7.4 6.3H16.6L15.3 10.3H8.7Z" fill="C"/><path d="M8.7 10.3Q10.4 15.6 7.4 20.6H16.6Q13.6 15.6 15.3 10.3Z" fill="C"/><path d="M7.3 20.6h9.4l0.35 2.9H6.95Z" fill="C"/><g stroke="P" stroke-width="1"><path d="M7.9 7.5h8.2"/><path d="M8.2 9.1h7.6"/><path d="M7.3 21.5h9.4"/><path d="M7.2 22.7h9.6"/></g>' },
+  sweeper: { hue: '#4a7a35', g: '<path d="M19 3 L12.6 9.4" fill="none" stroke="C" stroke-width="2.3" stroke-linecap="round"/><path d="M10.9 8.1 L15.9 13.1 L9.1 20.9 L3.1 14.9Z" fill="C"/><path d="M10.4 9.3 L14.7 13.6" stroke="P" stroke-width="1.5"/><g stroke="P" stroke-width="1.1"><path d="M9.2 12.2 L5.4 16.1"/><path d="M11 14 L7.2 17.9"/><path d="M12.8 15.8 L9.6 19.5"/></g>' },
+  // three flowers, biggest in front: Ladies' Choice is one flower, and this is
+  // the same feat over and over. Stems and a bouquet wrap were tried first and
+  // collapsed into a smudge at 40px
+  court: { hue: '#5b3a6e', g: flowerAt(12, 6.6, 5.6) + flowerAt(6.2, 16.8, 5.4) + flowerAt(17.8, 16.8, 5.4) },
+
+  // other
+  boss: { hue: '#1f3a28', g: '<circle cx="12" cy="3.3" r="2.2" fill="C"/><path d="M12 6.4 L14.2 10.8 L17.7 7.7 L17.2 11.5 L20 10.3 L17.7 16.1 H6.3 L4 10.3 L6.8 11.5 L6.3 7.7 L9.8 10.8Z" fill="C"/><path d="M6 17.2h12l1.1 3.4H4.9Z" fill="C"/>' },
+  reliable: { hue: '#3d6b2e', g: '<circle cx="12" cy="12" r="9.3" fill="none" stroke="C" stroke-width="2.2"/><path d="M7.2 12.3 l3.4 3.4 6.3-7.2" fill="none" stroke="C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+  cannon: { hue: '#a84a16', g: '<g transform="rotate(-12 12 12)"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3.6" fill="none" stroke="C" stroke-width="2.1"/><g fill="C"><circle cx="9" cy="9" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15" cy="15" r="1.6"/></g></g>' },
+  wall: { hue: '#8c3b22', g: '<g fill="none" stroke="C" stroke-width="1.9" stroke-linejoin="round"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="1.4"/><path d="M3.2 9.7h17.6M3.2 14.3h17.6M12 5.2v4.5M7.6 9.7v4.6M16.4 9.7v4.6M12 14.3v4.5"/></g>' },
+  sandbag: { hue: '#4f5a6e', g: '<g fill="none" stroke="C" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6h7.2l-7.2 7.6h7.2" stroke-width="2.1"/><path d="M4.6 13.1h6l-6 6.2h6" stroke-width="1.9"/></g>' },
+  comeback: { hue: '#a9560c', g: '<path d="M3.4 16.8 L8.2 10.8 L11.6 14 L18.8 5.8" fill="none" stroke="C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 5.4h5.2v5.2" fill="none" stroke="C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' }
+};
+
+// --- the rosette --------------------------------------------------------------
+// Geometry of the ribbon, in the 64x82 box every badge is drawn in. CX/CY is the
+// rosette centre; the tails hang from it and the pleats ring it.
+const ROS = {
+  cx: 32, cy: 30,
+  pleats: 18,
+  outerR: 23.4, outerLobe: 4.4,   // tips land at 27.8
+  innerR: 18.6, innerLobe: 3.0,   // the taupe layer, half a pleat out of phase
+  faceR: 16.2,
+  tailLean: 19, tailHalf: 7.6, tailTop: 30, tailEnd: 79, tailNotch: 9
+};
+
+// One ring of the rosette: a pie wedge per pleat plus a rounded lobe on the end of
+// each, the two shades alternating so the thing reads as folded paper. `phase`
+// turns the ring half a pleat so the layer behind peeks out between the pleats in
+// front. `pad` grows every piece by the same amount, which is how the white
+// keyline is drawn — the identical ring, fattened, underneath.
+function rosetteRing(r, lobe, a, b, phase, pad) {
+  const step = Math.PI * 2 / ROS.pleats;
+  const R = r + pad;
+  let s = '';
+  for (let i = 0; i < ROS.pleats; i++) {
+    const t0 = phase + i * step, t1 = t0 + step;
+    const col = pad ? RIBBON_EDGE : (i % 2 ? b : a);
+    s += '<path fill="' + col + '" d="M' + ROS.cx + ' ' + ROS.cy
+      + 'L' + (ROS.cx + Math.cos(t0) * R).toFixed(2) + ' ' + (ROS.cy + Math.sin(t0) * R).toFixed(2)
+      + 'A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 '
+      + (ROS.cx + Math.cos(t1) * R).toFixed(2) + ' ' + (ROS.cy + Math.sin(t1) * R).toFixed(2) + 'Z"/>'
+      + '<circle fill="' + col + '" r="' + (lobe + pad).toFixed(2)
+      + '" cx="' + (ROS.cx + Math.cos(t0 + step / 2) * r).toFixed(2)
+      + '" cy="' + (ROS.cy + Math.sin(t0 + step / 2) * r).toFixed(2) + '"/>';
+  }
+  return s;
+}
+
+// One tail: a straight ribbon with a V bitten out of the end, leaned away from
+// centre and split down the middle into a lit half and a shaded half.
+function rosetteTail(lean, a, b) {
+  const h = ROS.tailHalf, x = ROS.cx, y0 = ROS.tailTop, y1 = ROS.tailEnd, v = y1 - ROS.tailNotch;
+  const whole = 'M' + (x - h) + ' ' + y0 + 'H' + (x + h) + 'V' + y1 + 'L' + x + ' ' + v
+    + 'L' + (x - h) + ' ' + y1 + 'Z';
+  return '<g transform="rotate(' + lean + ' ' + ROS.cx + ' ' + ROS.cy + ')">'
+    + '<path d="' + whole + '" fill="' + RIBBON_EDGE + '" stroke="' + RIBBON_EDGE
+    + '" stroke-width="2.6" stroke-linejoin="round"/>'
+    + '<path fill="' + a + '" d="M' + (x - h) + ' ' + y0 + 'H' + x + 'V' + v
+    + 'L' + (x - h) + ' ' + y1 + 'Z"/>'
+    + '<path fill="' + b + '" d="M' + x + ' ' + y0 + 'H' + (x + h) + 'V' + y1
+    + 'L' + x + ' ' + v + 'Z"/>'
+    + '</g>';
+}
+
+// The card wears the badge's colour too. Each part gets BOTH a light-theme and a
+// dark-theme mix of the hue, and the stylesheet picks a set — that way the
+// sun/moon switch costs nothing, because no badge has to be drawn again.
+function badgeSkin(key) {
+  const art = BADGE_ART[key];
+  if (!art) return '';
+  const h = art.hue;
+  return ' style="--badge-hue:' + h
+    + ';--badge-face-l:' + shade(h, 0.88) + ';--badge-face-d:' + shade(h, -0.52)
+    + ';--badge-edge-l:' + shade(h, 0.52) + ';--badge-edge-d:' + shade(h, 0.2)
+    + ';--badge-plate-l:' + h + ';--badge-plate-d:' + shade(h, 0.46) + '"';
+}
+
+// The rosette all fifteen badges share. Back to front: tails, the pleated ring in
+// the badge's hue, the taupe layer showing through behind it, the pepper, and the
+// glyph on the pepper's face. Everything but the stalk is mixed from `hue`, so a
+// badge still declares exactly one colour.
+//
+// PEP places the pepper: its 24x24 box, blown up and centred so it covers the
+// rosette the way the art does. GLYPH sits on the body, which is lower than the
+// box centre because the stalk takes up the top of it.
+const PEP = { scale: 1.74, cx: 32, cy: 27.5 };
+const GLYPH = { scale: 0.92, cx: 32, cy: 32.5 };
+
+function inBox(spec) {
+  return 'translate(' + spec.cx + ' ' + spec.cy + ') scale(' + spec.scale + ') translate(-12 -12)';
+}
+
+function badgeMedal(key) {
+  const art = BADGE_ART[key];
+  if (!art) return '';
+  const c = art.hue;
+  const step = Math.PI * 2 / ROS.pleats;
+  const pep = inBox(PEP);
+  const glyph = art.g
+    .split('"C"').join('"' + c + '"')
+    .split('"P"').join('"' + DECK_PARCHMENT + '"');
+  return '<svg class="badge-medal" viewBox="0 0 64 82" aria-hidden="true" focusable="false">'
+    + rosetteTail(ROS.tailLean, c, shade(c, 0.18))
+    + rosetteTail(-ROS.tailLean, c, shade(c, 0.18))
+    + rosetteRing(ROS.outerR, ROS.outerLobe, c, shade(c, -0.22), -Math.PI / 2, 1.3)
+    + rosetteRing(ROS.outerR, ROS.outerLobe, c, shade(c, -0.22), -Math.PI / 2, 0)
+    + rosetteRing(ROS.innerR, ROS.innerLobe, RIBBON_TAUPE, RIBBON_TAUPE_DARK, -Math.PI / 2 + step / 2, 0)
+    // body first, then the stalk over its shoulder — each laid on its own white
+    // keyline, which is what the sticker art uses to separate them
+    + '<g transform="' + pep + '">'
+    + '<path d="' + PEPPER_BODY + '" fill="' + RIBBON_EDGE + '" stroke="' + RIBBON_EDGE
+    + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="' + PEPPER_BODY + '" fill="' + shade(c, 0.6) + '"/>'
+    + '<path d="' + PEPPER_FACET + '" fill="' + shade(c, 0.74) + '"/>'
+    + '<path d="' + PEPPER_STALK + '" fill="' + RIBBON_EDGE + '" stroke="' + RIBBON_EDGE
+    + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="' + PEPPER_STALK + '" fill="' + STALK_GREEN + '"/>'
+    + '</g>'
+    + '<g transform="' + inBox(art.box || GLYPH) + '">' + glyph + '</g>'
+    + '</svg>';
+}
+
 const BADGE_DEFS = [
   // --- raw totals -----------------------------------------------------------
-  { key: 'machine', group: 'raw', icon: '➕', title: 'Point Machine', blurb: 'Best point differential', metric: function (c) { return c.pointDiff; }, fmt: signed, detail: GAMES_DETAIL },
-  { key: 'pepperking', group: 'raw', icon: '🌶', title: 'Pepper King', blurb: 'Most peppers made', metric: function (c) { return c.peppers.m; }, fmt: function (v) { return v; }, need: function (c) { return c.peppers.m > 0; }, detail: GAMES_DETAIL },
-  { key: 'perfectionist', group: 'raw', icon: '🎯', title: 'Perfectionist', blurb: 'Most perfect hands (all 8 tricks)', metric: function (c) { return c.perfect; }, fmt: function (v) { return v; }, need: function (c) { return c.perfect > 0; }, detail: GAMES_DETAIL },
-  { key: 'ladies', group: 'raw', icon: '💃', title: 'Ladies’ Choice', blurb: 'Most Ladies bids made', metric: function (c) { return c.ladies.m; }, fmt: function (v) { return v; }, need: function (c) { return c.ladies.m > 0; }, detail: GAMES_DETAIL },
-  { key: 'closer', group: 'raw', icon: '🔒', title: 'The Closer', blurb: 'Most game-winning final rounds', metric: function (c) { return c.closers; }, fmt: function (v) { return v; }, need: function (c) { return c.closers > 0; }, detail: GAMES_DETAIL },
+  { key: 'machine', group: 'raw', title: 'Point Machine', blurb: 'Best point differential', metric: function (c) { return c.pointDiff; }, fmt: signed, detail: GAMES_DETAIL },
+  { key: 'pepperking', group: 'raw', title: 'Pepper King', blurb: 'Most peppers made', metric: function (c) { return c.peppers.m; }, fmt: function (v) { return v; }, need: function (c) { return c.peppers.m > 0; }, detail: GAMES_DETAIL },
+  { key: 'perfectionist', group: 'raw', title: 'Perfectionist', blurb: 'Most perfect hands (all 8 tricks)', metric: function (c) { return c.perfect; }, fmt: function (v) { return v; }, need: function (c) { return c.perfect > 0; }, detail: GAMES_DETAIL },
+  { key: 'ladies', group: 'raw', title: 'Ladies’ Choice', blurb: 'Most Ladies bids made', metric: function (c) { return c.ladies.m; }, fmt: function (v) { return v; }, need: function (c) { return c.ladies.m > 0; }, detail: GAMES_DETAIL },
+  { key: 'closer', group: 'raw', title: 'The Closer', blurb: 'Most game-winning final rounds', metric: function (c) { return c.closers; }, fmt: function (v) { return v; }, need: function (c) { return c.closers > 0; }, detail: GAMES_DETAIL },
 
   // --- the same things, per game --------------------------------------------
-  { key: 'needle', group: 'rate', icon: '📊', title: 'Needle Mover', blurb: 'Best point differential per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.pointDiff / c.games : 0; }, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1); }, detail: OF_GAMES(function (c) { return signed(c.pointDiff); }) },
-  { key: 'peppermill', group: 'rate', icon: '🧂', title: 'Pepper Mill', blurb: 'Most peppers made per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.peppers.m / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.peppers.m > 0; }, detail: OF_GAMES(function (c) { return c.peppers.m; }) },
-  { key: 'sweeper', group: 'rate', icon: '🧹', title: 'Clean Sweeper', blurb: 'Most perfect hands per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.perfect / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.perfect > 0; }, detail: OF_GAMES(function (c) { return c.perfect; }) },
-  { key: 'court', group: 'rate', icon: '👑', title: 'Court Regular', blurb: 'Most Ladies bids made per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.ladies.m / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.ladies.m > 0; }, detail: OF_GAMES(function (c) { return c.ladies.m; }) },
+  { key: 'needle', group: 'rate', title: 'Needle Mover', blurb: 'Best point differential per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.pointDiff / c.games : 0; }, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1); }, detail: OF_GAMES(function (c) { return signed(c.pointDiff); }) },
+  { key: 'peppermill', group: 'rate', title: 'Pepper Grinder', blurb: 'Most peppers made per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.peppers.m / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.peppers.m > 0; }, detail: OF_GAMES(function (c) { return c.peppers.m; }) },
+  { key: 'sweeper', group: 'rate', title: 'Clean Sweeper', blurb: 'Most perfect hands per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.perfect / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.perfect > 0; }, detail: OF_GAMES(function (c) { return c.perfect; }) },
+  { key: 'court', group: 'rate', title: 'Court Regular', blurb: 'Most Ladies bids made per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.ladies.m / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.ladies.m > 0; }, detail: OF_GAMES(function (c) { return c.ladies.m; }) },
 
   // --- neither a count nor a per-game rate ----------------------------------
-  { key: 'boss', group: 'other', icon: '♛', title: 'Table Boss', blurb: 'Best win rate', metric: function (c) { return c.winPct; }, fmt: pct, detail: function (c) { return c.wins + '–' + c.losses; } },
-  { key: 'reliable', group: 'other', icon: '✔', title: 'Mr. Reliable', blurb: 'Highest bid success rate', metric: function (c) { return c.successPct; }, fmt: pct, need: function (c) { return c.bids >= 20; }, detail: OF_GAMES(function (c) { return c.bids + ' bids'; }) },
-  { key: 'cannon', group: 'other', icon: '🎲', title: 'Loose Cannon', blurb: 'Highest risk tolerance', metric: function (c) { return c.risk; }, fmt: function (v) { return Math.round(v); }, need: function (c) { return c.bids >= 20; }, detail: OF_GAMES(function (c) { return c.bids + ' bids'; }) },
-  { key: 'wall', group: 'other', icon: '🧱', title: 'Iron Wall', blurb: 'Sets the most enemy bids', metric: function (c) { return c.setRate; }, fmt: pct, need: function (c) { return c.def.rounds >= 50; }, detail: function (c) { return c.def.sets + ' of ' + c.def.rounds + ' defended'; } },
-  { key: 'sandbag', group: 'other', icon: '💤', title: 'Sandbagger', blurb: 'Most overtricks per made bid (bids low, takes the lot)', metric: function (c) { return c.overtrickRate; }, fmt: RATE_FMT, need: function (c) { return c.madeNumeric >= 20; }, detail: function (c) { return c.madeNumeric + ' made bids'; } },
-  { key: 'comeback', group: 'other', icon: '📈', title: 'Comeback Kid', blurb: 'Clawed back the biggest deficit', metric: function (c) { return c.biggestComeback ? c.biggestComeback.value : 0; }, fmt: function (v) { return v + ' pts'; }, detail: function (c) { return c.biggestComeback ? prettyDate(c.biggestComeback.date) : ''; } }
+  { key: 'boss', group: 'other', title: 'Table Boss', blurb: 'Best win rate', metric: function (c) { return c.winPct; }, fmt: pct, detail: function (c) { return c.wins + '–' + c.losses; } },
+  { key: 'reliable', group: 'other', title: 'Ol’ Reliable', blurb: 'Highest bid success rate', metric: function (c) { return c.successPct; }, fmt: pct, need: function (c) { return c.bids >= 20; }, detail: OF_GAMES(function (c) { return c.bids + ' bids'; }) },
+  { key: 'cannon', group: 'other', title: 'Loose Cannon', blurb: 'Highest risk tolerance', metric: function (c) { return c.risk; }, fmt: function (v) { return Math.round(v); }, need: function (c) { return c.bids >= 20; }, detail: OF_GAMES(function (c) { return c.bids + ' bids'; }) },
+  { key: 'wall', group: 'other', title: 'Iron Wall', blurb: 'Scupples the most enemy bids', metric: function (c) { return c.setRate; }, fmt: pct, need: function (c) { return c.def.rounds >= 50; }, detail: function (c) { return c.def.sets + ' of ' + c.def.rounds + ' defended'; } },
+  { key: 'sandbag', group: 'other', title: 'Sleeper Agent', blurb: 'Most overtricks per made bid (bids low, takes the lot)', metric: function (c) { return c.overtrickRate; }, fmt: function (v) { return v.toFixed(2) + ' pts'; }, need: function (c) { return c.madeNumeric >= 20; }, detail: function (c) { return c.overtricks + ' spare tricks made'; } },
+  { key: 'comeback', group: 'other', title: 'Comeback Kid', blurb: 'Clawed back the biggest deficit', metric: function (c) { return c.biggestComeback ? c.biggestComeback.value : 0; }, fmt: function (v) { return v + ' pts'; }, detail: function (c) { return c.biggestComeback ? prettyDate(c.biggestComeback.date) : ''; } }
 ];
 
+// Order on the page, and the order these are read in. Performance leads because
+// a per-game rate is the fairest thing to lead with: it does not simply reward
+// whoever has shown up most. Career Totals go last for the same reason, and its
+// note no longer says "the same feats" — by then the reader has already met them.
 const BADGE_GROUPS = [
-  { key: 'raw', title: 'Career totals', note: 'Counting stats, so the people at the table most often tend to own them.' },
-  { key: 'rate', title: 'Per game', note: 'The same feats divided by games played — needs ' + RATE_BADGE_MIN + '+ games.' },
-  { key: 'other', title: 'Everything else', note: 'Rates of something other than games, and one-off records.' }
+  { key: 'rate', title: 'Performance', note: 'Feats of consistent performance over many games. At least ' + RATE_BADGE_MIN + ' games required.' },
+  { key: 'other', title: 'Distinction', note: 'One-off records in various categories.' },
+  { key: 'raw', title: 'Career Totals', note: 'Cumulative stat totals, so people at the table most often tend to own them.' }
 ];
 
 function buildBadges(players) {
@@ -752,7 +1022,7 @@ function buildBadges(players) {
     });
     if (!b.metric(winner)) return;
     const entry = {
-      key: b.key, icon: b.icon, title: b.title, blurb: b.blurb,
+      key: b.key, title: b.title, blurb: b.blurb,
       group: b.group || 'other',
       holder: winner.name, value: b.fmt(b.metric(winner)),
       detail: b.detail ? b.detail(winner) : ''
@@ -1335,8 +1605,7 @@ function renderGlobal() {
       + '<p class="group-note">' + escapeHtml(grp.note) + '</p>'
       + '<div class="badge-grid">' + badgeCards(list) + '</div>';
   }).join('')
-    + '<p class="panel-foot">Titles need at least ' + BADGE_MIN + ' games played, '
-    + 'and the per-game ones ' + RATE_BADGE_MIN + '.</p>');
+    + '<p class="panel-foot">Titles need at least ' + BADGE_MIN + ' games played.</p>');
 
   const months = Object.keys(g.byMonth).sort();
   panel.activity = section('Activity', '<h3 class="sub-title">Games per month</h3>'
@@ -1363,8 +1632,9 @@ function totalRate(bucket) {
   return a ? m / a : 0;
 }
 // SHARED: these cards are the one badge rendering, used by BOTH the global hall
-// of fame and a player's "Titles held". Style them here and in the .badge-card /
-// .badge-* rules only — never fork a second look for one of the two places.
+// of fame and a player's "Titles held". Restyle them here, in BADGE_ART /
+// badgeMedal() above, and in the .badge-card / .badge-* rules — those three
+// places and no others. Never fork a second look for one of the two pages.
 //
 // `hideHolder` is the single permitted difference, and it is content, not style:
 // on a player's own card every title is theirs, so printing the name on all of
@@ -1372,15 +1642,17 @@ function totalRate(bucket) {
 function badgeCards(list, opts) {
   opts = opts || {};
   return list.map(function (b) {
-    return '<div class="badge-card">'
-      + '<span class="badge-icon" aria-hidden="true">' + b.icon + '</span>'
+    return '<div class="badge-card"' + badgeSkin(b.key) + '>'
+      + badgeMedal(b.key)
       + '<span class="badge-title">' + escapeHtml(b.title) + '</span>'
       + (opts.hideHolder
         ? ''
         : '<span class="badge-holder">' + escapeHtml(b.holder) + '</span>')
       + '<span class="badge-value">' + b.value + '</span>'
-      + (b.detail ? '<span class="badge-detail">' + escapeHtml(b.detail) + '</span>' : '')
+      // what the title is FOR, then the arithmetic behind it: "15 / Most Ladies
+      // bids made / in 90 games" reads as a sentence, the other order does not
       + '<span class="badge-blurb">' + escapeHtml(b.blurb) + '</span>'
+      + (b.detail ? '<span class="badge-detail">' + escapeHtml(b.detail) + '</span>' : '')
       + '</div>';
   }).join('');
 }

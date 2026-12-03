@@ -2,6 +2,12 @@
 <html>
   <head>
     <base target="_top">
+    <!-- The site icon, inlined: this page deploys as one self-contained
+         HTML file, so there is no /favicon.ico for a browser to fetch.
+         Cropped and re-rendered from assets/favicon.ico, which is a
+         single 2048px frame and 1.7 MB. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+    <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAASZElEQVR42u1ba5RU1ZX+9jn33np2dfWbhu6mAXkFg4+gKKhRMzo+YpzowCyFOMuoMXGMJsYsk4xrARNnRk1iNMkyK+MjI0QnASeiUYIx2viMCigINPLqbqDf1d31vrfq3nvOnh9VrcSMQWag4Qd7rfpRt+v2ufs7e39n7+/cA4yRrVy5UvJKlswsmdkofVZK5iXiILcSc5tx4AVmFh/+DxY41o2Z5UH+Tsygv3Zf28BAdIh55gbm8P92/zHp+BJeIkYfbpjdMx3OPmfbI7/NcvYHRearXebPjDC3fOhICYQSIKWZXbBygUz7/OVCYdfuQuJ3bCc39OTt7hfzqnhPmnlxn5NsPSZBWHJAaLvM38q8+bo7cuPNnLnrX9l56GHOr/oNJ195iVObNzq5XM/KNl5iMLNcsuTD+3IeX+wU+tezt5r14ELOv9XE/hutzNvOYd57HXPix1zIv5cYYB5XAm3JIacDHaGQJyLiPOfHS+ARPL76os7vLGUZCWh5yixoz2OwJhrOCNU7jGk/uYfyF53zkyiFb2Xeau1LJyP1FScvD/Lbn0fuV8iNvKfIrCZRSArK7tHMmgVpZierglNuDaTi9/y8Khi8iZktInKPKgCjoTiIwYbgQH6j+88/HJ948ik/VFcljapKUjOmwR8aBhIj4MFhUMt45qYGv+W2W0x12un/GCZjedbNPBOlhy7Lb/i+DzMmIGNCRAUK+4DUSy6MYADOgMdWPKMmXCkFZqxyOrwZrTNisSFmNojI/6TPeyQYVBIRx1F/dmDNq+PTK/7LrWhuMgpmkDqLQHrTdpjteyBGMoBhQNTVEJmWMfjwr9jd2f5AnvmuiHrpslzXY4r8SkPkXCFyA9D7BpB8NIbEE3XYc6+tM39qoaBzndH7n0Gh2n8WaamoWNWdTS04FOePVAQYAFTKG37Cv+b2f+h+5Q21lSLUBwuudtAS8OR4aaKZNaxQAHzqpyGlAa+zC+aUWWh55E6kOxawNEyikX5QJgEKAonHmqA66uBkhjl40nyK33Ftv9nc8Lb75r4L3d5HAo3zJhDipyMnT354y+DLt5zZvKBAVOLUMYsA5jaDiHwyiEVH7znJjVvolaJNzV+/Vl784zvl337rBukUPLSzwptKI2NaoH298Na/C3Tuh7tpA6f3fEORUMQswaEoZBTIvNwAd0c17ESfDsw+Dc0P3vuunNgyf+32xALr03Cq57dStnutP/jCNSpabL9+WvOC2UTEK3nlQf0zDjPx+a9tf61i9oz5X8vf/9PG9vQQrnz213LCGXN/CBh/BHAlTH3Dln+7X9fGa8SedA6zUymQJaGKJiJf9EhEe6TOB8DCh1EVQur1GvQ/HoYK5GD3ZHjqV08RPoxb4hTvyDNfVtz9RFV6+xOqo9s09u221aLTOmHGzq0HgAVYgDEBgJkFEemsO3SrpdO3W/k3m/YOD+g5v38yN+HUObcR0cPlnz6fcwZnRta8etae9u1qMCCkkhYMW8OYayB6bQW4IEAGAL8ATowguSaKfMYDxQVkJCLltFmsgfNTTuJKzu3/grRO4K3bK4WT26tj404Xbuz0bo3CljIZ6yMOQHnmdYa5VvW9ei8Sj1leVb03ZfGIyU1Rh2jpo8wsurq6rNbW1mIu0zsgK6Lo9ovgYBgFABVKIbZQQIZMqGQBIj8C6SZgtwcg0/UIxvNwFaBDIcjiNop0dC3DwA6owU44PR04qbEFxclf1vVzFlIqkL15HIW6mFkSkTriAKzDOgnAl8A5Ye6ynn/qv72GybPMaU39msVp9Q4vPY+IXuQNrGgScS7XF+tRPpgIUgpkbUb1ZB+BqRlg0IRIDYKcAihKcLZWgciAFTVRTPgIVBQhX10Ce2+TIhFiaC3Qv0dUwgX1+4Lf7OGqUxY9MOj2TyGi+0Yj84iS4Lk4V6MUa7sca7q3b7ha9O1639u0nrQV/xQAlGZhDvydzDEa2XNKdmQLDCskDEEY8hiBC4qgQhC8uxvkuxABA96IiUJHDCJIMCMGwEC4xocRFNB5LSkcN1TeEZok/GwWfj5NavcLZLxw58RY784fDTM3E5FecpDq8P8NABFpZpYVRFu8itYlV35zhZxx7nfM6Vc8Ynh1J34vRLSOeYNJII4Bs8JOZ21j9V5mGSDYDLvahzltPPxNTVCDEhACZCrYO6JQaQsQGlbIghkxYFQWQaaATg2Bs0MQbhoyICDcLEQhD1HZSPnNaz1zzx9YAp8HgKVYKo44CZZBICK622X39bpJ8xqLSBWDFFtdJiMGgAC8ecw7MWWmr95rd41AlcTZC5tghDX8UBdo0ACmu9A+w94Sg5AETQyDgFDcQqASICZIAaQ6+lHwCZZpwSQNI5VBoOgAPpMY3EGyMHgxgJ8frA44XMsgl4sOWGS98tHVgZkZAAyVnucP7wBJgXkXW6idUYtYnYZ/Qj8MkYbqjAC2gpsPwe2JQgYURLKAvpSPqskRVDVqKBfoHTIhpUbBFRjuKyqCy2SSbBoHCkcrZLHzHXB/++lbmaNElBvtTcakFGZeKdu4zSizsGYGEZFi5oBO7D2J3nkfVRQQM+daqKtmwPGg8x7UkAkNAe6XyL9XBcpo6J0pFLuS6My6ENE0yPSwr89CKmcgFNSoChd03azT5NS/u9GINEyl/n1FkLDIy/Tr6ND2hkZg/sH8NA43AEQLP7L0cLni7ol2J826B944E/U1Po1rZ7TEPEyqYkx9az8CIwr5sEaxKwT7eQHuScOc6CC6MA93hUBO+difMFFUApbJICepG657QGSmXPKiFap8q+Hs3YuHHvp+S6L3DV1fY5EbaWAXSALAqlWrMGYAfEy/wQVMqKpO7g6c8crrPNQ8DUNTZmK7MjAsTASMapxf+z7+pn4vanbmke91kPUDiJ7rIDbfQfSpKDq7CTNqDRimgC6kVdUXvivtExf8JE6hWwHAYX6h+uIvtfXd95wOzZ1v5JrmvN1I9HY5DdXRBEAA0ARcZb/wSqB+qNP/zKkTjWhFL5RiFIwA1g8Q1u6ajN80n4oZ9hDOqdiJ2cODMDdrbLLjSHRZqB/nQRrASLers+5U0TT76r5q7Pl2WTmSAP6Uroh1VVZHW+mEs+FWtPz6wPGPJgCKmY3h7p2Lep79A6i6QXgVNUgpA75TQL5zJyb19uBrbgGJ3jherjkBPx03B3XjJU7v3oHYxl2QhoKdN9Gx1cSebQN86X3XiMqa+ruJmtzR7pOIvHQhs7Nq9udac/FZI0PAitHxx6QZ+jgxlAQpV/M8751t04e3tuvYjGlCBk0AQH77HuT2dkOGgoAZQpRtXDmwEV9IbMGWygl4tmYGzKoWXNL3DgLJJPYmSV/w3ZliwhXzOnphPlSefV4KQsZL3W+l3znPnhRXkYmzzTqMNAAYGk3BsRRE/oIDfdiLkmvbQGAdrK8GBU0opwh3JAkjFAQJAgFQZCBjhOEKgdZ0J27oXIOTh3fjNxPOxObGEyHzg7px7rUkjOn3tBA5XV1dFhGp21T2lorkH28tdv9SRpp2wRz4l4qAk/9pOTrGXBE6sElSzBzLbm3/YvcfXoJZWy3NqkqABApDSSjXBaQoTQ8TmBkGFFxojFgBFMwwTh7chvN3/A4bOaB7Lv+6ISfM3dMDLGdm0draqgAgKKO1u998xe3f/JLa9NqA2Lf+Re1nOuYPArVEpA8UWscwAtZJAPCBC9TGbXV2d7eyquNkRKOAq1EcSJT1KPogSke/5gRBghDQjH5hQbo5Pn/381j8jSvsaOO0aycRFVatWkXAOgYAC2hvPPFSq31bll57dbtbO+kSYcSmvlYPDDCzXLZs2dEgwXMZAGwncXPPb5+FCAZgVcYhDAPwPHCxACIBMEAMMDEkATkwXCJYDBS1RkYpuLanZ545T45vqXqBiF4dbXXL+we0Zd9zvz9h0pmPnLR45XWf8foM88TzdiY9/54o0WgROrYkOPqAReZrUo8/fm7vS+uUWRWXVlUltNYAAQSNUvlMICpdU8zIlfmAAKSUDxgSft7h1vlnIBKbsLZMfFTuQUa9SwK43mPvcQ1j3C83/seTN8650RutQscUgPLmBDNzfbpr+4/a77pXW5EQWTXVMOuqwRLQ2TyU40IQgUkDYAhipMsFg0EER2uktQZpzZHKSjHhgvkOgDWl8nrJR8YEASyIqO2jfchRIMGlgoi0jfx9g/c/XJvt3s9GPC5is6ZDWCZ0zkZy41YoXwNUUq0EGA4DBSJIlC4nfR/CNJEdSKgLv3ObmDT37LuJaF8puv48p4nApZRYKdva2oxRlWrMZfEDcvPCwed///xbC65RgaoqWXnKbASaGuBncki9tRkqb4MNAaLSA2jWSALwiCAkwVEKfb6CsvO6YdpMWrT2V7sqK5tOBlAsd558OMvUw7oj1MccyQzv//mOZfcyCYMiUyYj2NwIP5NH6u334OfyYEMCYHCZ+W0GPBCICMxA0lOQIPi2yxfd9T2qrGy6iYicUtofPucPcwqsk0SkqoE7Mo+umjy84R0VnTJZRKZPgp+zkd6wBX4uB1gGmEvhL0DwmGETAUSQRLB9BVcIOImE+uzXrpctnzvrMSJ6sbzlpQ53wh5OWdxn5k8PrX/j25vuuV+FxjfK6KdOgFYKqfWb4WUyoIABrRkQH2ZetkRfkFxis4zS0F5Rx5qa6dRv3DBiIHxHifmX6iOxYh2uCCAAyKvUgz0/eDDoFWxYDXVkxGNIv9sObyQFIxAsV+T8wcAFMAoECAaIGQOuC88QKCRT+oIld4jalmm3E9FAKfSXHZsAbOANZnnN/1L2iWfP6lqzVgVrqmWoeTycfX1wevpAAQuKVRknAQJBMZAt97GSGYOeh6wUsBMJ/5RLLjWmX3Xp60T0y0+q7x8VANq4zZhDc7wsc4Ozd/ePNy+7V8tYBVmVMVgVFci27wQZBjQYmkuf0UHzZaVIakKf6yEvCMK2dagiLs9adrsKGzU3M5j+mppzVDmgjduM8+g8v4/76oMoPP3+svtqCiNDWkYiItQ0AXbXfnh2HkYwAGbGaEUqCCgywyVAMKPf85CXBJXP63Ckgq5+8jE0nnTqVUS0aSWvlAv/QmI7BgAYfQkhwzwzWBhZve0rX5/W9cwzKlBbK0ka0E4RmT1dEAETo7X46E41g5Er8R0GfA95Q0DlsjoYi9Oip5ar8SfPvYqInjzUFx3GDIDRB2PmM5zBfU9vvu5b9d0vr/MD4xoM5fqQIOQ6ukDizyXRD0KfSxJNv+eiaEqodEZX1jeIq59a7tV/6pQriOjZMq94Y6BWHVoleIDzV6Tf37pi05duCmd2vK/MhjqpvBLJERiCUKrzP+D8UsGjmDHCjAHPQ0FK+JmMjo0bJxatXlGsn3HSFUS0Zqxm/tAigEGMD9b6r2Q2vPWLtxZcj0JySIdamqV2XQhoMNEHPb1m/gAAAkOAkdXAoO/DlRJ+Oq2rm1vEVauX27UnzLqciP441s6jvAp9EuepvMOzbPC53/3wtcuv1mYsjNrPnSOCTRPAORteLgchqbSsMAOsAS51eSYBec3o8H34AQsqndbVLRPF1U+vyNVOmXUpEbUdDec/UQqUqjDiPHI/U0+uuen1r35ThU6dLSKTJ5Lbn0D+/d3wbRvClBBgEH+YAlorGCA4ALYrRkErzg0M+ONnnWguWr08F584/fNE9PLRcv6gAJRfVdU+cHFu7ZrnXr78Kq/56r83PNej9Lvb4KXSEJYBYQhIYlhCgHSJ6TUzClojC0KX7XA6ldLxyio549KLcfqdNyfrJ0+/jMh6/Wg6f3AOWAXQQmJbpb6698FHdWjSRBpp302quwdSSgSDAQAaEhoEAaUYRWY4zEgxYzhn63Q6w/EJTfKcxVfJKV+8JDNx/txnFPL/TmS1j75UhaNodJAGRzPz7J5nnn5767X/ZIYaasnJ2tBSwGeGq312lIKtFBxfsasUXKXY1RpaaaqfOlXOWbwQrZdf2N84Y9YjgPELItp/KIrN0YwAKqu6NdGmcYGhQECnOveytizhAFCmATMUIiMShRUOI1oRRSAaRrgyBiMURtP8uWi+6LM76pqnPQBkVxGZQwekFR8Lzn8SDihHgb9478b1y3vf3UJmZZStcKhoRoJ2MBLJBaLhohEO58xoOGUEzKwVjQyYiGQEjD8Bu54lmlY8kE8Ot6AxFqsAUUlePglAuKzA5gDkAdglJevjZ/NYdfyQBY+DAclLWJRPhIye5JDH7EGG/ysIpSMuLEYPQnzcSY/jdtyO23E7bsftuB2343bcjttxO9btfwDGRAsPwfiTaQAAAABJRU5ErkJggg==">
     <link rel="stylesheet" href="../static/styles.css">
     <script src="../static/script.js"></script>
 
@@ -11,21 +17,37 @@
 
   </head>
   <body>
+    <div id="bg-peppers" aria-hidden="true"></div>
     <div class="container-fluid scoreboard-sticky" id="sticky-header">
+      <!-- Sun/moon switch. The knob carries the theme that is on and sits at
+           that end, so it never covers the other icon. Pinned to the corner,
+           which stays clear because the scores are centred in their columns. -->
+      <button id="theme-toggle" class="theme-toggle" type="button" role="switch"
+              aria-checked="false" aria-label="Dark mode">
+        <i class="fas fa-sun ghost s" aria-hidden="true"></i>
+        <i class="fas fa-moon ghost m" aria-hidden="true"></i>
+        <span class="theme-knob" aria-hidden="true">
+          <i class="fas fa-sun"></i><i class="fas fa-moon"></i>
+        </span>
+      </button>
       <div class="row text-center align-items-center gx-1">
-        <div class="col-5">
+        <!-- Four columns rather than 5/2/5: the scores are 70px circles and the
+             names ellipsis, so the middle can give the wordmark room at every
+             width instead of leaving it as dead space. -->
+        <div class="col-4">
           <div class="team-name text-team-red" id="label-team-left">Red</div>
           <div class="score-display text-team-red" id="score-left">0</div>
         </div>
         
-        <div class="col-2">
-          <button id="btn-unlock-config" class="btn btn-sm btn-outline-secondary d-none mb-1 border-0">
+        <div class="col-4">
+          <div class="app-logo"><span class="visually-hidden">Pepper Scoring</span></div>
+          <div class="small text-muted" style="font-size: 0.7rem;" id="current-date-display"></div>
+          <button id="btn-unlock-config" class="btn btn-sm btn-outline-secondary d-none mt-1 border-0">
             <i class="fas fa-lock"></i>
           </button>
-          <div class="small text-muted" style="font-size: 0.7rem;" id="current-date-display"></div>
         </div>
         
-        <div class="col-5">
+        <div class="col-4">
           <div class="team-name text-team-black" id="label-team-right">Black</div>
           <div class="score-display text-team-black" id="score-right">0</div>
         </div>
@@ -76,7 +98,7 @@
 
       <div id="game-rows-container" class="mt-4"></div>
 
-      <div id="finish-game-area" class="fixed-bottom p-3 bg-white border-top shadow-lg d-none" style="z-index: 1030;">
+      <div id="finish-game-area" class="fixed-bottom p-3 border-top shadow-lg d-none" style="z-index: 1030;">
         <button id="btn-upload" class="btn btn-success btn-lg w-100 fw-bold" onclick="uploadGameData()">
           <i class="fas fa-cloud-upload-alt me-2"></i> Upload Game Result
         </button>
