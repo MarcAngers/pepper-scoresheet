@@ -7,8 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A scorekeeper and analytics web app for the card game **Pepper**. The production app
 does **not** run from this repo — it runs on **Google Apps Script (GAS)** with a Google
 Sheet as its database. This repository is the development source / version-controlled
-copy. There is no build, test, or lint tooling; deployment is manual copy-paste into the
-GAS editor.
+copy. There is no test or lint tooling, and the only build is `python deploy/build.py`,
+which stitches each page into the single file GAS needs; deployment itself is manual
+copy-paste into the GAS editor.
 
 ## Critical deployment constraint
 
@@ -20,10 +21,18 @@ own HTML, CSS, and JavaScript. There are two pages, and `doGet` picks between th
 | `index.html` | default (`HtmlService.createTemplateFromFile('index')`) | [templates/host-index.html](templates/host-index.html) + [static/script.js](static/script.js) + [static/styles.css](static/styles.css) |
 | `stats.html` | `?page=stats` | [templates/host-stats.html](templates/host-stats.html) + [static/stats.js](static/stats.js) + [static/stats.css](static/stats.css) |
 
-When deploying, each row is combined into one file in the GAS project. When editing, keep
-that recombination in mind: the host templates reference `../static/...` only so they render
-during local Flask preview — those `<link>`/`<script>` tags become inlined `<style>`/`<script>`
-blocks in the deployed GAS files.
+When editing, keep that recombination in mind: the host templates reference `../static/...`
+only so they render during local Flask preview — those `<link>`/`<script>` tags become
+inlined `<style>`/`<script>` blocks in the deployed GAS files.
+
+**`python deploy/build.py` does the recombining** and writes [deploy/index.html](deploy/index.html)
+and [deploy/stats.html](deploy/stats.html), which are what gets pasted into the GAS editor
+(`Code.gs` is [google-apps-script.js](google-apps-script.js), pasted verbatim — the build does
+not touch it). Those two files are **committed build output**: after changing anything under
+`templates/` or `static/`, re-run the build and commit its result with the same change, or
+`deploy/` quietly goes stale. Nothing enforces that. [deploy/README.md](deploy/README.md) has
+the paste-and-deploy steps, including the new-version step that makes `/exec` actually serve
+the change. The build asserts the two rules below rather than trusting a hand recombine.
 
 Three things the recombine must preserve:
 - **`stats.css` is deliberately loaded *after* Bootstrap** in `host-stats.html`; its rules are

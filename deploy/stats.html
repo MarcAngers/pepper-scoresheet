@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <base target="_top">
+    <!-- The site icon, inlined: this page deploys as one self-contained
+         HTML file, so there is no /favicon.ico for a browser to fetch.
+         Cropped and re-rendered from assets/favicon.ico, which is a
+         single 2048px frame and 1.7 MB. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+    <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+    <script>
+// Pepper stats dashboard — client logic.
+//
+// DEPLOYMENT: this file and static/stats.css are inlined into a single `stats.html`
+// in the Google Apps Script project (served by doGet when ?page=stats), exactly the
+// way script.js/styles.css are inlined into `index.html`. See CLAUDE.md.
+//
+// The backend (getStatsData) hands over the raw parsed game archive and nothing else;
+// every number on this page is aggregated here, so adding a stat is a stats.html
+// change with no Code.gs redeploy. The archive is cached in localStorage and
+// revalidated by game count on each visit.
+
+const STATS_CACHE_KEY = 'pepper_stats_data_v1';
+const IDENTITY_KEY = 'pepper_identity_v1'; // same key the scorekeeper writes
+
+const ROOKIE_GAMES = 10; // under this, a player is tagged "rookie" on leaderboards
+const PEOPLE_MIN = 3;    // shared games before a partner/nemesis verdict is offered
+const BADGE_MIN = 10;    // games before a player can hold a badge
+// Per-game rate badges divide by games played, so a short record swings them wildly
+// (3 peppers in 10 games would outrank 38 in 90). They get a higher floor.
+const RATE_BADGE_MIN = 20;
+const RECENT_GAMES = 10; // the "recent performance" window, and the form dots
+
+const BID_ORDER = ['2', '3', '4', '5', '6', '7', '8', 'Small Pepper', 'Big Pepper'];
+const SUIT_ORDER = ['Spades', 'Hearts', 'Diamonds', 'Clubs', 'No Trump', 'Ladies'];
+const SUIT_GLYPH = {
+  'Spades': '♠', 'Hearts': '♥', 'Diamonds': '♦',
+  'Clubs': '♣', 'No Trump': '', 'Ladies': '♕'
+};
+
+// Mirror of the risk weights in updateMasterStats() (Code.gs) so Risk Tolerance here
+// matches the MasterStats sheet. Keep the two in sync.
+const RISK = {
+  '2': 5, '3': 10, '4': 10, '5': 25, '6': 50,
+  '7': 75, '8': 85, 'Small Pepper': 90, 'Big Pepper': 100
+};
+const PEPPER_POINTS = { 'Small Pepper': 12, 'Big Pepper': 24 };
+
+let games = [];          // chronological
+let roster = [];         // names from the players sheet
+let stats = null;        // output of buildStats()
+let currentUser = null;  // whose card is on screen
+let coPlayStats = {};    // { name: { games, lastPlayed } } for the device identity
+let deviceUser = null;   // the identity this device remembers
+// On by default: without it the Win % board is ten 1-0 rookies at 100% before the
+// first real standing. The switch is the way back to everyone.
+let regularsOnly = true;
+
+// --- BOOT ---------------------------------------------------------------------
+
+// --- THEME -------------------------------------------------------------------
+// applyTheme() is called below as this file is parsed, in <head>, so the page
+// paints in the right theme instead of flashing white first. data-bs-theme goes
+// on alongside our own attribute, which brings Bootstrap's components with us.
+//
+// The two pages may not share a storage origin (the same reason the scorekeeper
+// passes ?me=), so it passes ?theme= as well; whatever arrives that way wins and
+// is written to this origin's storage. In GAS the real query string belongs to
+// the parent frame, so that can only happen after the bridge answers — hence the
+// stored/system guess first and the URL second.
+const THEME_KEY = 'pepper_theme_v1';
+
+function applyTheme(theme) {
+  const t = theme === 'dark' ? 'dark' : 'light';
+  const el = document.documentElement;
+  el.setAttribute('data-theme', t);
+  el.setAttribute('data-bs-theme', t);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false');
+  return t;
+}
+
+function setTheme(theme) {
+  const t = applyTheme(theme);
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ }
+}
+
+function prefersDark() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
+(function () {
+  let stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) { /* private mode */ }
+  applyTheme(stored || (prefersDark() ? 'dark' : 'light'));
+})();
+
+function gasAvailable() {
+  return typeof google !== 'undefined' && google.script && google.script.run;
+}
+
+let booted = false;
+
+$(document).ready(function () {
+  $('#theme-toggle').on('click', function () {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  applyTheme(document.documentElement.getAttribute('data-theme')); // sync aria-checked
+
+  // The real query string belongs to the parent frame when GAS serves this page, so
+  // ?me=<name> has to be fetched through the bridge before the first render.
+  if (typeof google !== 'undefined' && google.script && google.script.url) {
+    google.script.url.getLocation(function (loc) {
+      window.GAS_PARAMS = (loc && loc.parameter) ? loc.parameter : {};
+      boot();
+    });
+    setTimeout(boot, 1500); // safety net: boot anyway if the callback never lands
+  } else {
+    boot();
+  }
+});
+
+function boot() {
+  const urlTheme = readUrlParam('theme');
+  if (urlTheme) setTheme(urlTheme);
+  if (booted) return;
+  booted = true;
+
+  deviceUser = localStorage.getItem(IDENTITY_KEY);
+  currentUser = resolveStartingPlayer();
+  wireBackLink();
+
+  $('#tab-player').on('click', function () { showView('player'); });
+  $('#tab-global').on('click', function () { showView('global'); });
+  $('#btn-pick-player').on('click', openPlayerModal);
+  $('#player-search').on('input', function () { renderPlayerPicker($(this).val()); });
+  $('#player-list').on('click', '.player-option', function () {
+    selectPlayer($(this).attr('data-name'));
+  });
+  // JS owns the default, so the markup and the filter can never disagree.
+  $('#chk-regulars').prop('checked', regularsOnly).on('change', function () {
+    regularsOnly = $(this).is(':checked');
+    renderGlobal();
+  });
+
+  const cache = readStatsCache();
+  if (cache) {
+    applyData(cache.games, cache.roster);
+    $('#loading').addClass('d-none');
+  }
+  loadStatsData(cache ? cache.gameCount : 0);
+}
+
+// Back to the scorekeeper. The sandboxed iframe cannot read the web app URL off
+// window.location, so the backend hands it over.
+function wireBackLink() {
+  if (gasAvailable()) {
+    google.script.run.withSuccessHandler(function (url) {
+      if (url) $('#back-link').attr('href', url);
+    }).getWebAppUrl();
+  } else {
+    $('#back-link').attr('href', '/dev'); // local Flask preview
+  }
+}
+
+// The scorekeeper passes ?me=<name> when it opens this page, which survives the
+// iframe-sandbox origin differing between the two pages. localStorage is the
+// fallback for a direct visit or a bookmark.
+function resolveStartingPlayer() {
+  const fromUrl = readUrlParam('me');
+  if (fromUrl) {
+    localStorage.setItem(IDENTITY_KEY, fromUrl); // remember on this origin too
+    if (!deviceUser) deviceUser = fromUrl;
+    return fromUrl;
+  }
+  return deviceUser;
+}
+
+function readUrlParam(key) {
+  try {
+    const q = new URLSearchParams(window.location.search).get(key);
+    if (q) return q;
+  } catch (e) { /* fall through */ }
+  // Inside GAS the real query string belongs to the parent frame; the page asks
+  // google.script.url for it and stashes the answer here.
+  if (window.GAS_PARAMS && window.GAS_PARAMS[key]) {
+    const v = window.GAS_PARAMS[key];
+    return Array.isArray(v) ? v[0] : v;
+  }
+  return null;
+}
+
+function loadStatsData(knownCount) {
+  const onData = function (res) {
+    if (!res) return;
+    if (res.unchanged) { $('#loading').addClass('d-none'); return; }
+    writeStatsCache(res);
+    applyData(res.games || [], res.roster || []);
+    $('#loading').addClass('d-none');
+  };
+  const onFail = function (err) {
+    $('#loading').addClass('d-none');
+    if (!games.length) {
+      $('#fatal').removeClass('d-none');
+      $('#fatal-text').text('Could not load the game archive. '
+        + ((err && err.message) ? err.message : ''));
+    }
+  };
+
+  if (gasAvailable()) {
+    google.script.run.withSuccessHandler(onData).withFailureHandler(onFail)
+      .getStatsData(knownCount || 0);
+    return;
+  }
+  // Local Flask preview: same payload shape, served from the db snapshot CSVs.
+  fetch('/dev-data/stats.json')
+    .then(function (r) { return r.json(); })
+    .then(onData)
+    .catch(onFail);
+}
+
+function applyData(gameList, rosterList) {
+  games = (gameList || []).slice().sort(function (a, b) {
+    return String(a.date || '').localeCompare(String(b.date || ''));
+  });
+  roster = rosterList || [];
+  stats = buildStats(games);
+  coPlayStats = coPlayFromArchive(deviceUser);
+
+  if (!currentUser || !stats.players[currentUser]) {
+    currentUser = pickFallbackPlayer();
+  }
+  renderPlayer();
+  renderGlobal();
+  $('#content').removeClass('d-none');
+}
+
+// With no remembered identity, lead with whoever has played the most games.
+function pickFallbackPlayer() {
+  let best = null;
+  Object.keys(stats.players).forEach(function (n) {
+    if (!best || stats.players[n].games > stats.players[best].games) best = n;
+  });
+  return best;
+}
+
+function readStatsCache() {
+  try {
+    const raw = localStorage.getItem(STATS_CACHE_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    return (obj && obj.games && obj.games.length) ? obj : null;
+  } catch (e) { return null; }
+}
+
+function writeStatsCache(res) {
+  try {
+    localStorage.setItem(STATS_CACHE_KEY, JSON.stringify({
+      gameCount: res.gameCount, games: res.games, roster: res.roster
+    }));
+  } catch (e) { /* quota or private mode: the page just refetches next visit */ }
+}
+
+// Co-play (who this device plays with, and how recently) is derived straight from
+// the archive rather than read out of the scorekeeper cache: same ordering rule,
+// but it also works on a first visit or a fresh storage origin.
+function coPlayFromArchive(me) {
+  const c = me ? stats.players[me] : null;
+  if (!c) return {};
+  const out = {};
+  const add = function (map) {
+    Object.keys(map).forEach(function (n) {
+      if (!out[n]) out[n] = { games: 0, lastPlayed: '' };
+      out[n].games += map[n].g;
+      if (map[n].last > out[n].lastPlayed) out[n].lastPlayed = map[n].last;
+    });
+  };
+  add(c.partners);
+  add(c.opponents);
+  return out;
+}
+
+// --- AGGREGATION --------------------------------------------------------------
+
+function blankCard(name) {
+  return {
+    name: name, games: 0, wins: 0, losses: 0, pointDiff: 0, first: '', last: '',
+    bids: 0, made: 0, set: 0, riskTotal: 0, bidValueSum: 0, numericBids: 0,
+    byBid: {}, bySuit: {}, perfect: 0,
+    smallPepper: { a: 0, m: 0 }, bigPepper: { a: 0, m: 0 }, ladies: { a: 0, m: 0 },
+    overtricks: 0, madeNumeric: 0, trickSum: 0, pointsAsBidder: 0, pointsLostOnSets: 0,
+    clutch: { a: 0, m: 0 }, closers: 0, closeGames: { g: 0, w: 0 },
+    def: { rounds: 0, sets: 0, stolen: 0, bySuit: {} },
+    partners: {}, opponents: {}, byMonth: {}, log: [], comboCount: {},
+    biggestWin: null, worstLoss: null, biggestComeback: null, longestGame: null,
+    bestBidGame: null
+  };
+}
+
+function tally(bucket, key, made) {
+  if (!bucket[key]) bucket[key] = { a: 0, m: 0 };
+  bucket[key].a++;
+  if (made) bucket[key].m++;
+}
+
+function bidTricks(bid) {
+  if (PEPPER_POINTS[bid]) return 8; // a pepper is a bid for all eight tricks
+  const n = parseInt(bid, 10);
+  return isNaN(n) ? 0 : n;
+}
+
+// Per-round point swing for each team, derived from runningScore (pointsDelta is
+// only present on a handful of archived rounds, so it cannot be relied on).
+function roundDeltas(game) {
+  let pr = 0, pb = 0;
+  return (game.history || []).map(function (r) {
+    const rs = r.runningScore || { red: pr, black: pb };
+    const d = { red: (rs.red || 0) - pr, black: (rs.black || 0) - pb };
+    pr = rs.red || 0; pb = rs.black || 0;
+    return d;
+  });
+}
+
+function buildStats(gameList) {
+  const players = {};
+  const cardFor = function (n) {
+    if (!players[n]) players[n] = blankCard(n);
+    return players[n];
+  };
+
+  const global = {
+    games: 0, rounds: 0, points: 0, redWins: 0, blackWins: 0, sixPlayer: 0,
+    byBid: {}, bySuit: {}, byMonth: {}, marginSum: 0, roundSum: 0,
+    // bid value -> { sum, n } of the bidding team's NET point swing on that round
+    // (their points minus the defenders'), which is what actually walks a team
+    // toward 50. A made 4 scores 4 and hands the defence 4, so it nets nothing.
+    valueByBid: {},
+    firstBidderWins: 0, firstBidderGames: 0, first: '', last: '',
+    records: {
+      comeback: null, blowout: null, longest: null, shortest: null,
+      highScoring: null, peppers: null
+    }
+  };
+
+  gameList.forEach(function (game, gi) {
+    const red = (game.teams && game.teams.red) || [];
+    const black = (game.teams && game.teams.black) || [];
+    const all = red.concat(black);
+    if (!all.length) return;
+
+    const redWon = game.winner === 'Red';
+    const fs = game.finalScore || { red: 0, black: 0 };
+    const margin = Math.abs((fs.red || 0) - (fs.black || 0));
+    const history = game.history || [];
+    const rounds = history.length;
+    const deltas = roundDeltas(game);
+    const date = game.date || '';
+    const month = date.slice(0, 7);
+
+    // --- global, game level
+    global.games++;
+    global.rounds += rounds;
+    global.points += (fs.red || 0) + (fs.black || 0);
+    global.marginSum += margin;
+    global.roundSum += rounds;
+    if (redWon) global.redWins++; else global.blackWins++;
+    if (red.length > 2) global.sixPlayer++;
+    if (!global.first || date < global.first) global.first = date;
+    if (date > global.last) global.last = date;
+    global.byMonth[month] = (global.byMonth[month] || 0) + 1;
+
+    if (rounds && history[0].bidder) {
+      global.firstBidderGames++;
+      const openerRed = red.indexOf(history[0].bidder) !== -1;
+      if (openerRed === redWon) global.firstBidderWins++;
+    }
+
+    // Largest deficit this side faced at any point in the game.
+    const deficitFor = function (side) {
+      const other = side === 'red' ? 'black' : 'red';
+      let worst = 0;
+      history.forEach(function (r) {
+        const rs = r.runningScore || {};
+        worst = Math.max(worst, (rs[other] || 0) - (rs[side] || 0));
+      });
+      return worst;
+    };
+
+    // --- records
+    const label = red.join(' & ') + ' vs ' + black.join(' & ');
+    const rec = global.records;
+    const deficit = deficitFor(redWon ? 'red' : 'black');
+    if (!rec.comeback || deficit > rec.comeback.value) {
+      rec.comeback = { value: deficit, date: date, label: label, winner: game.winner };
+    }
+    if (!rec.blowout || margin > rec.blowout.value) {
+      rec.blowout = { value: margin, date: date, label: label, winner: game.winner };
+    }
+    if (!rec.longest || rounds > rec.longest.value) {
+      rec.longest = { value: rounds, date: date, label: label };
+    }
+    if (!rec.shortest || rounds < rec.shortest.value) {
+      rec.shortest = { value: rounds, date: date, label: label };
+    }
+    const combined = (fs.red || 0) + (fs.black || 0);
+    if (!rec.highScoring || combined > rec.highScoring.value) {
+      rec.highScoring = { value: combined, date: date, label: label };
+    }
+    const pepperCount = history.filter(function (r) {
+      return PEPPER_POINTS[r.bid];
+    }).length;
+    if (!rec.peppers || pepperCount > rec.peppers.value) {
+      rec.peppers = { value: pepperCount, date: date, label: label };
+    }
+
+    // --- per player, game level
+    all.forEach(function (p) {
+      const c = cardFor(p);
+      const onRed = red.indexOf(p) !== -1;
+      const mine = onRed ? (fs.red || 0) : (fs.black || 0);
+      const theirs = onRed ? (fs.black || 0) : (fs.red || 0);
+      const won = onRed === redWon;
+
+      c.games++;
+      if (won) c.wins++; else c.losses++;
+      c.pointDiff += mine - theirs;
+      if (!c.first || date < c.first) c.first = date;
+      if (date > c.last) c.last = date;
+
+      if (!c.byMonth[month]) c.byMonth[month] = { games: 0, wins: 0, diff: 0 };
+      c.byMonth[month].games++;
+      if (won) c.byMonth[month].wins++;
+      c.byMonth[month].diff += mine - theirs;
+
+      if (margin <= 10) { c.closeGames.g++; if (won) c.closeGames.w++; }
+
+      const mates = (onRed ? red : black).filter(function (x) { return x !== p; });
+      const foes = onRed ? black : red;
+      mates.forEach(function (m) {
+        if (!c.partners[m]) c.partners[m] = { g: 0, w: 0, last: '' };
+        c.partners[m].g++;
+        if (won) c.partners[m].w++;
+        if (date > c.partners[m].last) c.partners[m].last = date;
+      });
+      foes.forEach(function (f) {
+        if (!c.opponents[f]) c.opponents[f] = { g: 0, w: 0, last: '' };
+        c.opponents[f].g++;
+        if (won) c.opponents[f].w++;
+        if (date > c.opponents[f].last) c.opponents[f].last = date;
+      });
+
+      c.log.push({
+        date: date, won: won, margin: mine - theirs, rounds: rounds,
+        mates: mates, foes: foes, order: gi
+      });
+
+      if (won) {
+        const def = deficitFor(onRed ? 'red' : 'black');
+        if (!c.biggestComeback || def > c.biggestComeback.value) {
+          c.biggestComeback = { value: def, date: date, foes: foes.join(' & ') };
+        }
+        if (!c.biggestWin || (mine - theirs) > c.biggestWin.value) {
+          c.biggestWin = {
+            value: mine - theirs, date: date, foes: foes.join(' & '),
+            score: mine + '–' + theirs
+          };
+        }
+      } else if (!c.worstLoss || (theirs - mine) > c.worstLoss.value) {
+        c.worstLoss = {
+          value: theirs - mine, date: date, foes: foes.join(' & '),
+          score: mine + '–' + theirs
+        };
+      }
+      if (!c.longestGame || rounds > c.longestGame.value) {
+        c.longestGame = { value: rounds, date: date };
+      }
+    });
+
+    // --- per round
+    const pointsThisGame = {}; // player -> points generated while holding the bid
+    const bidsThisGame = {};   // player -> { a, m }, folded into the log below so
+                               // "last 10 games" can report a bid success rate
+    history.forEach(function (r, ri) {
+      const bidder = r.bidder;
+      const bid = String(r.bid);
+      const suit = r.suit;
+      const made = r.result === 'made';
+      const d = deltas[ri] || { red: 0, black: 0 };
+      const prev = ri > 0
+        ? (history[ri - 1].runningScore || { red: 0, black: 0 })
+        : { red: 0, black: 0 };
+
+      tally(global.byBid, bid, made);
+      tally(global.bySuit, suit, made);
+
+      if (!bidder) return;
+      const bidderRed = red.indexOf(bidder) !== -1;
+      const defTeam = bidderRed ? black : red;
+
+      if (!global.valueByBid[bid]) global.valueByBid[bid] = { sum: 0, n: 0 };
+      global.valueByBid[bid].sum += bidderRed ? (d.red - d.black) : (d.black - d.red);
+      global.valueByBid[bid].n++;
+      const bidDelta = bidderRed ? d.red : d.black;
+      const defDelta = bidderRed ? d.black : d.red;
+
+      // the bidder
+      const c = cardFor(bidder);
+      c.bids++;
+      if (made) c.made++; else c.set++;
+      c.riskTotal += (suit === 'Ladies') ? 100 : (RISK[bid] || 0);
+      tally(c.byBid, bid, made);
+      tally(c.bySuit, suit, made);
+      c.trickSum += (r.tricks || 0);
+      c.pointsAsBidder += bidDelta;
+      pointsThisGame[bidder] = (pointsThisGame[bidder] || 0) + bidDelta;
+      if (!bidsThisGame[bidder]) bidsThisGame[bidder] = { a: 0, m: 0 };
+      bidsThisGame[bidder].a++;
+      if (made) bidsThisGame[bidder].m++;
+      if (!made) c.pointsLostOnSets += Math.abs(bidDelta);
+      if (made && r.tricks === 8) c.perfect++;
+      if (bid === 'Small Pepper') { c.smallPepper.a++; if (made) c.smallPepper.m++; }
+      if (bid === 'Big Pepper') { c.bigPepper.a++; if (made) c.bigPepper.m++; }
+      if (suit === 'Ladies') { c.ladies.a++; if (made) c.ladies.m++; }
+
+      if (!PEPPER_POINTS[bid]) {
+        const nBid = bidTricks(bid);
+        c.bidValueSum += nBid;
+        c.numericBids++;
+        if (made) {
+          c.madeNumeric++;
+          c.overtricks += Math.max(0, (r.tricks || 0) - nBid);
+        }
+      }
+      const combo = bid + ' ' + suit;
+      c.comboCount[combo] = (c.comboCount[combo] || 0) + 1;
+
+      // clutch: somebody was already in sight of 50 when this bid was taken
+      if (Math.max(prev.red || 0, prev.black || 0) >= 40) {
+        c.clutch.a++;
+        if (made) c.clutch.m++;
+      }
+
+      // the defenders
+      defTeam.forEach(function (p) {
+        const dc = cardFor(p);
+        dc.def.rounds++;
+        tally(dc.def.bySuit, suit, made);
+        if (!made) { dc.def.sets++; dc.def.stolen += defDelta; }
+      });
+
+      // Closing it out: on the deciding round the winners either made their own bid
+      // or scuppled the enemy (the agency rule the scorekeeper enforces).
+      if (ri === rounds - 1) {
+        const winners = redWon ? red : black;
+        if (made && winners.indexOf(bidder) !== -1) {
+          cardFor(bidder).closers++;
+        } else if (!made && winners.indexOf(bidder) === -1) {
+          winners.forEach(function (p) { cardFor(p).closers++; });
+        }
+      }
+    });
+
+    Object.keys(pointsThisGame).forEach(function (p) {
+      const c = players[p];
+      if (!c.bestBidGame || pointsThisGame[p] > c.bestBidGame.value) {
+        c.bestBidGame = { value: pointsThisGame[p], date: date };
+      }
+    });
+
+    // This game's log entry was pushed before the rounds were walked, so the bid
+    // counts are attached now that they are known.
+    all.forEach(function (p) {
+      const entry = players[p].log[players[p].log.length - 1];
+      if (!entry) return;
+      const b = bidsThisGame[p] || { a: 0, m: 0 };
+      entry.bids = b.a;
+      entry.made = b.m;
+    });
+  });
+
+  Object.keys(players).forEach(function (n) { derive(players[n]); });
+
+  global.avgMargin = global.games ? global.marginSum / global.games : 0;
+  global.avgRounds = global.games ? global.roundSum / global.games : 0;
+  global.playerCount = Object.keys(players).length;
+
+  const out = { players: players, global: global };
+  out.leaderboards = buildLeaderboards(players);
+  out.badges = buildBadges(players);
+  return out;
+}
+
+function derive(c) {
+  c.winPct = c.games ? c.wins / c.games : 0;
+  c.successPct = c.bids ? c.made / c.bids : 0;
+  c.risk = c.bids ? Math.round(c.riskTotal / c.bids) : 0;
+  c.avgBid = c.numericBids ? c.bidValueSum / c.numericBids : 0;
+  c.avgTricks = c.bids ? c.trickSum / c.bids : 0;
+  c.overtrickRate = c.madeNumeric ? c.overtricks / c.madeNumeric : 0;
+  c.pointsPerBid = c.bids ? c.pointsAsBidder / c.bids : 0;
+  c.setRate = c.def.rounds ? c.def.sets / c.def.rounds : 0;
+  c.clutchPct = c.clutch.a ? c.clutch.m / c.clutch.a : 0;
+  c.peppers = {
+    a: c.smallPepper.a + c.bigPepper.a,
+    m: c.smallPepper.m + c.bigPepper.m
+  };
+  c.pepperPct = c.peppers.a ? c.peppers.m / c.peppers.a : 0;
+  c.rookie = c.games < ROOKIE_GAMES;
+
+  // favourite suit — the most-bid suit, same rule as the MasterStats sheet
+  let fav = '', favN = -1;
+  SUIT_ORDER.forEach(function (s) {
+    const n = c.bySuit[s] ? c.bySuit[s].a : 0;
+    if (n > favN) { favN = n; fav = s; }
+  });
+  c.favSuit = c.bids ? fav : '';
+
+  let combo = '', comboN = 0;
+  Object.keys(c.comboCount).forEach(function (k) {
+    if (c.comboCount[k] > comboN) { comboN = c.comboCount[k]; combo = k; }
+  });
+  c.signature = combo ? { combo: combo, count: comboN } : null;
+
+  // streaks, form and the running differential, in played order
+  c.log.sort(function (a, b) {
+    return String(a.date).localeCompare(String(b.date)) || (a.order - b.order);
+  });
+  let bestW = 0, bestL = 0, runW = 0, runL = 0, running = 0;
+  c.diffSeries = [];
+  c.log.forEach(function (g) {
+    if (g.won) { runW++; runL = 0; } else { runL++; runW = 0; }
+    bestW = Math.max(bestW, runW);
+    bestL = Math.max(bestL, runL);
+    running += g.margin;
+    c.diffSeries.push(running);
+  });
+  if (c.log.length) {
+    const last = c.log[c.log.length - 1];
+    c.streak = { type: last.won ? 'W' : 'L', length: last.won ? runW : runL };
+  } else {
+    c.streak = { type: '', length: 0 };
+  }
+  c.longestWin = bestW;
+  c.longestLoss = bestL;
+  // Kept in played order here; formDots() is what reverses it for display.
+  c.form = c.log.slice(-RECENT_GAMES).map(function (g) {
+    return { won: g.won, date: g.date };
+  });
+
+  // The same window as the form dots, summarised: how this player is going now
+  // rather than across their whole career.
+  const recent = c.log.slice(-RECENT_GAMES);
+  let rWins = 0, rDiff = 0, rBids = 0, rMade = 0;
+  recent.forEach(function (g) {
+    if (g.won) rWins++;
+    rDiff += g.margin;
+    rBids += g.bids || 0;
+    rMade += g.made || 0;
+  });
+  c.recent = {
+    games: recent.length,
+    wins: rWins,
+    losses: recent.length - rWins,
+    winPct: recent.length ? rWins / recent.length : 0,
+    pointDiff: rDiff,
+    bids: rBids,
+    made: rMade,
+    successPct: rBids ? rMade / rBids : 0
+  };
+
+  c.people = {
+    bestPartner: pickPerson(c.partners, 'best'),
+    worstPartner: pickPerson(c.partners, 'worst'),
+    nemesis: pickPerson(c.opponents, 'worst'),
+    victim: pickPerson(c.opponents, 'best'),
+    mostWith: pickPerson(c.partners, 'most'),
+    partnerList: rankPeople(c.partners),
+    opponentList: rankPeople(c.opponents)
+  };
+}
+
+// Best/worst by win rate among people met at least PEOPLE_MIN times; when nobody
+// clears that bar, fall back to the most-played pairing and flag it as thin.
+function pickPerson(map, kind) {
+  const names = Object.keys(map);
+  if (!names.length) return null;
+  const wrap = function (n, thin) {
+    return {
+      name: n, g: map[n].g, w: map[n].w, l: map[n].g - map[n].w,
+      rate: map[n].w / map[n].g, thin: !!thin
+    };
+  };
+  if (kind === 'most') {
+    return wrap(names.reduce(function (a, b) { return map[b].g > map[a].g ? b : a; }), false);
+  }
+  const eligible = names.filter(function (n) { return map[n].g >= PEOPLE_MIN; });
+  const pool = eligible.length ? eligible : names;
+  const better = function (a, b) {
+    const ra = map[a].w / map[a].g, rb = map[b].w / map[b].g;
+    if (ra !== rb) return kind === 'best' ? (rb > ra ? b : a) : (rb < ra ? b : a);
+    return map[b].g > map[a].g ? b : a; // more shared games breaks the tie
+  };
+  return wrap(pool.reduce(better), !eligible.length);
+}
+
+function rankPeople(map) {
+  return Object.keys(map).map(function (n) {
+    return {
+      name: n, g: map[n].g, w: map[n].w,
+      l: map[n].g - map[n].w, rate: map[n].w / map[n].g
+    };
+  }).sort(function (a, b) { return b.g - a.g || a.name.localeCompare(b.name); });
+}
+
+// --- LEADERBOARDS & BADGES ----------------------------------------------------
+
+const BOARDS = [
+  { key: 'winPct', label: 'Win %', fmt: pct, note: 'record', sub: function (c) { return c.wins + '–' + c.losses; } },
+  { key: 'pointDiff', label: 'Point +/-', fmt: signed, note: 'games', sub: function (c) { return c.games + ' games'; } },
+  { key: 'successPct', label: 'Bid success', fmt: pct, note: 'bids', sub: function (c) { return c.bids + ' bids'; }, need: function (c) { return c.bids > 0; } },
+  { key: 'risk', label: 'Risk tolerance', fmt: function (v) { return Math.round(v); }, note: 'bids', sub: function (c) { return c.bids + ' bids'; }, need: function (c) { return c.bids > 0; } },
+  { key: 'setRate', label: 'Defensive set rate', fmt: pct, note: 'defended', sub: function (c) { return c.def.sets + ' of ' + c.def.rounds; }, need: function (c) { return c.def.rounds >= 20; } },
+  { key: 'overtrickRate', label: 'Overtricks per made bid', fmt: function (v) { return v.toFixed(2); }, note: 'made bids', sub: function (c) { return c.madeNumeric + ' made bids'; }, need: function (c) { return c.madeNumeric >= 10; } },
+  { key: 'pepperMade', label: 'Peppers made', fmt: function (v) { return v; }, note: 'attempts', sub: function (c) { return c.peppers.a + ' attempted'; }, need: function (c) { return c.peppers.a > 0; } },
+  { key: 'perfect', label: 'Perfect hands', fmt: function (v) { return v; }, note: 'bids', sub: function (c) { return c.bids + ' bids'; }, need: function (c) { return c.perfect > 0; } }
+];
+
+function boardValue(c, key) {
+  if (key === 'pepperMade') return c.peppers.m;
+  return c[key];
+}
+
+function buildLeaderboards(players) {
+  const out = {};
+  BOARDS.forEach(function (b) {
+    out[b.key] = Object.keys(players)
+      .map(function (n) { return players[n]; })
+      .filter(function (c) { return b.need ? b.need(c) : true; })
+      .map(function (c) {
+        return {
+          name: c.name, value: boardValue(c, b.key), games: c.games,
+          rookie: c.rookie, sub: b.sub(c)
+        };
+      })
+      .sort(function (a, b2) { return b2.value - a.value || b2.games - a.games; });
+  });
+  return out;
+}
+
+// Badges need BADGE_MIN games — a 1-0 newcomer is not the Table Boss.
+//
+// `group` splits the hall of fame three ways, because a raw total and a per-game
+// rate reward opposite things: whoever shows up most will win every counting
+// badge, so each one gets a `rate` counterpart that divides by games played.
+// `other` holds the badges that are already a rate of something that is not games
+// (bid success, set rate) or a single-game record, so they have no counterpart.
+const RATE_FMT = function (v) { return v.toFixed(2); };
+const GAMES_DETAIL = function (c) { return 'in ' + plural(c.games, 'game'); };
+const OF_GAMES = function (get) {
+  return function (c) { return get(c) + ' in ' + plural(c.games, 'game'); };
+};
+
+// --- BADGE ART ----------------------------------------------------------------
+// Every badge is the award rosette from `assets/Pepper Ribbon.jpg`, redrawn in
+// SVG: a pleated scalloped ring, a second pleated layer inside it, two notched
+// tails behind, and a parchment face carrying that badge's glyph. The deployed
+// page is a SINGLE html file in the GAS project, so there is no folder of assets
+// to point at and base64-inlining the art would add megabytes to it. Redrawing
+// the shape also buys the thing the image could not do: the same ribbon in a
+// different colour for every badge, for nothing.
+//
+
+// The bell pepper from the ribbon art, in its own 24x24 box. Traced, not
+// redrawn: the pepper is sealed inside the sticker's white keyline, so a flood
+// fill out from the middle of it lifts the silhouette cleanly — the thing a
+// region trace of a whole painting could never do. Red pixels became the body,
+// green ones the stalk, and the stalk is drawn second because it crosses in
+// front of the shoulder.
+const PEPPER_BODY = 'M7.78 5.08 L9.07 5.20 L9.58 5.39 L10.36 6.02 L11.37 5.55 L12.31 5.51 L11.96 6.37 L11.45 6.92 L10.75 7.19 L9.93 7.11 L9.81 7.39 L9.42 7.70 L10.63 8.17 L12.59 7.62 L14.62 7.54 L14.81 7.31 L14.23 7.15 L13.99 6.84 L14.15 5.71 L14.81 5.82 '
+  + 'L15.32 5.51 L16.22 5.28 L17.24 5.32 L17.94 5.51 L18.96 6.18 L19.78 6.49 L20.13 6.80 L20.64 7.62 L20.91 8.44 L21.07 10.51 L20.76 12.98 L19.50 18.80 L19.11 20.25 L18.21 21.54 L16.69 22.48 L15.21 22.71 L14.62 23.45 L13.49 24.00 L10.16 23.84 L9.54 23.53 '
+  + 'L9.15 23.10 L8.13 23.02 L7.31 22.63 L6.64 22.16 L5.94 21.42 L4.93 19.66 L3.56 14.66 L3.01 12.23 L2.93 10.08 L3.28 8.33 L3.99 6.84 L5.08 6.02 L5.67 5.94 L6.57 5.39Z ';
+const PEPPER_STALK = 'M17.75 0.00 L18.37 0.04 L18.84 0.23 L19.50 0.90 L19.50 1.72 L19.19 2.58 L18.80 2.89 L17.98 2.85 L17.39 2.62 L17.00 2.15 L16.10 2.46 L15.40 3.13 L14.93 3.83 L14.03 5.79 L13.95 6.92 L14.23 7.23 L14.70 7.39 L12.90 7.54 L12.00 7.70 L10.94 8.09 '
+  + 'L10.59 8.09 L9.50 7.70 L9.85 7.47 L9.93 7.19 L10.91 7.23 L11.45 7.00 L12.04 6.37 L12.39 5.63 L12.39 5.28 L13.13 3.71 L14.11 2.35 L15.01 1.45 L15.87 0.82Z ';
+// The one lighter plane the deck paints down a pepper's left side. Hand-drawn —
+// the art renders it as a specular highlight, which does not trace.
+const PEPPER_FACET = 'M7.4 7.8C5.5 9.8 4.7 12.3 4.9 15.2 5.1 18.1 5.9 20.4 6.9 22.1'
+  + ' 5.9 18 6 12.1 7.4 7.8Z';
+
+// Must match --deck-parchment in stats.css: the rosette is drawn by JS, so the
+// one colour the SVG needs is repeated here rather than read from the token.
+// (A var() inside an SVG presentation attribute is not safe on every phone.)
+const DECK_PARCHMENT = '#f5f1e1';
+
+// Sampled straight off the ribbon art. The stalk green is the one colour that
+// does not follow the badge hue — every other part of the ribbon recolours, and
+// the stem staying green is what keeps fifteen of them reading as peppers. The
+// taupe is the under-layer the art shows between the outer pleats and the pepper.
+const STALK_GREEN = '#6f9335';
+const RIBBON_TAUPE = '#a69988';
+const RIBBON_TAUPE_DARK = '#877664';
+// The art's white sticker keyline, which is what stops pleat, tail and face from
+// running into one another. On the parchment card it also outlines the whole thing.
+const RIBBON_EDGE = '#ffffff';
+
+// Mix a hex toward white (amt > 0) or black (amt < 0). The rosette needs two
+// shades of each badge hue for its pleats; this makes the second one.
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) {
+    const x = amt < 0 ? v * (1 + amt) : v + (255 - v) * amt;
+    return ('0' + Math.max(0, Math.min(255, Math.round(x))).toString(16)).slice(-2);
+  });
+  return '#' + ch.join('');
+}
+
+// A five-petal flower in the deck's manner, in the glyphs' own 24x24 box. The
+// colours come through as the "C"/"P" placeholders, so it substitutes like any
+// other glyph markup. `r` is the outer reach, petal tip to centre.
+function flowerAt(cx, cy, r) {
+  let s = '<g fill="C">';
+  for (let i = 0; i < 5; i++) {
+    s += '<ellipse cx="' + cx + '" cy="' + (cy - r * 0.567).toFixed(2)
+      + '" rx="' + (r * 0.279).toFixed(2) + '" ry="' + (r * 0.433).toFixed(2)
+      + '" transform="rotate(' + i * 72 + ' ' + cx + ' ' + cy + ')"/>';
+  }
+  return s + '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.24).toFixed(2) + '" fill="P"/>';
+}
+
+// One entry per key in BADGE_DEFS, so a badge and its art are matched by key and
+// nothing has to stay in list order.
+//
+// `hue` colours the rosette and the glyph; each is a pepper variety from the deck
+// and every one clears 3:1 against the pale pepper it is drawn on. It is
+// decoration, never meaning — the glyph shape and the title carry that, so a
+// reader who cannot separate two ribbons loses nothing.
+//
+// `g` is the glyph, drawn in a 24x24 box laid over the pepper's body. Two
+// placeholders are substituted in: "C" becomes the hue and "P" becomes the
+// parchment, which is how a glyph knocks detail back out of its own filled shape
+// (the keyhole, the broom's bristle lines). An entry may add `box` to place its
+// glyph somewhere other than the default, the way the crown rides high.
+const BADGE_ART = {
+  // raw
+  machine: { hue: '#2f5d35', g: '<path d="M12 3.6V20.4M3.6 12H20.4" fill="none" stroke="C" stroke-width="3.4" stroke-linecap="round"/>' },
+  // the crown has to stay ON the pepper: drawn any higher its points cross onto
+  // the rosette, which is the same hue, and vanish
+  pepperking: { hue: '#8a6a12', box: { scale: 0.76, cx: 32, cy: 31.8 }, g: '<path d="M3.2 15.6 L4.8 4.8 L9.2 9.8 L12 3 L14.8 9.8 L19.2 4.8 L20.8 15.6Z" fill="C"/><path d="M3.6 16.4h16.8v3.4H3.6Z" fill="C"/>' },
+  perfectionist: { hue: '#b03220', g: '<circle cx="12" cy="12" r="9.3" fill="none" stroke="C" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="C" stroke-width="2"/><circle cx="12" cy="12" r="1.9" fill="C"/>' },
+  ladies: { hue: '#8e2f52', g: '<g fill="C"><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.1" rx="2.9" ry="4.5" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2.5" fill="P"/>' },
+  closer: { hue: '#36323f', g: '<path d="M7.6 10.6V7.9a4.4 4.4 0 0 1 8.8 0v2.7" fill="none" stroke="C" stroke-width="2.1"/><rect x="4.9" y="10.2" width="14.2" height="9.8" rx="2.2" fill="C"/><circle cx="12" cy="14.3" r="1.7" fill="P"/><rect x="11.2" y="14.6" width="1.6" height="3.4" rx="0.8" fill="P"/>' },
+
+  // rate
+  needle: { hue: '#1d6b4f', g: '<g fill="C"><rect x="3.6" y="13" width="4.2" height="7.2" rx="1.2"/><rect x="9.9" y="9" width="4.2" height="11.2" rx="1.2"/><rect x="16.2" y="4.4" width="4.2" height="15.8" rx="1.2"/></g>' },
+  // A table mill, drawn off the real thing: screw finial, onion-domed head, two
+  // turned rings at the neck, a WAISTED shaft that pinches in below the neck and
+  // flares to the foot, and two more rings round the base. The waist and the dome
+  // are what make it a grinder rather than a lamp — a straight taper read as a
+  // pawn, a bell and a lampshade in turn. It is far taller than it is wide, so
+  // `box` keeps it a touch under the other glyphs' scale rather than over it.
+  peppermill: { hue: '#8a5a2b', box: { scale: 0.97, cx: 32, cy: 32 }, g: '<rect x="11.1" y="0.2" width="1.8" height="1.6" rx="0.6" fill="C"/><path d="M7.4 6.3C6.9 3.2 9 1.3 12 1.3S17.1 3.2 16.6 6.3Z" fill="C"/><path d="M7.4 6.3H16.6L15.3 10.3H8.7Z" fill="C"/><path d="M8.7 10.3Q10.4 15.6 7.4 20.6H16.6Q13.6 15.6 15.3 10.3Z" fill="C"/><path d="M7.3 20.6h9.4l0.35 2.9H6.95Z" fill="C"/><g stroke="P" stroke-width="1"><path d="M7.9 7.5h8.2"/><path d="M8.2 9.1h7.6"/><path d="M7.3 21.5h9.4"/><path d="M7.2 22.7h9.6"/></g>' },
+  sweeper: { hue: '#4a7a35', g: '<path d="M19 3 L12.6 9.4" fill="none" stroke="C" stroke-width="2.3" stroke-linecap="round"/><path d="M10.9 8.1 L15.9 13.1 L9.1 20.9 L3.1 14.9Z" fill="C"/><path d="M10.4 9.3 L14.7 13.6" stroke="P" stroke-width="1.5"/><g stroke="P" stroke-width="1.1"><path d="M9.2 12.2 L5.4 16.1"/><path d="M11 14 L7.2 17.9"/><path d="M12.8 15.8 L9.6 19.5"/></g>' },
+  // three flowers, biggest in front: Ladies' Choice is one flower, and this is
+  // the same feat over and over. Stems and a bouquet wrap were tried first and
+  // collapsed into a smudge at 40px
+  court: { hue: '#5b3a6e', g: flowerAt(12, 6.6, 5.6) + flowerAt(6.2, 16.8, 5.4) + flowerAt(17.8, 16.8, 5.4) },
+
+  // other
+  boss: { hue: '#1f3a28', g: '<circle cx="12" cy="3.3" r="2.2" fill="C"/><path d="M12 6.4 L14.2 10.8 L17.7 7.7 L17.2 11.5 L20 10.3 L17.7 16.1 H6.3 L4 10.3 L6.8 11.5 L6.3 7.7 L9.8 10.8Z" fill="C"/><path d="M6 17.2h12l1.1 3.4H4.9Z" fill="C"/>' },
+  reliable: { hue: '#3d6b2e', g: '<circle cx="12" cy="12" r="9.3" fill="none" stroke="C" stroke-width="2.2"/><path d="M7.2 12.3 l3.4 3.4 6.3-7.2" fill="none" stroke="C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+  cannon: { hue: '#a84a16', g: '<g transform="rotate(-12 12 12)"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3.6" fill="none" stroke="C" stroke-width="2.1"/><g fill="C"><circle cx="9" cy="9" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15" cy="15" r="1.6"/></g></g>' },
+  wall: { hue: '#8c3b22', g: '<g fill="none" stroke="C" stroke-width="1.9" stroke-linejoin="round"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="1.4"/><path d="M3.2 9.7h17.6M3.2 14.3h17.6M12 5.2v4.5M7.6 9.7v4.6M16.4 9.7v4.6M12 14.3v4.5"/></g>' },
+  sandbag: { hue: '#4f5a6e', g: '<g fill="none" stroke="C" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6h7.2l-7.2 7.6h7.2" stroke-width="2.1"/><path d="M4.6 13.1h6l-6 6.2h6" stroke-width="1.9"/></g>' },
+  comeback: { hue: '#a9560c', g: '<path d="M3.4 16.8 L8.2 10.8 L11.6 14 L18.8 5.8" fill="none" stroke="C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 5.4h5.2v5.2" fill="none" stroke="C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' }
+};
+
+// --- the rosette --------------------------------------------------------------
+// Geometry of the ribbon, in the 64x82 box every badge is drawn in. CX/CY is the
+// rosette centre; the tails hang from it and the pleats ring it.
+const ROS = {
+  cx: 32, cy: 30,
+  pleats: 18,
+  outerR: 23.4, outerLobe: 4.4,   // tips land at 27.8
+  innerR: 18.6, innerLobe: 3.0,   // the taupe layer, half a pleat out of phase
+  faceR: 16.2,
+  tailLean: 19, tailHalf: 7.6, tailTop: 30, tailEnd: 79, tailNotch: 9
+};
+
+// One ring of the rosette: a pie wedge per pleat plus a rounded lobe on the end of
+// each, the two shades alternating so the thing reads as folded paper. `phase`
+// turns the ring half a pleat so the layer behind peeks out between the pleats in
+// front. `pad` grows every piece by the same amount, which is how the white
+// keyline is drawn — the identical ring, fattened, underneath.
+function rosetteRing(r, lobe, a, b, phase, pad) {
+  const step = Math.PI * 2 / ROS.pleats;
+  const R = r + pad;
+  let s = '';
+  for (let i = 0; i < ROS.pleats; i++) {
+    const t0 = phase + i * step, t1 = t0 + step;
+    const col = pad ? RIBBON_EDGE : (i % 2 ? b : a);
+    s += '<path fill="' + col + '" d="M' + ROS.cx + ' ' + ROS.cy
+      + 'L' + (ROS.cx + Math.cos(t0) * R).toFixed(2) + ' ' + (ROS.cy + Math.sin(t0) * R).toFixed(2)
+      + 'A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 '
+      + (ROS.cx + Math.cos(t1) * R).toFixed(2) + ' ' + (ROS.cy + Math.sin(t1) * R).toFixed(2) + 'Z"/>'
+      + '<circle fill="' + col + '" r="' + (lobe + pad).toFixed(2)
+      + '" cx="' + (ROS.cx + Math.cos(t0 + step / 2) * r).toFixed(2)
+      + '" cy="' + (ROS.cy + Math.sin(t0 + step / 2) * r).toFixed(2) + '"/>';
+  }
+  return s;
+}
+
+// One tail: a straight ribbon with a V bitten out of the end, leaned away from
+// centre and split down the middle into a lit half and a shaded half.
+function rosetteTail(lean, a, b) {
+  const h = ROS.tailHalf, x = ROS.cx, y0 = ROS.tailTop, y1 = ROS.tailEnd, v = y1 - ROS.tailNotch;
+  const whole = 'M' + (x - h) + ' ' + y0 + 'H' + (x + h) + 'V' + y1 + 'L' + x + ' ' + v
+    + 'L' + (x - h) + ' ' + y1 + 'Z';
+  return '<g transform="rotate(' + lean + ' ' + ROS.cx + ' ' + ROS.cy + ')">'
+    + '<path d="' + whole + '" fill="' + RIBBON_EDGE + '" stroke="' + RIBBON_EDGE
+    + '" stroke-width="2.6" stroke-linejoin="round"/>'
+    + '<path fill="' + a + '" d="M' + (x - h) + ' ' + y0 + 'H' + x + 'V' + v
+    + 'L' + (x - h) + ' ' + y1 + 'Z"/>'
+    + '<path fill="' + b + '" d="M' + x + ' ' + y0 + 'H' + (x + h) + 'V' + y1
+    + 'L' + x + ' ' + v + 'Z"/>'
+    + '</g>';
+}
+
+// The card wears the badge's colour too. Each part gets BOTH a light-theme and a
+// dark-theme mix of the hue, and the stylesheet picks a set — that way the
+// sun/moon switch costs nothing, because no badge has to be drawn again.
+function badgeSkin(key) {
+  const art = BADGE_ART[key];
+  if (!art) return '';
+  const h = art.hue;
+  return ' style="--badge-hue:' + h
+    + ';--badge-face-l:' + shade(h, 0.88) + ';--badge-face-d:' + shade(h, -0.52)
+    + ';--badge-edge-l:' + shade(h, 0.52) + ';--badge-edge-d:' + shade(h, 0.2)
+    + ';--badge-plate-l:' + h + ';--badge-plate-d:' + shade(h, 0.46) + '"';
+}
+
+// The rosette all fifteen badges share. Back to front: tails, the pleated ring in
+// the badge's hue, the taupe layer showing through behind it, the pepper, and the
+// glyph on the pepper's face. Everything but the stalk is mixed from `hue`, so a
+// badge still declares exactly one colour.
+//
+// PEP places the pepper: its 24x24 box, blown up and centred so it covers the
+// rosette the way the art does. GLYPH sits on the body, which is lower than the
+// box centre because the stalk takes up the top of it.
+const PEP = { scale: 1.74, cx: 32, cy: 27.5 };
+const GLYPH = { scale: 0.92, cx: 32, cy: 32.5 };
+
+function inBox(spec) {
+  return 'translate(' + spec.cx + ' ' + spec.cy + ') scale(' + spec.scale + ') translate(-12 -12)';
+}
+
+function badgeMedal(key) {
+  const art = BADGE_ART[key];
+  if (!art) return '';
+  const c = art.hue;
+  const step = Math.PI * 2 / ROS.pleats;
+  const pep = inBox(PEP);
+  const glyph = art.g
+    .split('"C"').join('"' + c + '"')
+    .split('"P"').join('"' + DECK_PARCHMENT + '"');
+  return '<svg class="badge-medal" viewBox="0 0 64 82" aria-hidden="true" focusable="false">'
+    + rosetteTail(ROS.tailLean, c, shade(c, 0.18))
+    + rosetteTail(-ROS.tailLean, c, shade(c, 0.18))
+    + rosetteRing(ROS.outerR, ROS.outerLobe, c, shade(c, -0.22), -Math.PI / 2, 1.3)
+    + rosetteRing(ROS.outerR, ROS.outerLobe, c, shade(c, -0.22), -Math.PI / 2, 0)
+    + rosetteRing(ROS.innerR, ROS.innerLobe, RIBBON_TAUPE, RIBBON_TAUPE_DARK, -Math.PI / 2 + step / 2, 0)
+    // body first, then the stalk over its shoulder — each laid on its own white
+    // keyline, which is what the sticker art uses to separate them
+    + '<g transform="' + pep + '">'
+    + '<path d="' + PEPPER_BODY + '" fill="' + RIBBON_EDGE + '" stroke="' + RIBBON_EDGE
+    + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="' + PEPPER_BODY + '" fill="' + shade(c, 0.6) + '"/>'
+    + '<path d="' + PEPPER_FACET + '" fill="' + shade(c, 0.74) + '"/>'
+    + '<path d="' + PEPPER_STALK + '" fill="' + RIBBON_EDGE + '" stroke="' + RIBBON_EDGE
+    + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="' + PEPPER_STALK + '" fill="' + STALK_GREEN + '"/>'
+    + '</g>'
+    + '<g transform="' + inBox(art.box || GLYPH) + '">' + glyph + '</g>'
+    + '</svg>';
+}
+
+const BADGE_DEFS = [
+  // --- raw totals -----------------------------------------------------------
+  { key: 'machine', group: 'raw', title: 'Point Machine', blurb: 'Best point differential', metric: function (c) { return c.pointDiff; }, fmt: signed, detail: GAMES_DETAIL },
+  { key: 'pepperking', group: 'raw', title: 'Pepper King', blurb: 'Most peppers made', metric: function (c) { return c.peppers.m; }, fmt: function (v) { return v; }, need: function (c) { return c.peppers.m > 0; }, detail: GAMES_DETAIL },
+  { key: 'perfectionist', group: 'raw', title: 'Perfectionist', blurb: 'Most perfect hands (all 8 tricks)', metric: function (c) { return c.perfect; }, fmt: function (v) { return v; }, need: function (c) { return c.perfect > 0; }, detail: GAMES_DETAIL },
+  { key: 'ladies', group: 'raw', title: 'Ladies’ Choice', blurb: 'Most Ladies bids made', metric: function (c) { return c.ladies.m; }, fmt: function (v) { return v; }, need: function (c) { return c.ladies.m > 0; }, detail: GAMES_DETAIL },
+  { key: 'closer', group: 'raw', title: 'The Closer', blurb: 'Most game-winning final rounds', metric: function (c) { return c.closers; }, fmt: function (v) { return v; }, need: function (c) { return c.closers > 0; }, detail: GAMES_DETAIL },
+
+  // --- the same things, per game --------------------------------------------
+  { key: 'needle', group: 'rate', title: 'Needle Mover', blurb: 'Best point differential per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.pointDiff / c.games : 0; }, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1); }, detail: OF_GAMES(function (c) { return signed(c.pointDiff); }) },
+  { key: 'peppermill', group: 'rate', title: 'Pepper Grinder', blurb: 'Most peppers made per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.peppers.m / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.peppers.m > 0; }, detail: OF_GAMES(function (c) { return c.peppers.m; }) },
+  { key: 'sweeper', group: 'rate', title: 'Clean Sweeper', blurb: 'Most perfect hands per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.perfect / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.perfect > 0; }, detail: OF_GAMES(function (c) { return c.perfect; }) },
+  { key: 'court', group: 'rate', title: 'Court Regular', blurb: 'Most Ladies bids made per game', minGames: RATE_BADGE_MIN, metric: function (c) { return c.games ? c.ladies.m / c.games : 0; }, fmt: RATE_FMT, need: function (c) { return c.ladies.m > 0; }, detail: OF_GAMES(function (c) { return c.ladies.m; }) },
+
+  // --- neither a count nor a per-game rate ----------------------------------
+  { key: 'boss', group: 'other', title: 'Table Boss', blurb: 'Best win rate', metric: function (c) { return c.winPct; }, fmt: pct, detail: function (c) { return c.wins + '–' + c.losses; } },
+  { key: 'reliable', group: 'other', title: 'Ol’ Reliable', blurb: 'Highest bid success rate', metric: function (c) { return c.successPct; }, fmt: pct, need: function (c) { return c.bids >= 20; }, detail: OF_GAMES(function (c) { return c.bids + ' bids'; }) },
+  { key: 'cannon', group: 'other', title: 'Loose Cannon', blurb: 'Highest risk tolerance', metric: function (c) { return c.risk; }, fmt: function (v) { return Math.round(v); }, need: function (c) { return c.bids >= 20; }, detail: OF_GAMES(function (c) { return c.bids + ' bids'; }) },
+  { key: 'wall', group: 'other', title: 'Iron Wall', blurb: 'Scupples the most enemy bids', metric: function (c) { return c.setRate; }, fmt: pct, need: function (c) { return c.def.rounds >= 50; }, detail: function (c) { return c.def.sets + ' of ' + c.def.rounds + ' defended'; } },
+  { key: 'sandbag', group: 'other', title: 'Sleeper Agent', blurb: 'Most overtricks per made bid (bids low, takes the lot)', metric: function (c) { return c.overtrickRate; }, fmt: function (v) { return v.toFixed(2) + ' pts'; }, need: function (c) { return c.madeNumeric >= 20; }, detail: function (c) { return c.overtricks + ' spare tricks made'; } },
+  { key: 'comeback', group: 'other', title: 'Comeback Kid', blurb: 'Clawed back the biggest deficit', metric: function (c) { return c.biggestComeback ? c.biggestComeback.value : 0; }, fmt: function (v) { return v + ' pts'; }, detail: function (c) { return c.biggestComeback ? prettyDate(c.biggestComeback.date) : ''; } }
+];
+
+// Order on the page, and the order these are read in. Performance leads because
+// a per-game rate is the fairest thing to lead with: it does not simply reward
+// whoever has shown up most. Career Totals go last for the same reason, and its
+// note no longer says "the same feats" — by then the reader has already met them.
+const BADGE_GROUPS = [
+  { key: 'rate', title: 'Performance', note: 'Feats of consistent performance over many games. At least ' + RATE_BADGE_MIN + ' games required.' },
+  { key: 'other', title: 'Distinction', note: 'One-off records in various categories.' },
+  { key: 'raw', title: 'Career Totals', note: 'Cumulative stat totals, so people at the table most often tend to own them.' }
+];
+
+function buildBadges(players) {
+  const all = Object.keys(players).map(function (n) { return players[n]; });
+
+  const held = {}; // player -> [badge]
+  const list = [];
+  const groups = { raw: [], rate: [], other: [] };
+
+  BADGE_DEFS.forEach(function (b) {
+    const floor = b.minGames || BADGE_MIN;
+    const eligible = all.filter(function (c) {
+      return c.games >= floor && (b.need ? b.need(c) : true);
+    });
+    if (!eligible.length) return;
+    const winner = eligible.reduce(function (a, c) {
+      return b.metric(c) > b.metric(a) ? c : a;
+    });
+    if (!b.metric(winner)) return;
+    const entry = {
+      key: b.key, title: b.title, blurb: b.blurb,
+      group: b.group || 'other',
+      holder: winner.name, value: b.fmt(b.metric(winner)),
+      detail: b.detail ? b.detail(winner) : ''
+    };
+    list.push(entry);
+    groups[entry.group].push(entry);
+    if (!held[winner.name]) held[winner.name] = [];
+    held[winner.name].push(entry);
+  });
+  return { list: list, groups: groups, held: held };
+}
+
+// --- FORMATTING ---------------------------------------------------------------
+
+function pct(v) { return Math.round(v * 100) + '%'; }
+function pct1(v) { return (v * 100).toFixed(1) + '%'; }
+function signed(v) { return (v > 0 ? '+' : '') + v; }
+function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+function streakText(st) {
+  const one = st.type === 'W' ? 'win' : 'loss';
+  const many = st.type === 'W' ? 'wins' : 'losses';
+  return st.length + ' ' + (st.length === 1 ? one : many);
+}
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function prettyDate(iso) {
+  if (!iso) return '—';
+  const parts = String(iso).split('-');
+  if (parts.length !== 3) return iso;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[parseInt(parts[1], 10) - 1] + ' ' + parseInt(parts[2], 10) + ' ' + parts[0];
+}
+function monthLabel(key) {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const parts = String(key).split('-');
+  return months[parseInt(parts[1], 10) - 1] || key;
+}
+function suitChip(suit) {
+  const glyph = SUIT_GLYPH[suit];
+  if (!glyph) return escapeHtml(suit); // No Trump carries its own name
+  const red = (suit === 'Hearts' || suit === 'Diamonds') ? ' suit-red' : '';
+  return '<span class="suit-glyph' + red + '">' + glyph + '</span> ' + escapeHtml(suit);
+}
+
+// --- CHART PRIMITIVES --------------------------------------------------------
+//
+// Deliberately small and dependency-free: CSS meters/bars plus two inline SVGs.
+// Marks follow one spec throughout — thin, one accent hue for magnitude, hairline
+// axes, values carried as text in ink colours rather than coloured text. Made/set
+// is never encoded as a green/red pair (that pair is indistinguishable under
+// deuteranopia); success is a single-hue meter and the status colours appear only
+// next to a glyph or letter that repeats the meaning.
+
+// A meter: proportion of one whole. Fill is the accent, track a lighter step of
+// the same ramp, so the unfilled part still reads as part of the bar.
+// Quality bands for a rate: 0-40 poor, 40-60 low, 60-80 mid, 80+ high. The same
+// bands everywhere a percentage is drawn — including rates that are bad news for
+// the player reading them, such as how often the enemy makes it. A high bar is
+// always the same colour, whoever it belongs to.
+function levelClass(value) {
+  const v = value || 0;
+  if (v >= 0.8) return 'lvl-high';
+  if (v >= 0.6) return 'lvl-mid';
+  if (v >= 0.4) return 'lvl-low';
+  return 'lvl-poor';
+}
+
+// A rate, 0-1, colour-coded by band. The colour is redundant with the fill length
+// and the percentage printed beside it, never the only cue.
+function meter(value) {
+  const w = Math.max(0, Math.min(1, value || 0)) * 100;
+  return '<div class="meter ' + levelClass(value) + '">'
+    + '<div class="meter-fill" style="width:' + w.toFixed(1) + '%"></div></div>';
+}
+
+// A magnitude bar, scaled against the biggest value in its own list (or against
+// a fixed total, where the length is meant to read as a share).
+function bar(value, max, cls) {
+  const w = max > 0 ? (value / max) * 100 : 0;
+  return '<div class="barline' + (cls ? ' ' + cls : '') + '">'
+    + '<div class="barline-fill" style="width:' + w.toFixed(1) + '%"></div></div>';
+}
+
+function tile(label, value, sub) {
+  return '<div class="tile">'
+    + '<div class="tile-label">' + escapeHtml(label) + '</div>'
+    + '<div class="tile-value">' + value + '</div>'
+    + (sub ? '<div class="tile-sub">' + sub + '</div>' : '')
+    + '</div>';
+}
+
+function hero(value, label) {
+  return '<div class="hero"><div class="hero-value">' + value + '</div>'
+    + '<div class="hero-label">' + escapeHtml(label) + '</div></div>';
+}
+
+function section(title, body, extraClass) {
+  return '<section class="panel ' + (extraClass || '') + '">'
+    + '<h2 class="panel-title">' + title + '</h2>' + body + '</section>';
+}
+
+function emptyNote(text) {
+  return '<p class="empty-note">' + escapeHtml(text) + '</p>';
+}
+
+// Rounded only on the data end (square at the baseline), per the mark spec.
+function topRoundedRect(x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h);
+  return 'M' + x + ' ' + (y + h)
+    + 'V' + (y + rr)
+    + 'q0 ' + (-rr) + ' ' + rr + ' ' + (-rr)
+    + 'h' + (w - 2 * rr)
+    + 'q' + rr + ' 0 ' + rr + ' ' + rr
+    + 'V' + (y + h) + 'Z';
+}
+
+// Round gridline values: at most `count` steps of 1/2/5 x a power of ten, with the
+// top tick the first such step at or above the data — so the scale ends just above
+// the tallest column instead of floating well clear of it.
+function niceTicks(max, count, integer) {
+  count = count || 6;
+  const hi = max > 0 ? max : 1;
+  let raw = hi / count;
+  // Counts of things have no half-steps: never offer a gridline at 2.5 games.
+  if (integer && raw < 1) raw = 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const steps = [1, 2, 5, 10];
+  let step = 10 * mag;
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i] * mag >= raw) { step = steps[i] * mag; break; }
+  }
+  if (integer) step = Math.max(1, Math.round(step));
+  const top = Math.ceil(hi / step) * step;
+  const out = [];
+  for (let v = 0; v <= top + step * 1e-9; v += step) {
+    out.push(Math.round(v * 1000) / 1000);
+  }
+  return out;
+}
+
+// Monthly activity columns, with a gridline per round value so every bar can be
+// read off the scale (labelling only the peak left the rest unreadable). Height
+// includes the x-axis band so the card never grows its own scrollbar.
+function columnChart(rows, opts) {
+  opts = opts || {};
+  if (!rows.length) return emptyNote('No games yet.');
+  const W = 560, H = 150, PAD_L = 26, PAD_R = 4, AXIS = 18, TOP = 10;
+  const plotH = H - AXIS - TOP;
+  const band = (W - PAD_L - PAD_R) / rows.length;
+  const barW = Math.min(24, band - 8);
+  const dataMax = Math.max.apply(null, rows.map(function (r) { return r.value; })) || 1;
+  const ticks = niceTicks(dataMax, 6, true);
+  const max = ticks[ticks.length - 1] || 1;
+  const y = function (v) { return TOP + plotH - (v / max) * plotH; };
+
+  let svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" '
+    + 'aria-label="' + escapeHtml(opts.aria || 'Games per month') + '">';
+
+  // Gridlines first, so the columns sit on top of them.
+  ticks.forEach(function (t) {
+    const ty = y(t);
+    svg += '<line x1="' + PAD_L + '" y1="' + ty.toFixed(1) + '" x2="' + (W - PAD_R)
+      + '" y2="' + ty.toFixed(1) + '" class="' + (t === 0 ? 'axis-line' : 'grid-line') + '" />';
+    svg += '<text x="' + (PAD_L - 6) + '" y="' + (ty + 3.5).toFixed(1)
+      + '" class="axis-text" text-anchor="end">' + t + '</text>';
+  });
+
+  rows.forEach(function (r, i) {
+    const h = (r.value / max) * plotH;
+    const x = PAD_L + i * band + (band - barW) / 2;
+    svg += '<g><title>' + escapeHtml(r.label + ': ' + plural(r.value, 'game')) + '</title>'
+      + '<path d="' + topRoundedRect(x, y(r.value), barW, Math.max(h, 1), 4) + '" class="col" />'
+      + '</g>';
+    svg += '<text x="' + (x + barW / 2) + '" y="' + (H - 5) + '" class="axis-text" '
+      + 'text-anchor="middle">' + escapeHtml(r.short) + '</text>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+// Running point differential across every game played, with a zero baseline.
+function sparkline(series) {
+  if (!series || series.length < 2) return emptyNote('Needs a couple of games first.');
+  const W = 560, H = 120, PAD = 6, TOP = 14, BOT = 14;
+  const plotH = H - TOP - BOT;
+  const max = Math.max.apply(null, series), min = Math.min.apply(null, series);
+  const hi = Math.max(max, 0), lo = Math.min(min, 0);
+  const span = (hi - lo) || 1;
+  const x = function (i) { return PAD + (i / (series.length - 1)) * (W - 2 * PAD); };
+  const y = function (v) { return TOP + (hi - v) / span * plotH; };
+
+  let d = '';
+  series.forEach(function (v, i) { d += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+
+  const last = series[series.length - 1];
+  const zeroY = y(0).toFixed(1);
+  const labelLeft = x(series.length - 1) > W - 60;
+
+  let svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" '
+    + 'aria-label="Running point differential over ' + series.length + ' games">';
+  svg += '<line x1="' + PAD + '" y1="' + zeroY + '" x2="' + (W - PAD) + '" y2="' + zeroY
+    + '" class="axis-line" />';
+  svg += '<path d="' + d + '" class="spark-line" />';
+  svg += '<circle cx="' + x(series.length - 1).toFixed(1) + '" cy="' + y(last).toFixed(1)
+    + '" r="4.5" class="spark-dot" />';
+  svg += '<text x="' + (labelLeft ? x(series.length - 1) - 10 : x(series.length - 1) + 10).toFixed(1)
+    + '" y="' + (y(last) - 10).toFixed(1) + '" class="mark-text" text-anchor="'
+    + (labelLeft ? 'end' : 'start') + '">' + signed(last) + '</text>';
+  svg += '</svg>';
+  return svg;
+}
+
+// One whole split in two: the tall segmented bar (28px, share printed inside).
+function segmentedBar(parts) {
+  const total = parts.reduce(function (a, p) { return a + p.value; }, 0) || 1;
+  let html = '<div class="segbar">';
+  parts.forEach(function (p) {
+    if (!p.value) return;
+    const share = Math.round((p.value / total) * 100);
+    html += '<div class="segbar-part ' + p.cls + '" style="flex:' + p.value + '" '
+      + 'title="' + escapeHtml(p.label + ': ' + p.value + ' (' + share + '%)') + '">'
+      + '<span class="segbar-text">' + share + '%</span></div>';
+  });
+  html += '</div><div class="segbar-legend">';
+  parts.forEach(function (p) {
+    html += '<span class="legend-item"><span class="legend-swatch ' + p.cls + '"></span>'
+      + escapeHtml(p.label) + ' <strong>' + p.value + '</strong></span>';
+  });
+  html += '</div>';
+  return html;
+}
+
+// Bid / suit breakdown as a table with a meter in the last column: the chart and
+// its table view are the same object.
+function breakdownTable(rows, firstHeading, opts) {
+  opts = opts || {};
+  if (!rows.length) return emptyNote(opts.empty || 'Nothing recorded yet.');
+  // The share bar is scaled against the TOTAL, not the biggest row, so its length
+  // reads as "this fraction of every bid" rather than "relative to the winner".
+  const total = rows.reduce(function (a, r) { return a + r.count; }, 0);
+  let html = '<table class="table table-sm breakdown align-middle mb-0"><thead><tr>'
+    + '<th>' + escapeHtml(firstHeading) + '</th>'
+    + '<th class="num">' + escapeHtml(opts.countHeading || 'Taken') + '</th>'
+    + '<th class="share-col">' + escapeHtml(opts.shareHeading || 'Share') + '</th>'
+    + '<th class="meter-col">' + escapeHtml(opts.rateHeading || 'Made') + '</th>'
+    + (opts.extraHeading ? '<th class="num">' + escapeHtml(opts.extraHeading) + '</th>' : '')
+    + '</tr></thead><tbody>';
+  rows.forEach(function (r) {
+    const share = total ? r.count / total : 0;
+    html += '<tr><th scope="row">' + r.label + '</th>'
+      + '<td class="num"><span class="num-text">' + r.count + '</span></td>'
+      + '<td class="share-col">' + bar(r.count, total)
+      + '<span class="num-text">' + pct1(share) + '</span></td>'
+      + '<td class="meter-col">' + meter(r.rate)
+      + '<span class="num-text">' + pct(r.rate) + '</span></td>'
+      + (opts.extraHeading
+        ? '<td class="num"><span class="num-text">' + (r.extra == null ? '—' : r.extra) + '</span></td>'
+        : '')
+      + '</tr>';
+  });
+  return html + '</tbody></table>';
+}
+
+function bidRows(bucket) {
+  return BID_ORDER.filter(function (b) { return bucket[b] && bucket[b].a; })
+    .map(function (b) {
+      const e = bucket[b];
+      return { key: b, label: escapeHtml(b), count: e.a, rate: e.m / e.a };
+    });
+}
+
+function suitRows(bucket) {
+  return SUIT_ORDER.filter(function (s) { return bucket[s] && bucket[s].a; })
+    .map(function (s) {
+      const e = bucket[s];
+      return { key: s, label: suitChip(s), count: e.a, rate: e.m / e.a };
+    });
+}
+
+// Newest first: the left-hand dot is the last game played, so the run you are
+// currently on reads from the start of the line rather than the end of it.
+function formDots(form) {
+  if (!form.length) return emptyNote('No games yet.');
+  return '<div class="form-dots">' + form.slice().reverse().map(function (g) {
+    return '<span class="dot dot-' + (g.won ? 'win' : 'loss') + '" title="'
+      + escapeHtml(prettyDate(g.date) + ' — ' + (g.won ? 'win' : 'loss')) + '">'
+      + (g.won ? 'W' : 'L') + '</span>';
+  }).join('') + '</div>';
+}
+
+function personLine(label, p, kind) {
+  if (!p) return '<div class="person"><span class="person-label">' + escapeHtml(label)
+    + '</span><span class="person-name">—</span></div>';
+  const record = kind === 'partner'
+    ? (p.w + '–' + p.l + ' together')
+    : (p.w + '–' + p.l + ' against');
+  return '<div class="person">'
+    + '<span class="person-label">' + escapeHtml(label) + '</span>'
+    + '<span class="person-name">' + escapeHtml(p.name) + '</span>'
+    + '<span class="person-sub">' + record + (p.thin ? ' <span class="thin-tag">thin sample</span>' : '') + '</span>'
+    + '</div>';
+}
+
+function recordLine(icon, label, rec, unit) {
+  if (!rec) return '';
+  return '<div class="record">'
+    + '<span class="record-icon" aria-hidden="true">' + icon + '</span>'
+    + '<span class="record-value">' + rec.value + (unit ? ' ' + unit : '') + '</span>'
+    + '<span class="record-label">' + escapeHtml(label) + '</span>'
+    + '<span class="record-sub">' + escapeHtml(rec.label || rec.foes || '') + ' · ' + prettyDate(rec.date) + '</span>'
+    + '</div>';
+}
+
+// --- VIEWS -------------------------------------------------------------------
+
+function showView(which) {
+  $('#view-player').toggleClass('d-none', which !== 'player');
+  $('#view-global').toggleClass('d-none', which !== 'global');
+  $('#tab-player').toggleClass('active', which === 'player');
+  $('#tab-global').toggleClass('active', which === 'global');
+  window.scrollTo(0, 0);
+}
+
+function renderPlayer() {
+  const c = currentUser ? stats.players[currentUser] : null;
+  $('#player-name').text(currentUser || 'Pick a player');
+
+  if (!c) {
+    $('#player-card').html(emptyNote('No games logged for this player yet.'));
+    return;
+  }
+
+  let html = '';
+
+  // headline
+  html += '<section class="panel panel-hero">'
+    + '<div class="hero-row">'
+    + hero(pct(c.winPct), 'win rate')
+    + '<div class="tile-row">'
+    + tile('Record', c.wins + '–' + c.losses, plural(c.games, 'game'))
+    + tile('Point +/-', signed(c.pointDiff), 'across all games')
+    + tile('Bid success', pct(c.successPct), c.made + ' of ' + c.bids)
+    + tile('Risk tolerance', c.risk, 'out of 100')
+    + '</div></div>'
+    + '<p class="panel-foot">First game ' + prettyDate(c.first) + ' · last game '
+    + prettyDate(c.last)
+    + (c.rookie ? ' · <span class="rookie-tag">rookie</span>' : '') + '</p>'
+    + '</section>';
+
+  // As on the global page, each panel is built on its own and assembled by ORDER
+  // at the end — rearranging the card means moving a name in that list.
+  const panel = {};
+
+  // The SAME cards as the global hall of fame, minus the repeated holder name.
+  const held = stats.badges.held[c.name] || [];
+  panel.titles = held.length
+    ? section('Titles held',
+      '<div class="badge-grid">' + badgeCards(held, { hideHolder: true }) + '</div>')
+    : '';
+
+  // recent performance — the last RECENT_GAMES games only
+  panel.recent = section('Recent performance', '<div class="tile-row">'
+    + tile('Win rate', c.recent.games ? pct(c.recent.winPct) : '—',
+      c.recent.wins + '–' + c.recent.losses)
+    + tile('Point +/-', signed(c.recent.pointDiff), 'over these games')
+    + tile('Bid success', c.recent.bids ? pct(c.recent.successPct) : '—',
+      c.recent.made + ' of ' + c.recent.bids)
+    + '</div>'
+    + '<h3 class="sub-title">Last ' + plural(c.form.length, 'game') + ', newest first</h3>'
+    + formDots(c.form));
+
+  // streaks — career-long, so they live apart from the recent window
+  panel.streaks = section('Streaks', '<div class="tile-row">'
+    + tile('Current streak', c.streak.length ? streakText(c.streak) : '—',
+      'as of ' + prettyDate(c.last))
+    + tile('Longest win streak', c.longestWin, 'games in a row')
+    + tile('Longest losing streak', c.longestLoss, 'games in a row')
+    + '</div>');
+
+  panel.bidding = section('Bidding', '<div class="tile-row">'
+    + tile('Bids taken', c.bids, pct(c.successPct) + ' made')
+    + tile('Average bid', c.avgBid ? c.avgBid.toFixed(1) : '—', 'tricks called')
+    + tile('Perfect hands', c.perfect, 'all 8 tricks')
+    + tile('Points per bid', c.pointsPerBid.toFixed(1), 'net, for your team')
+    + '</div>'
+    + '<h3 class="sub-title">By bid value</h3>'
+    + breakdownTable(bidRows(c.byBid), 'Bid', { empty: 'This player has never taken a bid.' }));
+
+  panel.suits = section('Suits', '<div class="tile-row">'
+    + tile('Favourite suit', c.favSuit ? suitChip(c.favSuit) : '—', 'most often called')
+    + tile('No Trump', c.bySuit['No Trump'] ? c.bySuit['No Trump'].a : 0, 'bids')
+    + tile('Ladies', c.ladies.a, c.ladies.a ? c.ladies.m + ' made' : 'never tried')
+    + '</div>'
+    + '<h3 class="sub-title">By suit called</h3>'
+    + breakdownTable(suitRows(c.bySuit), 'Suit', { empty: 'No bids yet.' }));
+
+  panel.peppers = section('Peppers', '<div class="tile-row">'
+    + tile('Small peppers', c.smallPepper.m + ' / ' + c.smallPepper.a, 'made / tried')
+    + tile('Big peppers', c.bigPepper.m + ' / ' + c.bigPepper.a, 'made / tried')
+    + tile('Pepper success', c.peppers.a ? pct(c.pepperPct) : '—', c.peppers.a + ' attempts')
+    + '</div>'
+    + (c.peppers.a ? '<h3 class="sub-title">Pepper success rate</h3>' + meter(c.pepperPct)
+      + '<span class="num-text">' + c.peppers.m + ' of ' + c.peppers.a + '</span>' : ''));
+
+  panel.clutch = section('Clutch &amp; endgame', '<div class="tile-row">'
+    + tile('Bids with 40+ on the board', c.clutch.a, c.clutch.a ? pct(c.clutchPct) + ' made' : 'none yet')
+    + tile('Games closed out', c.closers, 'made the deciding play')
+    + tile('Close games', c.closeGames.w + '–' + (c.closeGames.g - c.closeGames.w),
+      (c.closeGames.g ? pct(c.closeGames.w / c.closeGames.g) + ' win rate ' : '')
+      + 'in games decided by 10 or less points')
+    + '</div>'
+    + (c.clutch.a ? '<h3 class="sub-title">Success under pressure vs overall</h3>'
+      + '<div class="compare-row"><span class="compare-label">With 40+ showing</span>'
+      + meter(c.clutchPct) + '<span class="num-text">' + pct(c.clutchPct) + '</span></div>'
+      + '<div class="compare-row"><span class="compare-label">All bids</span>'
+      + meter(c.successPct) + '<span class="num-text">' + pct(c.successPct) + '</span></div>' : ''));
+
+  panel.defence = section('Defence', '<div class="tile-row">'
+    + tile('Enemy bids defended', c.def.rounds, c.def.sets + ' scuppled')
+    + tile('Set rate', c.def.rounds ? pct(c.setRate) : '—', 'of enemy bids')
+    + tile('Points taken off them', signed(c.def.stolen), 'on scuppled bids')
+    + '</div>'
+    + '<h3 class="sub-title">How often the enemy makes it, by suit</h3>'
+    + breakdownTable(suitRows(c.def.bySuit), 'Enemy suit',
+      { countHeading: 'Faced', rateHeading: 'They made', empty: 'No enemy bids faced yet.' }));
+
+  panel.greed = section('Greed &amp; efficiency', '<div class="tile-row">'
+    + tile('Overtricks per made bid', c.overtrickRate.toFixed(2), c.overtricks + ' spare tricks')
+    + tile('Average tricks taken', c.avgTricks ? c.avgTricks.toFixed(1) : '—', 'when holding the bid')
+    + tile('Called vs taken', c.avgBid ? (c.avgBid.toFixed(1) + ' → ' + c.avgTricks.toFixed(1)) : '—',
+      'numeric bids only')
+    + tile('Points lost on sets', '−' + c.pointsLostOnSets, c.set + ' bids went down')
+    + '</div>'
+    + '<p class="panel-foot">Overtricks are tricks taken beyond the bid — points that were '
+    + 'there for the taking at a higher call.</p>');
+
+  const months = Object.keys(c.byMonth).sort();
+  panel.trends = section('Trends', '<h3 class="sub-title">Games per month</h3>'
+    + columnChart(months.map(function (m) {
+      return { label: m, short: monthLabel(m), value: c.byMonth[m].games };
+    }), { aria: 'Games per month for ' + c.name })
+    + '<h3 class="sub-title">Running point differential</h3>'
+    + sparkline(c.diffSeries)
+    + '<p class="panel-foot">Every game played, oldest first. The line is the sum of '
+    + 'point differentials — above the baseline means up overall.</p>');
+
+  panel.people = section('People', '<div class="person-grid">'
+    + personLine('Best partner', c.people.bestPartner, 'partner')
+    + personLine('Toughest partner', c.people.worstPartner, 'partner')
+    + personLine('Arch nemesis', c.people.nemesis, 'opponent')
+    + personLine('Favourite victim', c.people.victim, 'opponent')
+    + personLine('Most games with', c.people.mostWith, 'partner')
+    + '</div>'
+    + '<h3 class="sub-title">Partners</h3>' + peopleTable(c.people.partnerList, 'Together')
+    + '<h3 class="sub-title">Opponents</h3>' + peopleTable(c.people.opponentList, 'Against'));
+
+  panel.highlights = section('Highlights', '<div class="record-grid">'
+    + recordLine('🏆', 'biggest win', c.biggestWin, 'pts')
+    + recordLine('📈', 'biggest comeback', c.biggestComeback, 'pts down')
+    + recordLine('💥', 'worst loss', c.worstLoss, 'pts')
+    + recordLine('⏱', 'longest game', c.longestGame, 'rounds')
+    + (c.bestBidGame ? recordLine('🃏', 'best night with the bid', c.bestBidGame, 'pts') : '')
+    + '</div>'
+    + (c.signature ? '<p class="panel-foot">Signature call: <strong>'
+      + escapeHtml(c.signature.combo) + '</strong> · ' + c.signature.count + ' times.</p>' : ''));
+
+  const ORDER = [
+    'recent', 'titles', 'highlights', 'people', 'bidding', 'suits', 'peppers',
+    'defence', 'clutch', 'greed', 'streaks', 'trends'
+  ];
+  ORDER.forEach(function (key) { html += panel[key]; });
+
+  $('#player-card').html(html);
+}
+
+function peopleTable(list, heading) {
+  if (!list.length) return emptyNote('Nobody yet.');
+  const top = list.slice(0, 8);
+  let html = '<table class="table table-sm people align-middle mb-0"><thead><tr>'
+    + '<th>Player</th><th class="num">' + escapeHtml(heading) + '</th>'
+    + '<th class="num">W–L</th><th class="meter-col">Win rate</th></tr></thead><tbody>';
+  top.forEach(function (p) {
+    html += '<tr><th scope="row">' + escapeHtml(p.name) + '</th>'
+      + '<td class="num">' + p.g + '</td>'
+      + '<td class="num">' + p.w + '–' + p.l + '</td>'
+      + '<td class="meter-col">' + meter(p.rate) + '<span class="num-text">' + pct(p.rate) + '</span></td></tr>';
+  });
+  html += '</tbody></table>';
+  if (list.length > top.length) {
+    html += '<p class="panel-foot">' + (list.length - top.length) + ' more, fewer games each.</p>';
+  }
+  return html;
+}
+
+function renderGlobal() {
+  if (!stats) return;
+  const g = stats.global;
+  let html = '';
+
+  // headline
+  html += '<section class="panel panel-hero">'
+    + '<div class="hero-row">'
+    + hero(g.games, 'games logged')
+    + '<div class="tile-row">'
+    + tile('Rounds bid', g.rounds, (g.avgRounds).toFixed(1) + ' per game')
+    + tile('Players', g.playerCount, 'have taken a seat')
+    + tile('Average margin', g.avgMargin.toFixed(1), 'points between winner and loser')
+    + tile('Six-handed games', g.sixPlayer, 'of ' + g.games)
+    + '</div></div>'
+    + '<p class="panel-foot">' + prettyDate(g.first) + ' – ' + prettyDate(g.last)
+    + ' · ' + g.points + ' points scored in all</p>'
+    + '</section>';
+
+  // Each panel is built on its own and assembled by ORDER below, so rearranging
+  // the page is a matter of moving a name in that list.
+  const panel = {};
+
+  panel.leaderboards = section('Leaderboards', '<div class="board-controls">'
+    + '<select id="board-pick" class="form-select form-select-sm">'
+    + BOARDS.map(function (b, i) {
+      return '<option value="' + b.key + '"' + (i === 0 ? ' selected' : '') + '>'
+        + escapeHtml(b.label) + '</option>';
+    }).join('')
+    + '</select></div><div id="board-body"></div>');
+
+  // Net points per bid value, on every row. The "highest value" tile keeps a
+  // floor of 10 attempts so a freak one-off cannot take the title on a sample of
+  // one; the table itself shows them all, with the count beside each.
+  const bids = bidRows(g.byBid).map(function (row) {
+    const v = g.valueByBid[row.key];
+    row.extra = v && v.n ? signed(Number((v.sum / v.n).toFixed(1))) : '—';
+    return row;
+  });
+  const mostCommon = bids.reduce(function (a, r) { return r.count > a.count ? r : a; }, bids[0]);
+  const valueRows = BID_ORDER.filter(function (b) {
+    return g.valueByBid[b] && g.valueByBid[b].n >= 10;
+  }).map(function (b) {
+    const v = g.valueByBid[b];
+    return { label: b, avg: v.sum / v.n, n: v.n };
+  });
+  const best = valueRows.length
+    ? valueRows.reduce(function (a, r) { return r.avg > a.avg ? r : a; }) : null;
+
+  panel.bids = section('Bid economy', '<div class="tile-row">'
+    + tile('Most common bid', mostCommon ? mostCommon.label : '—',
+      mostCommon ? mostCommon.count + ' times' : '')
+    + tile('Highest value bid', best ? escapeHtml(best.label) : '—',
+      best ? signed(Number(best.avg.toFixed(1))) + ' net points per bid' : '')
+    + tile('Bids made overall', pct(totalRate(g.byBid)), countAll(g.byBid) + ' bids')
+    + '</div>'
+    + '<h3 class="sub-title">Every bid value</h3>'
+    + breakdownTable(bids, 'Bid', {
+      countHeading: 'Times bid', shareHeading: 'Share of all bids',
+      rateHeading: 'Made', extraHeading: 'Net points'
+    }));
+
+  panel.suits = section('Suits', '<h3 class="sub-title">Every suit called</h3>'
+    + breakdownTable(suitRows(g.bySuit), 'Suit', {
+      countHeading: 'Times bid', shareHeading: 'Share of all bids', rateHeading: 'Made'
+    }));
+
+  const r = g.records;
+  panel.records = section('Records', '<div class="record-grid">'
+    + recordLine('📈', 'biggest comeback', r.comeback, 'pts down')
+    + recordLine('💥', 'biggest blowout', r.blowout, 'pts')
+    + recordLine('⏱', 'longest game', r.longest, 'rounds')
+    + recordLine('⚡', 'shortest game', r.shortest, 'rounds')
+    + recordLine('🔥', 'highest combined score', r.highScoring, 'pts')
+    + recordLine('🌶', 'most peppers in one game', r.peppers, 'peppers')
+    + '</div>');
+
+  // Split so a career total and a per-game rate are never read as the same claim.
+  panel.hallOfFame = section('Hall of fame', BADGE_GROUPS.map(function (grp) {
+    const list = stats.badges.groups[grp.key] || [];
+    if (!list.length) return '';
+    return '<h3 class="sub-title">' + escapeHtml(grp.title) + '</h3>'
+      + '<p class="group-note">' + escapeHtml(grp.note) + '</p>'
+      + '<div class="badge-grid">' + badgeCards(list) + '</div>';
+  }).join('')
+    + '<p class="panel-foot">Titles need at least ' + BADGE_MIN + ' games played.</p>');
+
+  const months = Object.keys(g.byMonth).sort();
+  panel.activity = section('Activity', '<h3 class="sub-title">Games per month</h3>'
+    + columnChart(months.map(function (m) {
+      return { label: m, short: monthLabel(m), value: g.byMonth[m] };
+    }), { aria: 'Games logged per month' }));
+
+  panel.teams = section('Red Team vs Black Team', segmentedBar([
+    { label: 'Red wins', value: g.redWins, cls: 'seg-red' },
+    { label: 'Black wins', value: g.blackWins, cls: 'seg-black' }
+  ]));
+
+  const ORDER = ['leaderboards', 'bids', 'suits', 'records', 'hallOfFame', 'activity', 'teams'];
+  ORDER.forEach(function (key) { html += panel[key]; });
+
+  $('#global-card').html(html);
+  $('#board-pick').on('change', function () { renderBoard($(this).val()); });
+  renderBoard(BOARDS[0].key);
+}
+
+function totalRate(bucket) {
+  let a = 0, m = 0;
+  Object.keys(bucket).forEach(function (k) { a += bucket[k].a; m += bucket[k].m; });
+  return a ? m / a : 0;
+}
+// SHARED: these cards are the one badge rendering, used by BOTH the global hall
+// of fame and a player's "Titles held". Restyle them here, in BADGE_ART /
+// badgeMedal() above, and in the .badge-card / .badge-* rules — those three
+// places and no others. Never fork a second look for one of the two pages.
+//
+// `hideHolder` is the single permitted difference, and it is content, not style:
+// on a player's own card every title is theirs, so printing the name on all of
+// them just repeats the heading.
+function badgeCards(list, opts) {
+  opts = opts || {};
+  return list.map(function (b) {
+    return '<div class="badge-card"' + badgeSkin(b.key) + '>'
+      + badgeMedal(b.key)
+      + '<span class="badge-title">' + escapeHtml(b.title) + '</span>'
+      + (opts.hideHolder
+        ? ''
+        : '<span class="badge-holder">' + escapeHtml(b.holder) + '</span>')
+      + '<span class="badge-value">' + b.value + '</span>'
+      // what the title is FOR, then the arithmetic behind it: "15 / Most Ladies
+      // bids made / in 90 games" reads as a sentence, the other order does not
+      + '<span class="badge-blurb">' + escapeHtml(b.blurb) + '</span>'
+      + (b.detail ? '<span class="badge-detail">' + escapeHtml(b.detail) + '</span>' : '')
+      + '</div>';
+  }).join('');
+}
+
+function countAll(bucket) {
+  let a = 0;
+  Object.keys(bucket).forEach(function (k) { a += bucket[k].a; });
+  return a;
+}
+
+function renderBoard(key) {
+  const def = BOARDS.filter(function (b) { return b.key === key; })[0] || BOARDS[0];
+  let rows = stats.leaderboards[def.key] || [];
+  if (regularsOnly) rows = rows.filter(function (r) { return !r.rookie; });
+  if (!rows.length) { $('#board-body').html(emptyNote('Nobody qualifies yet.')); return; }
+
+  const top = rows.slice(0, 20);
+  const maxAbs = Math.max.apply(null, top.map(function (r) { return Math.abs(r.value); })) || 1;
+  // A board of percentages is drawn against a full 100%, not against the leader,
+  // so the bar length is the percentage itself and the colour band matches it.
+  // Every one of them (win %, bid success, set rate) reads better high.
+  const isPct = def.fmt === pct;
+  let html = '<table class="table table-sm board align-middle mb-0"><thead><tr>'
+    + '<th class="rank">#</th><th>Player</th><th class="num">' + escapeHtml(def.label)
+    + '</th><th class="meter-col"></th></tr></thead><tbody>';
+  top.forEach(function (r, i) {
+    const isMe = r.name === currentUser;
+    html += '<tr' + (isMe ? ' class="is-me"' : '') + '>'
+      + '<td class="rank">' + (i + 1) + '</td>'
+      + '<th scope="row">' + escapeHtml(r.name)
+      + (r.rookie ? ' <span class="rookie-tag">rookie</span>' : '')
+      + '<span class="board-sub">' + escapeHtml(r.sub) + '</span></th>'
+      + '<td class="num">' + def.fmt(r.value) + '</td>'
+      + '<td class="meter-col">'
+      + (isPct ? bar(r.value, 1, levelClass(r.value)) : bar(Math.abs(r.value), maxAbs))
+      + '</td></tr>';
+  });
+  html += '</tbody></table>';
+  if (rows.length > top.length) {
+    html += '<p class="panel-foot">Showing the top 20 of ' + rows.length + '.</p>';
+  }
+  $('#board-body').html(html);
+}
+
+// --- PLAYER PICKER -----------------------------------------------------------
+
+// Same ordering rule as the scorekeeper name list: most-played-with first, recency
+// as the tiebreaker, people never played with at the bottom but still findable.
+function sortByCoPlay(names) {
+  return names.slice().sort(function (a, b) {
+    const sa = coPlayStats[a], sb = coPlayStats[b];
+    const ga = sa ? sa.games : 0;
+    const gb = sb ? sb.games : 0;
+    if (gb !== ga) return gb - ga;
+    const la = (sa && sa.lastPlayed) ? sa.lastPlayed : '';
+    const lb = (sb && sb.lastPlayed) ? sb.lastPlayed : '';
+    if (la !== lb) return lb > la ? 1 : -1;
+    return a.localeCompare(b);
+  });
+}
+
+function pickerNames() {
+  const seen = {};
+  const names = [];
+  // Everyone with a logged game first, then the rest of the roster.
+  Object.keys(stats.players).forEach(function (n) { seen[n] = true; names.push(n); });
+  roster.forEach(function (n) { if (!seen[n]) { seen[n] = true; names.push(n); } });
+  return names;
+}
+
+function openPlayerModal() {
+  $('#player-search').val('');
+  renderPlayerPicker('');
+  new bootstrap.Modal('#playerModal').show();
+  setTimeout(function () { $('#player-search').trigger('focus'); }, 350);
+}
+
+function renderPlayerPicker(filter) {
+  const f = (filter || '').toLowerCase();
+  const list = $('#player-list').empty();
+  const names = sortByCoPlay(pickerNames()).filter(function (n) {
+    return n.toLowerCase().indexOf(f) !== -1;
+  });
+  if (!names.length) {
+    list.append('<div class="list-group-item text-muted">No match.</div>');
+    return;
+  }
+  names.forEach(function (n) {
+    const c = stats.players[n];
+    const active = (n === currentUser) ? ' active' : '';
+    const shared = coPlayStats[n] ? coPlayStats[n].games : 0;
+    const meta = c
+      ? (plural(c.games, 'game') + ' · ' + c.wins + '–' + c.losses)
+      : 'no games logged';
+    const sharedText = (deviceUser && n !== deviceUser && shared)
+      ? ' · ' + shared + ' with you' : '';
+    list.append('<button type="button" class="list-group-item list-group-item-action player-option'
+      + active + '" data-name="' + escapeHtml(n) + '">'
+      + '<span class="pick-name">' + escapeHtml(n) + (n === deviceUser ? ' <span class="you-tag">you</span>' : '') + '</span>'
+      + '<span class="pick-meta">' + escapeHtml(meta) + sharedText + '</span>'
+      + '</button>');
+  });
+}
+
+function selectPlayer(name) {
+  currentUser = name;
+  const modal = bootstrap.Modal.getInstance('#playerModal');
+  if (modal) modal.hide();
+  renderPlayer();
+  renderBoardIfVisible();
+  showView('player');
+}
+
+// The leaderboard highlights the player on screen, so it follows the switch.
+function renderBoardIfVisible() {
+  if ($('#board-pick').length) renderBoard($('#board-pick').val());
+}
+
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- after Bootstrap on purpose: these rules are meant to win the cascade -->
+    <style>
+/* Pepper stats dashboard styling.
+   Inlined into the single `stats.html` in the GAS project at deploy time, the same
+   way styles.css is inlined into index.html.
+
+   Colour roles are declared once here so every mark is written against a role.
+   The data colours are deliberately few: ONE accent hue carries every magnitude
+   bar, meter and sparkline, the team colours carry team identity (always beside a
+   text label), and the status pair appears only where a glyph or letter repeats
+   the meaning — made/set is never encoded as green-vs-red alone, since that pair
+   is near-indistinguishable under deuteranopia.
+
+   The dark theme is a SECOND BLOCK of these same roles, not an automatic flip:
+   every value below is chosen again against the dark surface. Write new rules
+   against a role and they theme for free; a literal hex in a rule does not. */
+:root {
+  --page:        #f8f9fa;  /* matches the scorekeeper body */
+  --surface:     #ffffff;
+  --ink:         #0b0b0b;
+  --ink-2:       #52514e;
+  --ink-muted:   #898781;
+  --hairline:    #e1e0d9;
+  --axis:        #c3c2b7;
+
+  --accent:      #2a78d6;  /* 4.42:1 on the card surface */
+  --accent-track:#b7d3f6;  /* lighter step of the same ramp */
+  --good:        #006300;  /* success text */
+  --good-wash:   rgba(12,163,12,0.14);
+  --bad:         #d03b3b;
+  --bad-wash:    rgba(208,59,59,0.13);
+
+  --team-red:    #d63384;  /* same two the scorekeeper uses */
+  --team-black:  #212529;
+
+  /* Quality bands for a rate: 0-40 / 40-60 / 60-80 / 80+. Validated as a 4-slot
+     palette against this surface — worst CVD separation 8.8 (deutan), worst
+     normal-vision pair 18.0, all four at or above 3:1 on the surface. The red
+     and the green sit at opposite ends on purpose, which is only safe because
+     the colour is redundant here: the fill length already encodes the value and
+     the percentage is printed beside every meter, so nothing is carried by hue
+     alone. Keep that true of any new use. */
+  --lvl-poor:       #cc3333;
+  --lvl-poor-track: #f4d7d7;
+  --lvl-low:        #bf8500;
+  --lvl-low-track:  #efe0b8;
+  --lvl-mid:        #2a78d6;  /* the accent, so 60-80% looks like the old default */
+  --lvl-mid-track:  #b7d3f6;
+  --lvl-high:       #0f7f5b;  /* leans teal, which is what buys it daylight from the red */
+  --lvl-high-track: #c5e3d7;
+
+  /* The playing-card deck's own palette, sampled from the art in
+     ../PepperDeckPlanning. It dresses the BADGES and nothing else — the rest of
+     the page stays on the roles above. --deck-muted is the dimmest ink that still
+     clears 4.5:1 on the parchment face. */
+  --deck-parchment: #f5f1e1;
+  --deck-ink:       #274828;
+  --deck-muted:     #6f6a5a;
+
+  /* Text drawn ON a filled chip — the active tab, the you-tag, the team bar.
+     Every one of those fills is dark in light mode and light in dark mode, so
+     one token covers all three. */
+  --on-fill:     #ffffff;
+  --row-me:      #eef5fd;   /* the reader's own row in a leaderboard */
+
+  --badge-plate-ink: var(--deck-parchment);
+}
+
+/* --- DARK ------------------------------------------------------------------
+   Set by the sun/moon switch, which also sets data-bs-theme so Bootstrap's own
+   components come with us. The four level bands were re-picked against this
+   surface rather than lightened: they validate at worst-normal 19.3 and worst
+   adjacent CVD 6.9, both better than the light set. 6-9 is only legal because
+   the colour is redundant — the fill length and the printed percentage carry
+   the value — so keep that true of anything new. */
+html[data-theme="dark"] {
+  --page:        #15171b;
+  --surface:     #1e2127;
+  --ink:         #e8e9ec;
+  --ink-2:       #b2b5bb;
+  --ink-muted:   #8b8f97;
+  --hairline:    #2f333a;
+  --axis:        #474c55;
+
+  --accent:      #5a9ef2;
+  --accent-track:#253a55;
+  --good:        #4ec77d;
+  --good-wash:   rgba(78,199,125,0.16);
+  --bad:         #ef6f6d;
+  --bad-wash:    rgba(239,111,109,0.16);
+
+  --team-red:    #ef7ab4;
+  --team-black:  #c9ced6;   /* "Black" has to be the light one here; the label says which */
+
+  --lvl-poor:       #e8615f;
+  --lvl-poor-track: #4a2b2b;
+  --lvl-low:        #e8b63a;
+  --lvl-low-track:  #4a3d1c;
+  --lvl-mid:        #5a9ef2;
+  --lvl-mid-track:  #253a55;
+  --lvl-high:       #36caa5;
+  --lvl-high-track: #1d4539;
+
+  --deck-muted:  #a8a69c;
+
+  --on-fill:     #15171b;
+  --row-me:      #1f3047;
+
+  --badge-plate-ink: #16181c;
+}
+
+/* Bootstrap's outline-dark button is dark ink in both themes, so it vanishes
+   here; point its variables at the light neutral instead. */
+html[data-theme="dark"] .btn-outline-dark {
+  --bs-btn-color: #c9ced6;
+  --bs-btn-border-color: #6c757d;
+  --bs-btn-hover-bg: #c9ced6;
+  --bs-btn-hover-color: #15171b;
+}
+
+/* --- THEME SWITCH ----------------------------------------------------------
+   A slider with a sun at one end and a moon at the other. The knob carries the
+   theme that is ON and sits at that end, so it never covers the other icon —
+   both are visible at all times, and the state does not rest on knob position
+   alone. */
+.theme-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--page);
+  cursor: pointer;
+}
+.theme-toggle .ghost {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+.theme-toggle .ghost.s { left: 8px; opacity: 0; }
+.theme-toggle .ghost.m { right: 8px; opacity: 1; }
+.theme-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  color: var(--ink-2);
+  transition: transform 0.18s ease;
+}
+.theme-knob .fa-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .ghost.s { opacity: 1; }
+html[data-theme="dark"] .theme-toggle .ghost.m { opacity: 0; }
+html[data-theme="dark"] .theme-knob { transform: translateX(22px); }
+html[data-theme="dark"] .theme-knob .fa-sun { display: none; }
+html[data-theme="dark"] .theme-knob .fa-moon { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-knob { transition: none; }
+}
+
+/* --- PAGE BACKGROUND -------------------------------------------------------
+   A ticker tape behind the whole dashboard: five trend lines over a faint grid,
+   with the pepper icon from assets/ dotted about and marked + or - like gainers
+   and losers. It is drawn in nothing but shades of --page, so it reads as
+   texture and never competes with the data; the panels sit on --surface and
+   cover most of it, which is why it is pitched to be seen in the gutters.
+
+   The tile is plain SVG inside the url() — only '#' is escaped, so it can be
+   read and edited in place. Three things to keep true of any edit: every tape
+   starts and ends at the same height, which is what lets it cross the seam into
+   the next tile without a kink; the grid pitch divides the tile height exactly,
+   for the same reason; and the pepper is LINE ART whose strokes were boldened
+   when it was traced — that is what lets it stay legible this small, so a
+   re-trace has to keep the same weight.
+
+   Two whole images rather than one tinted by a token: the colours live inside a
+   data URI, where a var() cannot reach them — the same reason the scorekeeper's
+   tick and cross come in pairs. */
+body {
+  background-color: var(--page);
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='660' height='1100' viewBox='0 0 660 1100'><defs><path id='pep' fill-rule='evenodd' d='M17.17 0.00 L17.67 0.05 L18.15 0.26 L19.09 1.13 L19.25 1.45 L19.28 1.82 L19.07 2.66 L18.88 2.98 L18.25 3.61 L18.07 3.69 L17.06 3.59 L16.69 3.40 L16.33 3.03 L15.80 3.24 L15.22 3.93 L14.61 5.20 L15.30 4.88 L15.98 4.72 L16.83 4.75 L17.62 4.96 L18.12 5.22 L18.62 5.67 L18.96 5.78 L19.44 6.07 L20.25 6.88 L20.60 7.41 L20.99 8.68 L21.10 10.07 L20.89 12.34 L20.39 14.95 L19.46 19.09 L18.96 20.31 L18.51 20.91 L17.85 21.57 L17.25 22.02 L16.06 22.52 L15.03 22.68 L14.22 23.47 L13.61 23.84 L12.95 24.00 L12.11 24.00 L10.95 23.95 L10.39 23.84 L9.78 23.58 L9.10 23.00 L8.41 22.92 L7.62 22.63 L6.91 22.15 L6.07 21.34 L5.30 20.28 L4.91 19.49 L4.56 18.46 L3.56 14.82 L3.09 12.74 L2.90 11.18 L2.90 9.89 L3.09 8.68 L3.27 8.02 L3.72 6.96 L4.11 6.38 L5.01 5.56 L5.43 5.35 L5.85 5.27 L6.78 4.75 L7.62 4.54 L8.49 4.54 L9.18 4.72 L9.71 4.98 L10.23 5.43 L10.97 5.04 L11.76 4.88 L12.26 3.90 L12.82 3.06 L14.27 1.50 L15.38 0.71 L16.69 0.11 L17.17 0.00 Z M17.17 1.11 L17.62 1.16 L18.12 1.42 L18.17 1.82 L17.96 2.58 L17.04 2.45 L16.48 1.93 L15.98 2.00 L15.45 2.32 L14.56 3.22 L13.95 4.11 L13.40 5.35 L13.05 6.62 L13.00 6.88 L11.66 7.15 L12.13 6.62 L13.24 4.22 L13.77 3.38 L14.29 2.72 L14.93 2.16 L15.96 1.56 L16.80 1.19 L17.17 1.11 Z M7.67 5.64 L8.41 5.64 L9.05 5.80 L9.78 6.22 L9.97 6.46 L9.89 6.46 L9.76 6.49 L9.26 7.04 L8.44 6.22 L7.57 5.67 L7.67 5.64 Z M15.61 5.91 L14.58 6.62 L14.19 6.59 L14.27 6.30 L14.58 6.38 L15.61 5.91 Z M5.56 6.44 L4.77 7.17 L5.06 6.70 L5.56 6.44 Z M6.51 6.44 L7.28 6.67 L8.18 7.23 L7.73 7.36 L7.25 7.67 L6.57 8.36 L6.09 9.13 L5.80 10.44 L5.80 11.24 L5.99 12.71 L6.28 14.29 L6.80 14.82 L7.36 14.40 L7.65 15.82 L8.15 16.35 L8.28 16.38 L8.81 15.80 L8.20 12.84 L8.04 11.63 L8.04 10.92 L8.20 10.13 L8.44 9.60 L9.36 8.76 L9.36 8.65 L8.99 8.28 L9.81 8.41 L10.42 8.65 L10.79 8.62 L12.29 8.12 L13.13 7.99 L14.29 8.04 L15.14 8.33 L15.30 8.44 L15.51 8.81 L15.75 9.63 L15.85 10.76 L15.77 12.24 L16.27 12.76 L16.40 12.76 L16.91 12.26 L16.93 12.11 L16.98 10.68 L16.85 9.44 L16.64 8.76 L16.40 8.31 L15.32 7.28 L15.98 6.94 L16.83 6.70 L16.96 6.70 L16.85 6.80 L16.85 6.94 L17.35 7.44 L17.70 7.57 L18.07 7.86 L18.41 8.55 L18.59 9.42 L19.09 9.94 L19.23 9.94 L19.73 9.44 L19.57 8.55 L19.04 7.54 L18.15 6.67 L18.62 6.78 L19.20 7.07 L19.52 7.54 L19.78 8.25 L19.96 9.44 L19.94 11.02 L19.65 13.05 L19.15 15.40 L18.83 16.93 L18.46 16.56 L18.36 16.56 L17.85 17.06 L17.59 18.46 L17.22 19.38 L16.91 19.86 L15.90 20.76 L15.90 20.86 L16.33 21.31 L15.61 21.49 L15.88 20.25 L16.62 15.24 L16.11 14.74 L15.96 14.77 L15.51 15.22 L15.11 17.78 L15.09 17.83 L14.69 17.51 L14.19 17.99 L13.93 19.62 L13.56 20.89 L13.16 21.55 L12.71 21.78 L12.26 21.89 L11.76 22.39 L11.76 22.52 L12.13 22.89 L10.97 22.84 L10.44 22.73 L9.86 22.47 L9.49 22.07 L9.07 21.28 L8.73 20.28 L7.91 16.62 L7.38 16.06 L7.31 16.06 L6.78 16.59 L6.78 16.72 L7.54 20.12 L8.10 21.68 L7.25 21.23 L6.88 20.89 L6.38 20.15 L5.75 18.67 L4.46 13.90 L4.14 12.32 L4.01 11.16 L4.01 10.58 L4.25 10.81 L4.40 10.84 L4.91 10.34 L4.96 9.34 L5.22 8.33 L5.64 7.60 L6.28 7.31 L6.75 6.83 L6.78 6.70 L6.51 6.44 Z M8.36 8.31 L8.49 8.31 L8.31 8.41 L7.33 9.47 L7.04 10.15 L6.94 10.73 L7.02 9.89 L7.36 8.94 L7.67 8.57 L8.36 8.31 Z M17.85 20.18 L17.62 20.55 L17.17 20.89 L17.85 20.18 Z M14.51 21.31 L14.32 21.89 L13.98 22.47 L13.56 22.73 L13.03 22.87 L12.79 22.89 L13.53 22.47 L14.11 21.89 L14.51 21.31 Z'/></defs><rect width='660' height='1100' fill='%23f8f9fa'/><g stroke='%23e9edf1' stroke-width='1'><path d='M0 0.5 H660'/><path d='M0 110.5 H660'/><path d='M0 220.5 H660'/><path d='M0 330.5 H660'/><path d='M0 440.5 H660'/><path d='M0 550.5 H660'/><path d='M0 660.5 H660'/><path d='M0 770.5 H660'/><path d='M0 880.5 H660'/><path d='M0 990.5 H660'/></g><polyline fill='none' stroke='%23d7dee5' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' points='0,95 26.1,109.4 61.4,128.9 101.9,88.5 155,91.9 193.7,106.8 239.3,37.3 265.2,96.4 322.9,122.8 378.8,103.8 415.8,131.9 480.6,134.5 572.8,140.6 660,95'/><polyline fill='none' stroke='%23e0e6ec' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='0,300 35.5,313.7 78.1,263.4 134.2,240.5 168.6,251.2 232.7,250.9 293.2,277.4 318.7,335.7 396.1,339.9 420.1,355.1 483.4,350.4 524.8,362.5 553.3,320.6 577.8,332.4 660,300'/><polyline fill='none' stroke='%23e0e6ec' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='0,520 58.2,497.3 78,477.7 127.3,508.2 163.5,516.3 227.9,485.5 262.4,544.9 284.8,531.2 343.6,475.9 383.9,552.7 446,497.1 476,533.1 496.3,539.8 541.8,500.1 602.3,488.6 625.8,548.3 660,520'/><polyline fill='none' stroke='%23d7dee5' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' points='0,735 26,741.2 81.5,688.2 136.1,756 206.7,784.7 285.3,787.8 334,792.9 403.8,743.5 452.3,752.9 480.5,736.2 559.6,698.6 586,754.2 660,735'/><polyline fill='none' stroke='%23e0e6ec' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='0,940 67.2,904.9 128.8,942.2 173.2,899.1 195.4,878.7 238,908.6 283.6,903.4 322.7,907.8 339.7,888.6 406,944.4 469.6,892.6 501.3,876 550,894.6 587.5,894.9 606.3,936.7 660,940'/><g fill='%23ccd5de'><circle cx='26.1' cy='109.4' r='3'/><circle cx='61.4' cy='128.9' r='3'/><circle cx='101.9' cy='88.5' r='3'/><circle cx='155' cy='91.9' r='3'/><circle cx='193.7' cy='106.8' r='3'/><circle cx='239.3' cy='37.3' r='3'/><circle cx='265.2' cy='96.4' r='3'/><circle cx='322.9' cy='122.8' r='3'/><circle cx='378.8' cy='103.8' r='3'/><circle cx='415.8' cy='131.9' r='3'/><circle cx='480.6' cy='134.5' r='3'/><circle cx='572.8' cy='140.6' r='3'/><circle cx='26' cy='741.2' r='3'/><circle cx='81.5' cy='688.2' r='3'/><circle cx='136.1' cy='756' r='3'/><circle cx='206.7' cy='784.7' r='3'/><circle cx='285.3' cy='787.8' r='3'/><circle cx='334' cy='792.9' r='3'/><circle cx='403.8' cy='743.5' r='3'/><circle cx='452.3' cy='752.9' r='3'/><circle cx='480.5' cy='736.2' r='3'/><circle cx='559.6' cy='698.6' r='3'/><circle cx='586' cy='754.2' r='3'/></g><use href='%23pep' transform='translate(55 150) scale(1.15)' fill='%23dbe2e9'/><path d='M87.2 163.8 H103.3 M95.25 155.75 V171.85' fill='none' stroke='%23dbe2e9' stroke-width='2.99' stroke-linecap='round'/><use href='%23pep' transform='translate(470 60) scale(0.95)' fill='%23dbe2e9'/><path d='M496.6 71.4 H509.9' fill='none' stroke='%23dbe2e9' stroke-width='2.47' stroke-linecap='round'/><use href='%23pep' transform='translate(350 190) scale(0.85)' fill='%23dbe2e9'/><path d='M373.8 200.2 H385.7' fill='none' stroke='%23dbe2e9' stroke-width='2.21' stroke-linecap='round'/><use href='%23pep' transform='translate(270 400) scale(1.25)' fill='%23dbe2e9'/><path d='M305 415 H322.5 M313.75 406.25 V423.75' fill='none' stroke='%23dbe2e9' stroke-width='3.25' stroke-linecap='round'/><use href='%23pep' transform='translate(150 430) scale(0.9)' fill='%23dbe2e9'/><path d='M175.2 440.8 H187.8 M181.5 434.5 V447.1' fill='none' stroke='%23dbe2e9' stroke-width='2.34' stroke-linecap='round'/><use href='%23pep' transform='translate(575 470) scale(0.9)' fill='%23dbe2e9'/><path d='M600.2 480.8 H612.8' fill='none' stroke='%23dbe2e9' stroke-width='2.34' stroke-linecap='round'/><use href='%23pep' transform='translate(100 640) scale(1.05)' fill='%23dbe2e9'/><path d='M129.4 652.6 H144.1' fill='none' stroke='%23dbe2e9' stroke-width='2.73' stroke-linecap='round'/><use href='%23pep' transform='translate(400 760) scale(1.2)' fill='%23dbe2e9'/><path d='M433.6 774.4 H450.4 M442 766 V782.8' fill='none' stroke='%23dbe2e9' stroke-width='3.12' stroke-linecap='round'/><use href='%23pep' transform='translate(600 845) scale(1)' fill='%23dbe2e9'/><path d='M628 857 H642 M635 850 V864' fill='none' stroke='%23dbe2e9' stroke-width='2.6' stroke-linecap='round'/><use href='%23pep' transform='translate(210 970) scale(0.95)' fill='%23dbe2e9'/><path d='M236.6 981.4 H249.9 M243.25 974.75 V988.05' fill='none' stroke='%23dbe2e9' stroke-width='2.47' stroke-linecap='round'/><use href='%23pep' transform='translate(530 1010) scale(1.1)' fill='%23dbe2e9'/><path d='M560.8 1023.2 H576.2' fill='none' stroke='%23dbe2e9' stroke-width='2.86' stroke-linecap='round'/></svg>");
+  background-repeat: repeat;
+  background-size: 660px 1100px;
+  color: var(--ink);
+  padding-bottom: 60px;
+  overflow-x: hidden;
+}
+html[data-theme="dark"] body { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='660' height='1100' viewBox='0 0 660 1100'><defs><path id='pep' fill-rule='evenodd' d='M17.17 0.00 L17.67 0.05 L18.15 0.26 L19.09 1.13 L19.25 1.45 L19.28 1.82 L19.07 2.66 L18.88 2.98 L18.25 3.61 L18.07 3.69 L17.06 3.59 L16.69 3.40 L16.33 3.03 L15.80 3.24 L15.22 3.93 L14.61 5.20 L15.30 4.88 L15.98 4.72 L16.83 4.75 L17.62 4.96 L18.12 5.22 L18.62 5.67 L18.96 5.78 L19.44 6.07 L20.25 6.88 L20.60 7.41 L20.99 8.68 L21.10 10.07 L20.89 12.34 L20.39 14.95 L19.46 19.09 L18.96 20.31 L18.51 20.91 L17.85 21.57 L17.25 22.02 L16.06 22.52 L15.03 22.68 L14.22 23.47 L13.61 23.84 L12.95 24.00 L12.11 24.00 L10.95 23.95 L10.39 23.84 L9.78 23.58 L9.10 23.00 L8.41 22.92 L7.62 22.63 L6.91 22.15 L6.07 21.34 L5.30 20.28 L4.91 19.49 L4.56 18.46 L3.56 14.82 L3.09 12.74 L2.90 11.18 L2.90 9.89 L3.09 8.68 L3.27 8.02 L3.72 6.96 L4.11 6.38 L5.01 5.56 L5.43 5.35 L5.85 5.27 L6.78 4.75 L7.62 4.54 L8.49 4.54 L9.18 4.72 L9.71 4.98 L10.23 5.43 L10.97 5.04 L11.76 4.88 L12.26 3.90 L12.82 3.06 L14.27 1.50 L15.38 0.71 L16.69 0.11 L17.17 0.00 Z M17.17 1.11 L17.62 1.16 L18.12 1.42 L18.17 1.82 L17.96 2.58 L17.04 2.45 L16.48 1.93 L15.98 2.00 L15.45 2.32 L14.56 3.22 L13.95 4.11 L13.40 5.35 L13.05 6.62 L13.00 6.88 L11.66 7.15 L12.13 6.62 L13.24 4.22 L13.77 3.38 L14.29 2.72 L14.93 2.16 L15.96 1.56 L16.80 1.19 L17.17 1.11 Z M7.67 5.64 L8.41 5.64 L9.05 5.80 L9.78 6.22 L9.97 6.46 L9.89 6.46 L9.76 6.49 L9.26 7.04 L8.44 6.22 L7.57 5.67 L7.67 5.64 Z M15.61 5.91 L14.58 6.62 L14.19 6.59 L14.27 6.30 L14.58 6.38 L15.61 5.91 Z M5.56 6.44 L4.77 7.17 L5.06 6.70 L5.56 6.44 Z M6.51 6.44 L7.28 6.67 L8.18 7.23 L7.73 7.36 L7.25 7.67 L6.57 8.36 L6.09 9.13 L5.80 10.44 L5.80 11.24 L5.99 12.71 L6.28 14.29 L6.80 14.82 L7.36 14.40 L7.65 15.82 L8.15 16.35 L8.28 16.38 L8.81 15.80 L8.20 12.84 L8.04 11.63 L8.04 10.92 L8.20 10.13 L8.44 9.60 L9.36 8.76 L9.36 8.65 L8.99 8.28 L9.81 8.41 L10.42 8.65 L10.79 8.62 L12.29 8.12 L13.13 7.99 L14.29 8.04 L15.14 8.33 L15.30 8.44 L15.51 8.81 L15.75 9.63 L15.85 10.76 L15.77 12.24 L16.27 12.76 L16.40 12.76 L16.91 12.26 L16.93 12.11 L16.98 10.68 L16.85 9.44 L16.64 8.76 L16.40 8.31 L15.32 7.28 L15.98 6.94 L16.83 6.70 L16.96 6.70 L16.85 6.80 L16.85 6.94 L17.35 7.44 L17.70 7.57 L18.07 7.86 L18.41 8.55 L18.59 9.42 L19.09 9.94 L19.23 9.94 L19.73 9.44 L19.57 8.55 L19.04 7.54 L18.15 6.67 L18.62 6.78 L19.20 7.07 L19.52 7.54 L19.78 8.25 L19.96 9.44 L19.94 11.02 L19.65 13.05 L19.15 15.40 L18.83 16.93 L18.46 16.56 L18.36 16.56 L17.85 17.06 L17.59 18.46 L17.22 19.38 L16.91 19.86 L15.90 20.76 L15.90 20.86 L16.33 21.31 L15.61 21.49 L15.88 20.25 L16.62 15.24 L16.11 14.74 L15.96 14.77 L15.51 15.22 L15.11 17.78 L15.09 17.83 L14.69 17.51 L14.19 17.99 L13.93 19.62 L13.56 20.89 L13.16 21.55 L12.71 21.78 L12.26 21.89 L11.76 22.39 L11.76 22.52 L12.13 22.89 L10.97 22.84 L10.44 22.73 L9.86 22.47 L9.49 22.07 L9.07 21.28 L8.73 20.28 L7.91 16.62 L7.38 16.06 L7.31 16.06 L6.78 16.59 L6.78 16.72 L7.54 20.12 L8.10 21.68 L7.25 21.23 L6.88 20.89 L6.38 20.15 L5.75 18.67 L4.46 13.90 L4.14 12.32 L4.01 11.16 L4.01 10.58 L4.25 10.81 L4.40 10.84 L4.91 10.34 L4.96 9.34 L5.22 8.33 L5.64 7.60 L6.28 7.31 L6.75 6.83 L6.78 6.70 L6.51 6.44 Z M8.36 8.31 L8.49 8.31 L8.31 8.41 L7.33 9.47 L7.04 10.15 L6.94 10.73 L7.02 9.89 L7.36 8.94 L7.67 8.57 L8.36 8.31 Z M17.85 20.18 L17.62 20.55 L17.17 20.89 L17.85 20.18 Z M14.51 21.31 L14.32 21.89 L13.98 22.47 L13.56 22.73 L13.03 22.87 L12.79 22.89 L13.53 22.47 L14.11 21.89 L14.51 21.31 Z'/></defs><rect width='660' height='1100' fill='%2315171b'/><g stroke='%231f242b' stroke-width='1'><path d='M0 0.5 H660'/><path d='M0 110.5 H660'/><path d='M0 220.5 H660'/><path d='M0 330.5 H660'/><path d='M0 440.5 H660'/><path d='M0 550.5 H660'/><path d='M0 660.5 H660'/><path d='M0 770.5 H660'/><path d='M0 880.5 H660'/><path d='M0 990.5 H660'/></g><polyline fill='none' stroke='%232d343f' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' points='0,95 26.1,109.4 61.4,128.9 101.9,88.5 155,91.9 193.7,106.8 239.3,37.3 265.2,96.4 322.9,122.8 378.8,103.8 415.8,131.9 480.6,134.5 572.8,140.6 660,95'/><polyline fill='none' stroke='%23242a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='0,300 35.5,313.7 78.1,263.4 134.2,240.5 168.6,251.2 232.7,250.9 293.2,277.4 318.7,335.7 396.1,339.9 420.1,355.1 483.4,350.4 524.8,362.5 553.3,320.6 577.8,332.4 660,300'/><polyline fill='none' stroke='%23242a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='0,520 58.2,497.3 78,477.7 127.3,508.2 163.5,516.3 227.9,485.5 262.4,544.9 284.8,531.2 343.6,475.9 383.9,552.7 446,497.1 476,533.1 496.3,539.8 541.8,500.1 602.3,488.6 625.8,548.3 660,520'/><polyline fill='none' stroke='%232d343f' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' points='0,735 26,741.2 81.5,688.2 136.1,756 206.7,784.7 285.3,787.8 334,792.9 403.8,743.5 452.3,752.9 480.5,736.2 559.6,698.6 586,754.2 660,735'/><polyline fill='none' stroke='%23242a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='0,940 67.2,904.9 128.8,942.2 173.2,899.1 195.4,878.7 238,908.6 283.6,903.4 322.7,907.8 339.7,888.6 406,944.4 469.6,892.6 501.3,876 550,894.6 587.5,894.9 606.3,936.7 660,940'/><g fill='%2339424f'><circle cx='26.1' cy='109.4' r='3'/><circle cx='61.4' cy='128.9' r='3'/><circle cx='101.9' cy='88.5' r='3'/><circle cx='155' cy='91.9' r='3'/><circle cx='193.7' cy='106.8' r='3'/><circle cx='239.3' cy='37.3' r='3'/><circle cx='265.2' cy='96.4' r='3'/><circle cx='322.9' cy='122.8' r='3'/><circle cx='378.8' cy='103.8' r='3'/><circle cx='415.8' cy='131.9' r='3'/><circle cx='480.6' cy='134.5' r='3'/><circle cx='572.8' cy='140.6' r='3'/><circle cx='26' cy='741.2' r='3'/><circle cx='81.5' cy='688.2' r='3'/><circle cx='136.1' cy='756' r='3'/><circle cx='206.7' cy='784.7' r='3'/><circle cx='285.3' cy='787.8' r='3'/><circle cx='334' cy='792.9' r='3'/><circle cx='403.8' cy='743.5' r='3'/><circle cx='452.3' cy='752.9' r='3'/><circle cx='480.5' cy='736.2' r='3'/><circle cx='559.6' cy='698.6' r='3'/><circle cx='586' cy='754.2' r='3'/></g><use href='%23pep' transform='translate(55 150) scale(1.15)' fill='%232d343e'/><path d='M87.2 163.8 H103.3 M95.25 155.75 V171.85' fill='none' stroke='%232d343e' stroke-width='2.99' stroke-linecap='round'/><use href='%23pep' transform='translate(470 60) scale(0.95)' fill='%232d343e'/><path d='M496.6 71.4 H509.9' fill='none' stroke='%232d343e' stroke-width='2.47' stroke-linecap='round'/><use href='%23pep' transform='translate(350 190) scale(0.85)' fill='%232d343e'/><path d='M373.8 200.2 H385.7' fill='none' stroke='%232d343e' stroke-width='2.21' stroke-linecap='round'/><use href='%23pep' transform='translate(270 400) scale(1.25)' fill='%232d343e'/><path d='M305 415 H322.5 M313.75 406.25 V423.75' fill='none' stroke='%232d343e' stroke-width='3.25' stroke-linecap='round'/><use href='%23pep' transform='translate(150 430) scale(0.9)' fill='%232d343e'/><path d='M175.2 440.8 H187.8 M181.5 434.5 V447.1' fill='none' stroke='%232d343e' stroke-width='2.34' stroke-linecap='round'/><use href='%23pep' transform='translate(575 470) scale(0.9)' fill='%232d343e'/><path d='M600.2 480.8 H612.8' fill='none' stroke='%232d343e' stroke-width='2.34' stroke-linecap='round'/><use href='%23pep' transform='translate(100 640) scale(1.05)' fill='%232d343e'/><path d='M129.4 652.6 H144.1' fill='none' stroke='%232d343e' stroke-width='2.73' stroke-linecap='round'/><use href='%23pep' transform='translate(400 760) scale(1.2)' fill='%232d343e'/><path d='M433.6 774.4 H450.4 M442 766 V782.8' fill='none' stroke='%232d343e' stroke-width='3.12' stroke-linecap='round'/><use href='%23pep' transform='translate(600 845) scale(1)' fill='%232d343e'/><path d='M628 857 H642 M635 850 V864' fill='none' stroke='%232d343e' stroke-width='2.6' stroke-linecap='round'/><use href='%23pep' transform='translate(210 970) scale(0.95)' fill='%232d343e'/><path d='M236.6 981.4 H249.9 M243.25 974.75 V988.05' fill='none' stroke='%232d343e' stroke-width='2.47' stroke-linecap='round'/><use href='%23pep' transform='translate(530 1010) scale(1.1)' fill='%232d343e'/><path d='M560.8 1023.2 H576.2' fill='none' stroke='%232d343e' stroke-width='2.86' stroke-linecap='round'/></svg>"); }
+
+/* --- HEADER / TABS --- */
+.stats-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 0;
+}
+/* The wordmark, inlined. It is a detailed engraving — far too much line work to
+   trace into a path the way the badges and the background pepper are — so it is a
+   small PNG whose white has been turned into real transparency rather than left
+   as a white box on the header. That is also what makes the dark theme a single
+   invert: black ink with an alpha channel inverts to white ink, and the
+   transparency is untouched. Keep any replacement black-on-transparent.
+   340px wide in the file, 150 on screen, so it stays sharp on a 2x display. */
+.stats-title {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 61px;
+  margin: 0;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVQAAACKCAYAAAD10bJeAACUi0lEQVR42u29d7xcVfX+/8zMrek9IT2hJLQAoQWQ3kSqIE1FmghIFSlKUUQFUUEFFFFRpKioIL330ILUQICQQBISSO/l9pnfH/u9vmfNyZm5M7cE/Pwyr9e8bnLvzDn77L3Ws55V9trSun+l2/i39a/1r/Wv9a9ScKNCUuqzwJXUZ/DgWUnDJe0raYykBklvS5ooaS5jyq2XkfWv9a/1rzIwZYikIyVtJKmK38+W9A9JU9cVrqQ+gwf/iqQf8NBTJWUkDZa0XNIvJT3oPvt5MAL+lYuNYz3wr3/9r7/+l+XYcGJPSd/hd9WSFkhqkbSZpGZJ50p6pRVc+Z+k5DvARv8maYKkSt47SrpT0n8lfelz7P6nMQD2TncgwKc+Q4Xq7GumOnnsKa1/fZ7lLtUJ9zF8GAee/FTSFfy/i6Sekr4MrtzO71Kd/bydKei5mMBnJV0vaVNJJ0iaE/vOcEm/AmDPkTTDWRS7TkZSbYwtpmJW1v6dS2CXudgzJyl+OuF7zZIa+Zn0yvAz20ZrH5+vXAfOf64AE+lIZrIuWM66epZy7tsRepdbR3PW2RiS68Tvx+XZvlMl6Td4t4skXZPAQC+VtD8M9tXOZqkVnewa5xyYpiT1kPQhYLqNpKMl3SLpA0kf8+9zJR3CRHlr1CJpZ0A56ybag5mf/Kz7Xc79Ox1bmIxboHSMdRoIN0haI2kxizdT0huSPpL0nqSmGLiWCqxxgc914PwXAulCBud/2SXtzGfpKDAtZORSHfwMpRjTzpqjtoB5rohHmkogRB4PdpPUVdISSX9G77qBIZMVwoez0c8B64KRV3SgsBdiDX5x18Aw+0DHayX9TNLXJa0mzrFAIVlVBSv0QtcXSp/7nLh5yyS9T6jiIUnPSKqPxXc+ayDIdQIjSjIESYrckcahM41Bqsg9c+2Yt1SRdVAnzVfStTvj+kmGINWG+eouqa6I9xf3BP3zbM93X4PsSCExNUHSk4BuLbjzybpg8xUdpLQq4GLHGeYbkg6QdJikf0nagLiHTdR8SZ9KGippINbFP+inTFxf/t/MtR+U9DSLU+/ArBlgttdqSXtJOhCrldHaJRa52LsRVv0W/x4K0x4iaQSLN0HSWZJel3SzpL9yrzhbLbRonc0WO9sdTrUTeFpz/TrbLW5Nfjtq3jvz2ZLAszMAu6PWKQMmHC7pZEkvEO7LKsQ7hb4txBOchGdoY6hG3xvxcO05l6Ojm0gapZCf+URRpj/bTgPQ6kOtS9dtKq7+GElfUMj438JkGqjuLmkQv1sYCxnMkXQ/E9sNQMsxuT8EaA/ARa/mOj0UAtSDYMBzYMdNfCbnWHDKuf0++ZRiLHcqVCisZnx3S5rOZ4ZiIA4kZjPbLfT/laTJ+uTP+nnq6HmaIekgQn6PK5ROPifpHX5XJ2krSUcpZO3fhDT1krQrOjwJ/cxAfnrCVEdJWiHpF/w93dnk5bNY+AygMwZG96R70JykK/nbJbjT8cRUzl3nEkk/4v8PSfq1pBtwwRdKGs2CfUnSLID4bYX4bJOkyyU9y6LYfFQBwv2wbrtwHXv9QdK9LNJ8SU8xTnM3juQ6TQplYJd0AlNYX7K1/vV/4WW6PVLS1ZCicXiWHyHjVQp5it0kbS1pvELSejWfr0bvP4iF2XpIqiGE6MMF9plOSUyl1tGk2X2SkjUeKNMAYm9JZzurko1dz0IIOUk3SfoWALabpO/CVN9x925WqCKYA8Bew+d3Iv5S7DUA6/hthQoFSfoPbv31LFh3GOn1XPdqSVvw2VsknaoocbUeCNe/1r/WBtVd0flvQWKOBzSz6OybgGdPvNiLJZ2nkJT6paRpjmiUkr8oNdtfFnnpTJc/5QadizFLn03POYY6FHd8taR/FonTZJ3FmSzpOEBtikLGb5xCiYS52ytwERr49758958AYUVszBn33VWECu6VNFbSxgDrbL4/nFBABYw3h2CMhGlvjYF4aF24HOtf61//Y68c+jaTkNn+kJCPFJK+W0razhGvGnRyE34OhBTNj3m6hg9dAelv4qmOgwQtakUf26SrbS2eT5c4UVniHl9WKHmSY5Ytyi91EkBViUVqaQXws4zjUwBPuOhzJPXnHnMlLQWgGxLG7sdh7xYYbYsLNVRw3a8pbJGVpAsA5waY7lsK8dVBkv4t6ceS7uKzZwL6Wa3buPX61/rX/8LLdP06hQqgoyBHayAyTykksr8IO+2vkIvppxBPHeFwJOU82JGQnrGSHpP0okIy+Sauly2AZRmHTb07G1AzCUAYZ6YpGOOvoeNfVcjm34mFyCYAW0ohW16hkLGXWi/5MHd+mnPPDUBrGUMX/t3PMeNyXG8r7K/AYp4GCzag/CvP1AsA/xvxnN/yzPYsl7OYWa1vArP+9dmH4pJ09rN8HiMv34NJHiXpJTzByZK+j96NhsCsATDrFOKq3sNMERr4jaR7FPIsdQpJqmck3UrIYIeYPhp5asET/Y8jgiURoXIU2y54uKQLHdikY4tik3cR1uZ4hUTNlxUy4r/HTc7FwgLbK0oivV4A9AptabQatJ64AZb5twqBCn5Xx2R5Bl2OFa2Q9K7CVjYR68ngngwDVBdhFZcCvpcwptEKsdTPSw3t+tfnA/RSBYz4ugTWz8NGD9OLZZLOAA9OAw8+wRN9EO+vxTHUCkmb4xm2OHZ6IjjyiULR/7dhtqcq5DeeVdhApBgYN0s6hvv0AYBTpWJFW5jSx7i7fwRA4gifVYiFjsMKWGJpJeAyTSGYHC9X+iLxkWcAvowKFw3H4xvL+VnrALqJyVnMpC5xLn57hC7FZDcoZCB3h4UOYhzdGMPDCiVclVjJHIalG2NI6bMpqUqtB7UOA4DOepZUJ93j8z5XhiWLANNPJP1cIecxEvd+mkJ51SJc+c0A4f2dfteCP+8p7Jp6TdKxkn5H6G0oYNsPzLFQXItCPfnXFKqNnsbbLTmeWg6gZh2gPuXc2+HKL2uSQiA4w2fGMgGb8bdboegDFcUs91NI4CxSfhmVueh+A8LFWA7/st1J1Xw2y6TWAHpWFlVZQggh/tODniXYXnFhhu0UKgqG88xrcFPmEeL4hkLtbEohkL6PY/yduYslPvakngcdDUqdaSCSnkfraO46CsBTRdamI4E01cnPUUxv2isDWXeNP8BWZ+INHoD+DMVTfAkcmQGx6cXc9YFM7Qyh+5FCfmMyePSiwoaAKkWt/prxqg+QdJJCkquy3LlLt/GB04DFnaB+79hE2Dav/WFtVsgvhcLbRoWMniRtiNXorVAov9wxXXs3K6pR/TLutAeHBgeYBsaVinZB2Y6nTCyGmi1xouK7vhoUJcKGYAiWYzSGs0h1CrWv2/L32Xx3v5iLs67YQa7E37dViTrLdYwraGf0PkiSgZw6fvdULuFn/N3Rz1BI1lIdeK9cwpylOmCeMniWfwFYT+V9kqTzJZ0CBo1X2DR0rtP9NQrlk7cwlt3493K81v4QMSvNOh5dPZzP9uYaZclARZmTl1MomJ0PSD6Na32NQlmCnHv/S0mXAT7PwWp93LWWBz+DwT/pPpPGhe4Oy9xCIYBcLel55zLH2bNvqVenkJlfpJCsanEM1mKiuRIEPv53S8q9y+968xwLcD2yGItqYqfNfOZFhWYw49S+jjfpVlharhMBQUWUNe3Ar1jhdDHmlAQuSY1e1IHgk4qNuxCwFRp3Ejiuy1BFKcw93lMj18EyUCge2ppM+HEndXnLuuvEGx5ZvPVKwHUomHIwWDLSedQ5sGV7hTLGJsIIPwEHdgGkv6RQD7uhpAcUkl9lyVq5gCqswWJY4nEKfQg3Ush4X+cm8Wlc4S0VSooWu4lbA9h8RyGZ8xGgvKWkvWF5fRhfPZPyMAA7OmEBvFXMOHDtCaA1wRorYgy1mIK2tu9+IT+7Y2Ss6cs8ALY7416IWzLNMdrBgH2psRmb05YygTjlQgsdvTMkXqKSLeMZSnlmP+6O3Gm2rsadU+ft3fdtJlvacM1SO6Kl1HonqaTuWa0ZVT+3LTFSVOwzcU/I1uaXAGsFwLgC/drKffcKhQqC3fAWf6BQmtVFocXfTXjRu0CGFkGEejqvOdeRgGoX21EhQ1ajkGAZplC0fiZAONtNxELHOisAt80Z3CkMeDlM9jgmYBbgOVuhzOFh2G9WoU71g1ZchCwx3Fo3mWkHpqkS432tTd4yd+0aPj+I35vRGMHPHvwU/+6ltfvBFhKmOBgOx6iMYP5qAHAxv8sVtsJOJfTSUqYSlavINrahMIDN8CKe1dr9cC3OvRFMfZiiCoxGYmWTMbAdPW6fxY2PeyuIwiSFesWkcXdj3rfEXTR5qsNwvsf4Gztw3IXAsMXNTw2yMJZn6enyCE2Mbxl6M4d3qXNb6tjTBUB0FCxvc9b05th6WP3ptnyuhwvhTUKGssrfIJQUb00r1H3/Hk/xBHRgK0X5lnqFrarx1ymK+nRcwBr/15G58ZDDDgVUe6BtWbBJCl2bKvjdYoUC3G9AozPKz2T72OsXUaQsE/czhSYpIxWycRkecAJu9bUAxh0K2bc/xq7nF97HXOsAl7mw03qErzkhVNCWV7NjTjUo0jKF0rCubiwVgMhqJ8SpEgDAj29XhQYSOyIkvUoY31yF7XoPEJueF1vLtriTXpEFuOxKXHhHDIpYs2dZt0bmaQuFeuT9MIxdCtxzMZ7N3QrVFJ+2Ydzx0Egc/DcjifEl5LcvMnIjgOrHvY1CdcYXFWoTuxW43wrk9d8KndQ+buO4WzOuVhq0N+P/AvPZtZXvt8C63laor7zX5ToyKr/6JVOAIY/GnT4Ytmey+jiAmnHfOZyQn7HCuH49prDr8MMi85hzIb7LYKozHFZtQ77Dezxpl3M5DE+5lndft/4vItdPlxqmKbd939cVMtZDFNWSbs0NX1Yoxq0GKH28xibxENzfvzDhV2K9RhB33RkQOEahpOEgxvh1Pr8IBYtPbtwVWAGA9QJIax2baOmEBIoB5wDutQyXfwUsob4IKBViIAak5/LslQn3jMeUmgHOIcRxN1DIWl7EnF8PYLWm5IWUpQow2hul2SUGMI1c20pNGglvXKBQF9jTfXYBirKGsXdDpgYBdrsrlNddr9DfoaEExc/E5sbL+RjA/ECYdI+Y8poRtnEPQ0GPYS3t9RFg2Yis94IM9FTUyvE7Chs7fsXatwWwCsnEVxRKe3aNKXlzQojEjMoSmNpA3vvg/v65HTLR4kBpC665J3Pbz32vjs8sd9/vprDp5yT3DB/A8DOA8igMxsbI/9QiYzSQ/BhX/nJAtDfr98fY3Ni/d0JH6/A66pCVj1m3t5DDkslXKYBqVL436P2KczW3VNiKucplzMZBmX0ioQULei4x18MlPYogXggImOLuxL+XKBTQ/437noKgpkoI8huramBMnsE2x5JjbX11c/etQ7ne41k3QEhXwAJWO0u9xrn/hRRnOC7M0c5yf4jhGof1NUNVEXu2qQjUMIBvR673Q5jWubCFYkruf28u8ReIP41n7e01DSYxAyXt5wT/SDwQi3vPxyD/F3kYyFy8zz2787x7wRxGEB/bT9LpgFmp4x6MG7wPhnq7GIubjey+RbhqmHOBDyYfYImNWQpF5a8CDgPQgenIfnfeOylUtgyBLOxDuGpGO0DVvrcVunOg+9tMhe3NG7nfVycY3Y8Amn4w7e143h8C0N9FH0ud2yEY1r0AnG2V33d4OnP7MHO7m8OCHgobX6za5XVJf4IsNTPexcjbJQDqzRjw+iKut5Gaj/CSL5d0H/c/GwC3sKPp7QRJT8DwVyOLC1z+ZTrr3Y/xter2lwqoORbU3Oi+TMShxLw+RGiXIsjxuFVWYRvY7SzEFx2jtZrRHA/zNEJuQLUtWbwbFHWQyhYAVG+ZVzEes9wrXWxJRTKipb76OFbWjKBUAjYNKO8AmNEDCuVeIob1SYLVM2E+kLnakN8/igv5H0IeRzm20Ahjb0ZBapnb7jDC1Xx3B8Ixm+HqnUjMKBML+OcY/x58Zy+EbUDs2d8gk/o+37Ew0DKEr0mhvOX3zo1/EeF9m/XZiHsfAfDdhgEawLVuV2g8fCjK9xiffSsmAzbuLox7PEq+mZNFk42pjGMSc7YRzzKf+Wvgnn/gHssUKlTuQVEFyFbBnsbC/JswDi/ASk/HGO5FfuEo99zlhltauNZvFTVWn0QI7G/EC090urwaY9EFQ5oGONKwtQUKteC74fltzvOdprCNOglUq5GrHTDQYzC0/jWHfMnz6N324MJsJ6vWHc7A9A7k6Bj05yOIxwYYtKswIrtgqO4pAvppR5Y+gJB8T9LfYcKTFOpW/RbSnqyvbQCYyf1XKNSM9wU3NuloQBW0/gOENY3ifATA7gr4zY5ZyAwP+UPQfxHZtmdgKf/AEvWF6Sx3gvsm4YRvo2z3F5lMD6g+idANAbISrbrYhLQltpVyVtpYlyXCZhC77EccuA9zNQ9BFHG2JuX3eTXF+TZgWoFQXoZVbiJccp0LsP8BYXmf62yFUByGAF4PeJyKMTpBocB5lEI9XjPsJqP8LXu7AwLe2HzK+ryMURNC9kUUZU8YgcWJjwF4fMhnCwCmK/eZzfV+hRB/DeFeDatbTfb1OYXesxtiVA6IuX827h0wXH7c85GnFyEAaQzEfszxBMbh3enBsczyZjxfdwB3HnN+A7+zcS9BcS2U9QzrNRYjdiCKWwqo+iqEy1i3FIbJDrJ8lXn+JXP8KWB1F3JYS/zwHMBoB1z85xjndQpdmC7nmf/AnP87NrdWBnhbLPSxFDyYzFiaANkjkIlNHDM3mT0B49AI4N2kUN0zCD2dzxj6KOyQOgP3exjE6p4CJMjGOQyvqD+EaiGG43YY6pFcr8KFKyr4bFeMwFxwYwxzssQ9d6sErByXtz+C9B6uzSYsmvUnnMyNczGLcRS0fSpgcYUDjvtdfK83AnA4bO7XCMIPCoBpoYm13VDdmKjF/FyltY8jaUum2MYwjp8zXPhgGQxvGVZuAkZkA5iAUDQ/9yYM58BCKpirrxFSuYL7/pzPLWFOzwGQ7F4TEea/cN39efaPUKARsNR3GOPNAG+8q1evmIFq4dpfw1CcqbBb7QjG8woJqEWKer6OVVT5kOKaoxBai5mOBBBuRrZ+TohiLsmhZfxcCmts4hq/de6lX8MuCXHqycxVLcp5BsyyF397BSPe7BIqNW6Ne8FiuyM/lczj/his4QDCeAzObwDcq3jOk7n2KNhkvxJCTSkn69936/8q67gtyb1+uLY5QhIH81nr0rQYj+BwXF/B4FfAHM/hWl9Dp6swEptp7QY+Fl/2/28hDPeyA+bTYepLFNVg25rsw1zlIBWfoOM5vKV/o/fjFDYLPQWwzlHx3V6mP/vAZi0EsSOGop5k96UkS3s4DFgDjnXHMx7FPbdljLUJpDPVUUkp6+CykgU5gkneEbfJCvCf5/NNAMKpWMZvsKCz3PWss8sLvIcr2gu/1LnG6VbiT77MpZLPzsESWnlXtZIbVRcLcySdGJrFLd2G372NwVjGAmRcTO0gwhXHMI75itr/+f3De8HCBOCdj3BuCwvdDtBpIh50v3vOXIzRXABQjkGZrDpiHIz/eCz9MAR3d5TMnvUVAHNr/jYQVmEKMpYwxDTAr57ve++gRfklVm/ALicDvN1g1N/A0FwMUF7HWJ9CHqY52TmXz+xNUuYa5Xc+e525GQ9oDiDudgVj3wpjsxhFalJU4pSLjTvjxn0n457HGmyN7O/AGqUIbXwThvwSz/hXkmrnAxxb46md1YpSGhE5SNFpFM8xN98ktPYr5qQXOngqz18ZSyRW8JznYdwHIxN3saY9AZpvISfDmeP9YteZi9yMw0PYA0D/DfI5VqGpunV6s85OlU5vRzi5H8O6+td7rN9pyNwKdGaQ83Li2X0D01EYrzSe7Z3gVHd05xzW6EnGebpL4lqidQ0sfyPmpw9EaAjPVVIiuxyGWg+6D+PGUwHQvgjbBFjCGw4sL5T0CBb131iDoxD0auf6ZlyW7l1A5RMHevGTL1tjlzmYYwNC97GiutFi12ntpEubr/1cDOlpnn0BCrqYuTka5VqCqyHigDOdcORQ/N8ifLMQqkth7HNQ5mP5/P0IfoUL4BuQGdNcCutLoXzTWZf3+dsR3KMFBfl2LB45A4Z1NC7Qv/jbsbhOb3CtDGNsQvBqlH8qQRoDciJG98e4vi8AyD9HMW/j/mewVlMAv4+Zx4v57FRFXb7OQ0F9yGQerPFExn2nq0y5G2XKuCy+xdfTCdni+YDXLijgwzz3Y4xlT9ZMAEAvFHkLwPRdxngxsnwHnz2OkIMZ0/juJjOwowGASq71Y9apG272bEWdkv7IuOIyYaTGstZ/4D7bIFdNuMS9CXVcyHf3AKw9S21Bj82LuJR77Aku3Ev4Z6CiXYKVMRLU5MZVi178A+PZwrwYi7yS+68BLFMur+J11+btEBc7/SFzNpuft8Lsj2Sd+rIOOeR4IwxuL0cWV/HsvTAc7xXAg7IANR1b9GlYls1B9GYEsw5w2QVlMLZyPJZtA0B4B7J2pyLkfyL2Gs+6+7cvf4lvnUva0+2z+FtjoT6FKcf35qZaSVDFE13+38c5NjkHgH3XhUZ24rmvgZHYaax/jAlEFrduLOO+GOG2Yx9swfsy178pYCl93WqKGKhZ+MFk9cdxvR0AfQPKb3L9bMxzqEQoz+YZu8D+7oVRp/jdaMci/MkHc2FZtzjFrnByVQn4nMR4RXhnIqxgrItBvw9AXc16DgbwvUykXUzsYwBiMb/bjlDL1jxnd2Kyw2MhD+t0dDBGqd6NO+PGvYbQx/1878e41xthPLoR3ngVmb+C9eyJt1LMy0rznENQ7LPRF9u08SrgU8Ua36jk3UrxLbv38f1aZHMKuvwo8ruUsIQZiUrlb/G2Z88CrG9y7X2Qia4Yogzy1OS+4/UtDdHYHSO9N656Ftnsy/z/ByOb4l73xeLPGVdRsznj/7OT35T79yJY6XbI9FEA5eP87MN4LZls/Tj2BPdWau3ud2UDqu9eL5jFRlzcBrHEWZL+WJyUK8+4nof5BMWbh0L0Y/K/gwC2KP8453gdYS7B9S7ETM31tWYofZiolpj1bm1bYPzfFp44mIlOwVIOYcFfZzF2Jrt4qYsHCwMyUfn1fJsBKMId7QI7uJ1FnYYQ5GBIk5R/CmyhfduznFXdDkCygmXb8nuzi0vurfxjI5ode5uHEud4tgUOMLMw/7iLn8HVtTKjlLumyVWTY1U/BBx6Ig8TMdKfIG8P8BxbKNptY/WhLQ44mhxAfkJ8T1xzMXKwRNEhivVuvPbzYhKmlbF4YYsbd8YB6WrGcQDJr8HM0Wy8l41cXFAkp3okhLAMIPZ3MnMNz7whYYNqgHBnnvdlRVuaszFjGycf013GfRz/tw02nwCit6E3tmFDMZbazDibFB0xtB3yVgcItTB3qxVt9/Zk5EPY4jsugX0DuGAbKTIw9K1Yswtc7D3n5CmD4ZyD7i1xY/X1pjWs9VWQwgWQopWA+/boRw1GZ1N+buW8oja370u7jOcfAEo7auQ1fv8OE9UV4TDkn8yNTwRkWmBrr2LRj+FBfoFQPIEFH+aUIRsDV7UCfHE33kpoVvA2wLfyj4oCoJwrkm01IRqHYFuWdQoA+yDVCkfh/n8Jy30x13mJf8fLLk5n/pbAFE4iuF+BIZjNPVMoeUOBNfPCk0KYTdE2dOGIFbiHYwCvZ/jeIQXYuBWGT+bniBiTXaPomBnP+CfBgDOubC3pZeD3Om61ULYpGOAlPPMqlP3rfM5iorskyLGPh053XsNS2FkD417IzxYXqpiCe56OjTtpy2OaNXlI0a6fd105WDP3/Dsxyoncc5wDq4zW3hV3Or+fgw5ZfHRPRQ3Ubfv2U24Oi/UOMJmwCprhhJ6Wc59/Kjp+6Bn05NjY9+P9Wl90c2vGoCdy95KijRjZmC5dBoDbbqQUYGfk7Ez0aSTjOw6cSDvjmYXBX8c9nsf72FJrN73POsP5KrK8ECNby/r1ZU6GQfYmo8+PsgYll7ulEwDEBnsUbvL3nQD9hpjfWBZ5MYMZzySIv+9IcuM/sIvLYEwpt2gTEa57UZbTeG/hhDldYkY+F8tANuMKDABce/PvqlhwO+XiapmEt49PHkQyZxSW7Vzc5WYs3BE81xlYzfNdqOQbfCflGOAAwFjE+4bgKvbC2MxD0fs5kFKBsEcqJrRygfShrixkIAqwBOC3MpTxBViTZ34mL7bbrDdzuzGK5L2Z51TeKa8pZMBOp63Eg/ki9+iHclmM7mVF25iLyYdlpquY/xbmt1LRnnc/7okxJlRM3uyef3XA0ltRTbY1zVnB2g6DsVYq1NYm6d0mDmz/ggs8DwDqiWHsgs61uDBTMW/LH4JpCeHuPGdP1m8DDON4DFaOe9cWYb6LXTzU6rv7Q6724nlXOjmoQIbvdgbLrtUTvcqgAzlk6BAMsy8xNML0Vzyrm7jWxxiBTOyzW7nSM+tElUWeLFRXz5y+hVHdBbC/SWVuHS7k8lvT1cmgvlmopQDsrkzc6/x+pVP4HXAx9+T7Nym/y1PWAd+BihpLHACzfVxh50a32MS0ppA+hrqGsc5HqRYg2PHY6ErHUFoS3pWK6vfuZtHryRp+BcZkrs5xhDf+BfgK63YITCkTC/Tvrqh5yr2w9xdJvuRgEF0VbeWd4xhjPNYcb5XmqyLsGn7+P0WRPlJUvzekANuXA5ysc4GXoYRzeQYfv55bovx5wzDJuaRbwzq6IEOvIVNzcQntnK7tmfvmAsDa6DyTjIv5L0QeWlzcVc5lLOWVdazHmN8wQHkgQDiN92zG+gbPui33jY97X0XH6DyJfjzL2tummn7OWEwrIhNJ7wZXYtYCa13IvL4NmZnO9TZUVOpXrCubyfVKrjULD/ZDF+Kx103Oy/LXqYaQ3Y1bvjfv52Is175nZZsfEZ++mjnfDpJmMrUZHt9A/n8U4FqLDtix8DP59zxwaBZhu7QjXRnltwctuWwqBcgtZ4D3O8tk7tnFxEcHcPPebrHGE4A/XKHG1PeZTLnSHtt+2oigbYFyPA447UNia4FKb92Wc6UQXRzA9CQ+UhcThP0Ze4WLufZHMUa7BbJYz1QqFvpj7c5StMvmekWHhYkA/9lYcl9Dm3OAaqwop6hwfDDC/LBTnqUoTykt0ezvq9xz2nlai/m5SmEDQIuiZrtbOC8iyX2WA+YW5tjctZyLaXl2XOrhbFYm9xpGayhydzDKUMH6LcU7stNkRytqmZh07o/9v9KFbZpdxjmVkNRUGcYgxfpPZs02IqRyLPKX5udCmNJNfGcUn38/Jtu78u/nMXBmAHoSpnlX0e6v1ehoOTKxJgaCtiFlDfcZyXWXAewDi6yjNwbNrM9Ax6IHxu69gBCFXyf7+aELMSTFleOvXdHFHykq7xsOy/SbD0Yzbxe48M+P8CD+hWGzvqqLAfF7yH9UOnZdjIzmhVoqEoTEHuJWmNnTiorkjb2+pOiMFnMDjRrX4urUx1wSi6f9GIb3DNc9gQdfjNV4G0D/IiUUx5fAVL1C2AP2QsAX8u9uMBBfe/izEhV+HgD3R0XNr18H9CcoOn1AgMIvSdApIY5kMeLtHaBuBiuZ4+J6dYpq91oAvSqt3XItXiieUdTkwYc1qpw7vQwF6Mq/+/O3QtUNvlVc2nkw3Rw79RldlRPId4bWGOrmXLeRuZ7nXNYdnbBb+Gmekhsst8TmPeNc/npnDLKutKeclxmXqfx/rEuADnI6MxVZbAQEe+MhvO/cXzsaOYV+TYA5LnIVDPMcq6pH7rrGSqZ8pt+Hs1Yo6mWQcgmj7u7zdq2lTn9UJP4dl5cWRXXfgxyrE8+9tEiuQjEWGj//zX9mGPPyFs81EtypUn53sucA0GWxBOjNGKk+ig70XMX8ft/JVz+FnVa9XPx2Nl7J8qQxVxQBp8Uo+O4gt7UlW8MApikUYV/BBI4FQFsQ9LeVfw69FStfBMPo78oRrsPyLoXO13O/M6HgD6h444ZcjKGaEK3kWouYsHjtX2PM2qSU3NS4CWu2N+OMz9tqYsZ3EA9dpbW7wPvrj1S0V/8Dhdo/K5I3w7SEe1pc+ulYPKtQSZdn6cZKFjC3GcdIVjLuehcLKzSv8R6oVS7bnXOGNtUGpudfxiIGu1haLWNuZo7MCMxC4QcVMQTxkjtjqtWKTnDw3b8a2zhuIw79uP5qVwVjtcF2bYuHDo7N7RBnQN9G71Y542Veh63TQIXa0HSCCx0/XSAH0Fe6cIEl5XwMdJnym24PaQVQs27+GgAzM4rvKdryLeV3eiuWA2lp5Z5VGNw7kV0Dxq6A66fu8ysU1SOnHKh+yFqtxCiNYX3+4CpATiaWaufDNTgidKyi3gWvKdpyXXSnVAUXuQlrejSJl+txy6tQ1PtgkV+EWdqRH684gWlGQX6I0nwMoE7iWtN4sB0Y6KYI4ywC+A9o7UPmClk4+1wNLkBvJzirld9roKpEhRnGW47JWNzpZUIXryq/0XVLkWqEjV1iYQVz8TFjNhbtkyVSaT1Q4266lXv1Iojf1/3uFkWt1BS7l5RcluXLz9LMZR8X7467mOVu7/3QMeGsS1J8qqjY2ljlIgC1aysG1mTZzhurcUyqKsZKm8sYq382O1G3B4xvMfLWiPvbiPJ2QWc2U9TJyl6bMZ8rHDi/DROqc56gr8MsZSurn5NGZxCr8DC9IX1R0ekTUvGz6ONeUguyMJT/b6C1SyE7ol1mF96LnWGp4t4vK//E5IzzjLOxnEAPZGgXQjCTIDc5hZrngQolU085wmHd0TajGuUoQoCv4ZGuTNqnmnHWvBf/vxnQO1ih+HoThRrMDCUNu8Iszer1V363fGNlg3FxsyxuPQHhZkUd+jdVdPTAYphvhUrbemoT2J2xz1C0l7xL7BotgPlilLLSsQHP9ix4Pwelnk2yaa6zxvEAfWtt2qxrkHXAGqTo+OxFTijicap4CUuxA96MqQ4l2O/L0bxSWrF2ZYGEUfx3dp0u/FydMK62tkVscoBfpehAtSYEeg336+vc6WEJDD0OrBnn4macsYrXz5bS+DvpzK7lGBs7PWElv7OQwBr+3h1AldY+uXeE8wytMmW1Y39W1+nv3+CeL10ESL1MNqC/DyvaqdjiPDsD26zWbvqcNB8VjiVbJUKzw5FsO2UiPvdWxjmTn1vzu2ZFpVwtrTDeKuRnY+f9/MslrrYATCvBPIvRdmHeeir/0M+TSN5fUJEwYLPYywC8sWQaHwFEdsX1NVe9BVf3UkIAS4q4jY2K+kcaa9iGiUgpasjcgkv8EaUNGyg6NTTu1sVZdcaxhlrnymSdlTaLeYWrTlCC61jKIvvsean9LjOxmF21i+0Z0/FB8VQrbKG1V20Jn6kpwWClXajEmGpTrMqgPcpTr6hx8yCu3RMDY/1tq5XfwKS2xJhtJiYDdS4mrAKAWgigk8bd7BJg5pFVuzCLAbolhroWWKMVLoG2xMU1K2JGL9fKmrX2KsU7y7bCeP0x7xWxhOjimE6k2gGk/udGzM17kIWNFR0f/Rw/+yk0bhlBiOW3ijZ0mL5143PdIIwzMWL7Qm7sSJ+dWLNn8ERPZ+6uIdRjhGKEYokLE5YDALNBxH66whpfJQg8AhA6mJ+TFMokHiBGuoTvNseE0JTBGvNWIESbK9r/bmC3iDG8x/d7A6h+l1CxBbBzixYw+QZY8Qx2hQOr5gSl8Tsz0gWSYC1tEI6cU0SL3a1W1NXHsqwr+ftChdKQNQkJgUIKH2exhUpfLOHxfBElysZcYiuRssRQbWxdym2k7F2xZseM7PSFemQgEzMyrbnpPvxR59jaIJ65R8xlzhYB09aAx1cUVCmqiKh1CTY/psYCc7xSUS2sbWqo53d2PLnwvn6p/J7D/lrpIuufZEDiJ81avXghmUjFWGqFk4EmrV050VRibD1Jpr33szVAtlChGmgA73/iRQ5QSKh/COvcjXn6NnNeAYY9zPpP57sphQ059ZC8fcChW5iHTwHepQqJ9LjczZTyz63vrbAvuA9/rHLWdTOFXSFSqI/bloU+FECtVigTshrU+Qkxv6V8pzexiC4Ith2ENVNRE1cD4G4lJEzi/zY3dKaznvWKSkyShChXBKTbChLFFLzRgYElhqykx8a6gfK7bd2p0us72+tWxZ89XuZiIZhVLsbns7LlFPXHlTMVc/9tD/tKF4qyMrNSWJRXZr+DyUrJapXfrKat65qJud8rMIyWGK3lfr1jxtTHp+XYt+3ws3DBXFzbBjdXdyRcpzNehbZ852LP38Mx80Fq2zFDuQQy4ysxtlVIatco7GayTQZ/4u9ngkHnOrz6B8TtNRJQGUfofubuu5NCedtghfKpl5CdnQkFPK3QdyAV83j+H3mpcBT4FoX9+q+C0N2JaeYYjPUWNKa3RlGG1QTgBoUa1UmKioItuWBnCG2iaBfQCEC0D/ec55TKrHxlQiwnV4Qp2Fh6OMVf4WJ+mSIuXq6TwSoVAxyLVdUw1yvcuG3nhrC62ylsk8t0ELjHwbOU0y/NAHdBcZqcIWhU+w+jy7g44QpFR3NbIqWZ3y11gLqwiEuZdH5YpTPQVYp6DXiPrVxZqHTuuI21J26jleT0ZNw+fu7vs8LFVk1ZrZzOdqb1UNSjwWqli5211BFAmi0wJ9lYQsqqahowHI3K31CSLtHtT2KoaedW94VdHg2W9AF3ZiIT2yja5n0uOtTXkZhDyQcdr1BSZYx/CB62dfiqxgu3WvBfKWw+SCJYeXWoOS60HGb5Xf5mxcSLFDL2XwVsxyAwG2M1K11w+wNc/h7ODfDdfB4EGCwJNdglkTbmustcaKCad65Eq2aMxu69yCVzmhy7KeTydLaVjycx7BkbUfKZGK33FXbJPODGvbmi7kYtWjeveNlUlaJGE7Z1cVUCk21rDLVG0SaLBu43F9CsdAbcZMwDU2surYWLljuGYfH6XBvHbde3+Led5NtHoU55Jh5eXxc/tVKkqbFr2NHZAxQ1camBiFg7yu0UksDCqG2taDNGZ8hEqoS/eWPbX1FFQ2OMuefKlLlcwtp9FRd9DO55FfkX6zLVE9m0uuVBCn0U7gIk+yts1JnNfFtv4r6w2AqF0qkZirY/v+Y8w0oV703x/wRoM0VHANxMzOF7CkX4WyhqtroH8dQvcPPBTsjtWi/BtkTmy78eQKj6INgVCEkTWbSNECi/EI3Ozcm1Ejz3WWh7eKtJ7emSKJ/Vy+8MWaJoX/Y0flazDgsVZXFtW+PuSt4NtC5e8Z6hVQ6MGp3b2VKCG17s1duBZM6BazcnyPMVFc43I/yF7hmPjRpr6q6owXRTQkij3Jd5bUtYuybHom38CxVt880pKhEzmZ6ObnRDP5ZhNCx7vpKfixRVCuymjj29V2V4bN4Vt/CEzWkVY292zLCpjeM0Y9FdIUH9iEIPjW0Auou09k5Mw4sfKuzIvIzfH4f8bK2on+024FJ3hZ2TPyIG+6ILA+zF8zSVqigTFOogz1QosXmaJIV1Cd9N0VG8GwGuN4Hem8Ue/hlFDTj2cgtupQ53w0arCfRuCJgM4d3TKVKtosL8Up7DxzMsjtMd4Kppp9J05OsTZ/U2V6i33ULRbg9LKvQmDCMMz4h2MsBiYYhyGIuBaqPy9/ernXO8BT/ns241ijKydiLEm8hJFaD0VhHlr4h5YnY2/UxFxfYtavuxOPaynXJ2qkHGMdPe6Mwkflqf2akxI7TUyYQ95zjCBr1Q5i7IyGuMeV/AN9uBMpFuw+fMJV/uAH9NgjeVKlPO/H0OQy6GkjB6B2xa4T6zmjka7OLUltgep1Cx1ML8vUVI4B70cW+FxijHKiSpzlWoaBqv0LfjFuKouWJ6Y3GNGxXa6ElrN9O184SsK4w1j61WKKc62FmrCizxFBRiExin79/5cx5qPFZ4iUJxre9HaM1zq6DvH7diMX2DYNv3ba6i9WNdHrNeabWvFKmtFt/Kx17nd3uiXFXOXVmG0u+G9bRSkK+peAKtLTHUUhJy/v9+O2NXwC6T4P615TXYGZyu3GcBa9fI/6cqJD+FUiwrgbn75hbGUPu42Hy2jeO257XzxT5mHWt5hhmsZ6VCkb4xyrf5fdrJxCJFJXxf4DNSyFzPQx4+haQ8zjOPxvXtSJnIlmhofamczWuVi0s3xwxtpgyw9h6qrc2X8HxPUWgm9HXW3sePVyAnY12Iyo6uvhhw3VSh98JfFHZD2bE7vRU2v3xFoQb1YoVS0EsVKgS+C9u9sNh824I+4CyKb6hr2ws/ArG/xSAuYjGPRDi/rfymwbfAIhY4VLdFmKvQVWoAQDoLYdoUZmuFwg2EAZ5zVr81QDUWUk24oQdANMgpjwfUtNb9yxbiSX5uz/MtgYVuCBOdoujwtyk82+k8S0s7x27r3tvFlYsdDRM/ESHr4ngW5/bx6aFtcOksJiiAaACMxMI3vZGpebAVm8NiO4X8c9Ryj/6KTgLIKX/raW0Z6+dPCrA+CFNgq1ZuOJjnMJd/D773SGwd7JqP8n8jG1J0tMjGeCu7cp/5fPYiRYdjpjpAJoaVYGg9c2xxLL8fY7FdRaXGY+Nx9K7K3xhkYbIFhCLPBa+SknEmiykXfrhdoUppe/5+EF7AVD57IXHWOrzzbbnH9xXacZ6I3JwNnu1cyCsoJQPX4sBnDsHde7nhNTz8YQyqLwpnR/d2UdRx3B+ANol4xUriIp+Q0BqpKHtr1u7uEuI5aWcMrBxmpYthWYNlf+5RexlqW4XXBOAxhKQK1nGroiO61+AWrlSoC76a+w1RVOaRbuMYKl0s7zli5v6E0pwKN1a2GNkqRVtvrat+2jG8wW1w70Ypqgx5FbmxWOkghazuE4SYhnPfx2LjTGqE7Oe9Dpa3iPcy5W/x7dEGABqp/AMbN1e0t7uR9XsSQLSmHo8WSMA8C8HowfduxYPppij52wz5+BXPtwUsKn5OVVtkYluFBPQvFFUtpFshMY1ubhcr2tW3TGv3GCglhLAR6/wNRRUtFTzjwcrfhp5Vfo14L2TPbwW+HZC8l2tZTuId9Gxz1uYDPPBvgElDeKZ6jOEQxvG8QsI4EQN80D7XCgikXDjAWMMLCo2UpwEKlxODGAjYVjPQ8xz9ttCAuUC/5KE2QNgGs0iD+cyUEhbGHyti47QGI42KtsL2Y4JatPbOk7a4y211+zOMzR+A9xEg0aSokcRzCnVv7yrK8B+PcDW7a5WiRLZuVq52L8p4HEarRxFDES8a76moWXVfRY1M0g4cc7F4U2thhT2V3/hkc4R3laK97K8qdCoTSjcrJhuFztryLHgAbLef8ms+BTimS2Bn/nn2Yw7WoKTbAEpWndKgsMf8ND7/oKI+ptkY052jaIPFibj5853Bq0YOzuM61i/jPD7fHNOH1mTYwiB20OLNGK/z8TIrishERYzEWHmYtf9b7sJbxjwzJYRPZuGF7KxQW7qney7fCCbJ6J/MGn/IWv4FHXqDJFQzZO7XJKzOZe4uw/WfiHdkdcq7s7ZVXONTkoc9WwPUUhiE3//ss+UzcflvY9IOAli/A0Buw0AuUpR1t1KqRoB3bx5kb5cZHKL8TjG5Igyxu0sKmAsyj0XuglAv55pWRG9nX5XDRMvZltoaqKYU2gEuRsm/yqJfzCIORTD/oNDG8DIXS76cWHQX525lYvFv//brdxBgtI1Lyoxo5bmyMVZsMmDlQPGTEHZ0rmOqBMNUoehk2IcUlb8M4T7Hwt6+ANC2IG85ldeA3Nz6CgewHhx2YS6KhRG8Ilcp7JqxbY+DmJM+XP8YSMEOzMkqhbOS4jFsP09/Yp368Ny/R/GNkVn/4J+jd9YP4rcAYUUsbllIJny440CFZPJWisqdRmntUyG8Ial0smE7woYw7v4OiKzOs2srBMbusxJi8TcY+iEKmfceWnsnmz+K/uuEVP7DOt6gUK86mO/fiFG7GcP8saKqjFmA6e8U9uXfg/ymFSXit1PU8GWsMybpcgDVW/+DcTNuYZFvRMkP50bPYnk3BFiHugENIkF1souHeja5GKp9n0LFwYFk4p5V/o6JVAHLMICfi10cxRiIdR+vZLHrnEu2pQqfdqoOAk8VAOQUrPQmfvdV5uRXxKrteS10cYJjshmFprlPKBzo1jNm8JJOHtgWi30fAtLslOsKAvoVKt7NyxTMsu8LtPbJAYK9HqL8g/+SXHLzJL6uaNfLHXg780k6HeDce6uR/g9uXKkF7WYAqln7xYqaP/tYem837nQRuTAlPoq4XApv42Dm8WMMVz3u/o/43l0wJM9OFQOmiXgPJhMrAJavK9qS+gFzvDv6Z+dl/YJwwoGKTi0tJBPVzPltzOcmis6BaiRW2ZzACO21gQsDpR0j74PumTzMcyG8Uj3CSq6/GaHE2ejJ0CJrswXguJtC9cODJJj6s6b3uOfznfdt67VtJKqHxPxY0bFBFbFk5laQvQ3isdSKVlzEFizVVQjJQ8TOrFZ0Uwb/XRfDWcGNuvOAfwcUHiP+10BcI+OSHLZopyAgoxDQFQnC5wHWHsZib9NxP22DQIOiXV2VjNv6avYFWHJlMJ221tHlEtiNgcvVKMBWuB2HY+m3x6jY8dNn8Fz7wuoPU6iRu5uQwIuwITtz3QzIGBjSdo6ReQbzkELv2Yxa75Pgx91LUcf+uOucxZX6N8BYqfzypIxT3FEIb5qx1AOol7jv3QhY9ECmLnPy1lqoyoe0cm7c3WJZdvvcOQplM3O19tnyfkPAMIXOawaCdjzxecxHb4Xz5a9G1uZguHIFSIIPTXwfYOgPE/0azHkX9GgNbOoixnoA/x+Pi7wHLOxJdGKeolK3YcjE9siEeRb1zgD+Dsad1to7gmzc1uVrkWPrZpSt8cxgRVvWewOI8xKuG08qVTGnJyD3v4FN/hCWmdQFrRu4cx+G/iSFVqP/iuFZS0ICtikhnDERL/ufzqu1E59v5Fn/iBfy/84hqyjCTFtgcNfxxddxW7aAca4gK1vlQPE+FrIJdN8IxtmTv5+FkPUjjpGKxaxSLgklJTdD8btasiQorPv9c4yvhvE1A+yrXZB6KO7NFgjUQMe0OrtGNYmRrEBoHkXZfw/T+Sm/v4j5/AFzeT1hgbtgqeOw5JuVcP/3cTu3RmgWACBJJ2cm1QJWOiBcxrgWMP++QUizQhXILTCrxQmM0Yz1nYoOEvwVQvwS2exdMNanI3vi/++rwF7qAgbQ94ewnXTLuWeNIxY2JmOE8wuA9EhIwcZc4xLG/RDrcCBrdIqio24udt5FS4HxWgJ4Gte7TdHxOgYQZwIwXdDNg5GBM4k7nsEzbO/0otjrI57BTj192xmKYobVyMgMgNPc4aWKSsaGM0/W2nALSEKqAOZY4xoLO3xAjH+pY977Kr+xdjO/24g1+wbhjxu47iEYocZYmMXr+w6KGr5/Co5UEFq5GgP3KM/THXk9l/9/G6OXkdSSKZJtGwL1/QWWzo6aaETxT4Lxva+oPuwuFmgWQjGJ301BKU7CpTsURvZEDFR93MfXFsaPNq5wgepf4rrMh7l8FwGZj7VbA5AuwEBkFbaqnchzVLBAObW9frI9rwzztQQ3sS8s4zsI32kI+1zGtwHPOJd40LMIwRp3zQaAeg7vx4i7PqtQFD2IzxxHwiQTs9zxkM8XENpFrJmvPbbTDJ4FAC12aqd4Wp3kKpecGILg3+i8ixP4/t4kO7vBxE1JJOknGOKMineGsnHvBtu1Q+8OVrQ91Mb3AoZquBv3RqxFxnlJ3TESJwFk41zyaCws8nmY2I+pSjiaz/wW76y1vr4+afkWjGh/1mtHdMyIiSV8P8X4HM13/swafeKYVxMsazWepiW/for+7oUuLCfMME1r1/ZaY5pm1u8K9OoWvrs317WE5UgMzg3ITn/CErdr7e5tfg1HAnAvKNrVtKcz4GNYS6t6GE9I5VzA82zCQf1Y730haStjCUAD798B1JYI/z6e3dOQxVeRy80gjPspaljzLt+9l3lJVRRxlS7DZXsYyzKPG45kkHNQiMNgVZNZZGOrTQz4MEDCDmD7MtT9CBb/5BgbbUkQunhTBju76gr3/QcRrD1h02MUbYm0I2s/RkFv5bkOhKGtRlk7snNPKQks31ji94DNL5jvJ4gffReXbixz+rRCF/EjWIcZLOwzipp7d+WaBoDzqA64RlFp22lkjIsxpnhoqMV5DAuZt+5ufuPdqFp4lhsBVHMP+7qqglU85xh+zmIe7oPV7c/n/ojcpBOqUnJFYnFyyRw7lHA+z71K0e4mKb9B+FiY4GqMXRoltXrmOpR4CAzlDa71IF7FPnzuPpJFaZW+3968l2v5/y8Alodhj2cDHocAgncwz6dBHF5W1FLTerFm3RpNAUi/i553A7COBMg8YVHMeHZBjgbzPK+TSJuHTFgP0noM9pcJ+10FGJ2haNtnkjFscDHZ3QHPrZw8j+KZVgO8V+IhHIDBeRxSNxMQfZ/xpJV/Zt4YZOovrN0ACNdcZO4qV8FwE5U1YzAW7ynqymcN4mclAaoJ64YIzxMITXe+NJi43SMIj9Vu3eNA1GISu8EsPoAiD0UIm2E8v1DYOnYNcSd/xMlPFIpub0twxfuzSKdinXJYke8ztp8pOpRrTcydes3FUU+A2o9lQfZl4R9kchrbCajlxFtNgX6NYF7ryliewS1+ncUczU9zXfd2GfLlGI2pCFIdMdmjnOu5EKH+l8rvXGVKZeeKGWA1xkIzcxm/b1huu6rstQRl+TtMZguM22wqEG5T1JnpemQkV+bc+s/Xu9hyb0Xlc974faqoeYnJclflN4NeTrz6eljtBGTxE0Dvry5hcxPjrld5NZk+rHUtc/UbrvtH2OXfuadtiKlG0QfBMvu6eZ6JK/8635nA2HbhMx/CtCc6Yxj3VmohK99Hf+sA45cZk2XzPwDsMsjaAjL2EzAA17HWfwbY18SeeQ7z3cT3d+EZJgB8VrA/DkJ1JUncocj1CwnEKN4KsDfhpR+Bc3/n++9z348V7cyToqNVRjA/8wBt689QVygp5Wvr3gDh31PUPuxIWKsdxjUeaz9P+Tsntodt/JeJmIYlWIHA7kbG2oL0v0bwsij/rgD1bco/XOsLsMtRTpHNcl3ofteLz3dR/o4YC3EcwbMsdYmxHXj/UKHzzOlqX71pueBr1vMfCP9PcTv34P0e1vc9FnMKgrfcubBWw1qNwJ0ci6M9DHt6u0wwzcWYntUdZpxHUunm9++MwxJL1tKtCbmajHv6hqIC6ucY8/cVNdyZidDfovxi7nIMlY3fxlnDv1e6/5vc346M/tSN27Yr/5d5excDbnvsJ+KO76doh9hsZPtPMe+rLQY5w/O/z7j2Qg++AEF4CFl4Ah3t4jyGrtx3NWMdReZ7Fxd//BcZ/Y/deqZiuZSNkUs7lbUB3dmANbZTODLKP3Gime9szXzbzsvTIDRvM56P3f1W8f998cT6gBdruN8S5tnCP+dCgA5W/qGbaeWfJ2WZfatgeJy5uhHAvwd9GYWx9LHW1ZCE8dzfOlFtAHlb2FpSys46n8uEToAGf8TiHotVuxYg9ELTE3CbzERYf1T/+iuxtR/y7+U85DUkit5U1C3cW8rhDkytFEPQ/QPaGce0Vy+C+6kysv8d9TLQn0Ko5DCC3rvDROwIYTvJdKGi3T61WNuByq+vzQIA1wMYagMzzcYMmK9FtG5InsU14iK9hSxs5/42AQWzvqq2ycLL4lyE/FqMd1pr9+YsZV38aaYtzhisZo6sVtIDyJUw/ItRIMs8W/PhtKI+A/HddrOZ4xti427PJhCTiZcB7ZMAo23dWyi49T2wFoV9MFh9XYWHse/HYIsPJ8hE3BPo7ebC5mOwojK2trxqMPYbAqCewf+N+Z8BgD0Mu7XG8eeAG2cxLz9W1EM56wyoD1vYv4cSO7+L0MMrhFCyGMduLonqT23+LyRrKbK6inV40IcSCgFqFwB1W2h9Le/HFRXHW8PVF5Xf7ekbfHdDBGtS7EHt9RAW9i8EjcdgdRYAmk8nZPlnA7TNyj9RMQ58STsp4ofbeavlv9NV+SeYrutXixOue4hz7oJATUAY+hPLHlngGqthsi+yRs8qv4dBS5mGIhcDqEpFxff+JFQPqGnYzwMYu6NQypHKP82hUtFhje8z3kf4fzHwz5VhCPxhh5bYSyVUNhiLvYsxHEh4aTyhli6x6zcyzneQ54cVHdzYUY3AvUy0uLjfF/BgdnCxvYFFrjGf+X2FcT6n/J4Qxca6iO90j81pVvkNoL2BSdK/TIyoWPcvr5NpDPH9GI/nAd+Filp8/p4k4CTAtNJ5T/YaSb5kW75vIcQ9CH1sjR792GFBg6Ja1bhxeREgb2KNd0OO73PPUjCrvQy3+BUUYihW6lIQfBYxmD87obQ6t20B1O6x2GouIdExH5r9Nyz7l/ncLBcH9co6kTjOunwVKnTvTMDNxpTyOd4pBGokP4coakrSgHB+CMN7R/n1dRnllza15Tn8OU4Ninah5WLr1OzkoQ6DeTcytLGiDlUWb1+p6AgcJSSI2rt2/ugUIwxNLk4aPyqlCqP0T959MWTd3OebHWNa0MHjLiQTKeeqP8M7A6Aa2PRxBKYOHZvJ+6PYWmZUfNu5redHeJRaBzJvbM+qAY4FwOaAFT8iNGQbUvxhluNJLA1VKCN7UKEKaABE70/I4IkY+FWs6RD+bT1dWxKSnzMJB62ArX4Xr6/Js+uKAkpjLs0sYhyTFZVA2fHJ9Vp7P/IoR71ba8ZqLHMuGbULAeyjcClSBdylpJ1MKa19Fk1HZOlzBVhwR16/GLh5JTKjNY3342WEMpIUvC3didJufe0AOTsVwQNqKpZsMzlZqmj/eaE58THv1oxYqVuBLYHWA7aySNE25UatfeBai3tWO7PopVbG3V4gLUWGc8o/+tr+/y7vUu4RP6U31QGymzT+YsSkmI7m3PzfRpz1TBJZr/D/7+E9GFnrCbiNd4mrNwjrbAUYTgFYbaup9aC4TlGDnyaw7mpCNr7MyoB0Q0hjCvacl2ysKPBA1qT1ZB7u1wWUNV5Y3RtmOYd4nwchr9zexcoQz/ka33lX0X7qQouZamWRkhY36f/FhCBXBLTbC6StgUIcuFtiz16KEmRjVj9VhlAXA2jbA1+taFtsjfJ3nLQkKIjfkZQqkJRrDUgLnYhZaH79hoSUogbeVcrfhrkm4bvxTQ7phDH4cTe301iXY7BzJcpEfFdhVqWXnJVCAFqT7WLyXwiUq1ziq5J8ioU5zoB4/RSvoAJZ/CcG8mKwZzTAt4lCPbcZjyEwy2oXulwK/rzC5/cgUXWcouN9bMz3EWM/iH/HNwisdSZ5FlDcSqH8wLJg5jL5PbDxrYTWIKEFxB+hqLlFpfL7Jqa1dpf9KxUK/lcq6ksZ33LqWUCL1m7fpQSBLPb/cgQr10FAmlPxFnlqxXpnlbw3O/7OtfJ8uTaAf9qts50tZafJ1iQAavxZswXGX8oBgSpg/Io9VzoGOnbKwFJFHaxSijYdFGJWvpFIc4njLmU+c20EpWIyUWiOOzJElSvyLvQZFZCJOGBfp5C59zgxCLa6Met2j6LKn4sIa/wMBjmFv8+AZT5KzHyxQmL9Zf7fyO/qFJK/hxOXbiZncaXyty6nFaoOZikkKCcmrWHSMQYHgPIfg+STYzGybEywK1zsaWdFXf2XK5Q43UpS5Dio8ih3HR8ymMokWOZ1gPLr8WwMAxXKVCYQVM4qv+NSOhYAb0vMrTPio3E21VkHBBZrFN3WVzqWRLI5t+bJaReDjH++o56pLazKvKLVKI4lHKzkaQNFlSJSdEyOOkkOciUCVUfLWq4DZLsQO00V8azKkS/bJTVEYfecNWvJQvAWEU/9lSN0wxVKLO8Gs+bynQ3wsLsqVEZ8AJ6dqlBZtBM4Yz0WWhSSe2uQk+cB2auVf4JBs8KOw3pFpX15OpZ0bO6u0N+hivY7F3P/mhVq477ORDxJ0PhxYlZb4hZeAnPtodCw4XJFR+DagB9UqCer4gEfUFRLtoFC2cJQYiNLHat+TGH71+pYHKwjhD7XRuVPFbhWKsGdzHWC0nbkNWvcnFpzkIzzXKycyua/WzvmTglz09ZnsY0HK5R/xHijk7nu7vo9OxFMW2Pdn+f1L8UwpIr8vlDZW7z37HbkByYDnN8E5EZC7pYDdhmHO0tgmrabrRImOxoCd51C1UCaMMDBCrsG3wU8t+D+RwLa2wG4Hys0PlmlqHlPmhjuWYpOaci1BqgVKMYmivasxvdOWwlHbwZ3vEJ28X2UqRvCaa3eHlUoQ9lEURf/exVqLJ9SVCnwjsIuj6WKmhVY0f0V/P1RLE4zDDWlqP/hmyQP5ivsgPqUCViXtaStCXR7AXtdvXzJ2mgHTMZIbW+4dY6yY7vlrPe6NmbxVx9+LsOz6epCUF1cDN92uvTT+ldHyrvv8BQ3ck3u91UubJRxRO4ihQ0FdYDkPc4TtQY8i/h/F3BjYxitB9NFELkWPOZVhBZXA9bnKhw183OFyol6hZKtKeDRPxQ1BU8pbG6qcOGAREBNObfaDtZbXCDQn1Uoo7gWRnoH8YlriJ3uCAv4tUJW7ZcA3FRc/n/AUn+PNTDrMk/5pQwpGOn5CnWVU7FUJ/O5idznP3z2KP62IYz2Sx3o9v7/8WXCMtgZPOs9a/0hrSKkStHxzxsp6nX6WRmCCgy4MLD9FGWPbbeUkYU5jHtDFLNuHRvh/2uvlHPLK8GGvSFgfk/9BwoJpff53lSYYqNCmeDWCqWUH7E2zziSZZ7QDEXnSw0h7Hi4Qo37ZIUMv52c/BEAuhlyOxrwfUehmukxhRrV1xjvELDpSwpbfz3JSExCViS4Wwu46Xzl737xzPQohUzbLxQK8K9WKHqdzmRMgVUeAHh+V2E/+odQ6V1RvlkA4M8VleKsAURXMPHnoQyjFDJwVny/RqFMokFRl++/KpR0/Yt7zoq5FW1JIBRqap3rhNjX5+ll8zZQoc4xhbX/AkzA5KeONd8IwUzhNm2pULpSofIy4B017sGKznqag+FeqWhrpfXJ3QQ3MoXR30YhIevrG9e/yg955XCZTwH0ngWo+oEvGeb+L8z3xQpJJdtQ9B5ytY1CuWaD8kuZBA7YFnMhp2P53Tt4JvXK75s7k+/ZIaIpPKp5CrX3K/F47RyvZuctJ4Xu1hK+OEA8DG1+XFEJg+9U019h99T3FNr7nQ5LteNOUjzM+9BsO8HxFmIir6CQQ6DRE5S/M8H2BS9SKKXaA8Gfrmjnz/cIATyqsH3sKoU94DUsnO228aVduVaEIK38bt45F/cplJn2STp/Rk9bD0v7vCiE31BxvkJLvlV4G3vyt+4E9bsDPIfCCOYoVAH80LEJfxRLZ47bb144QVFnrakKO1saFW2TNSZ6kEIyYzHyfjnsu2kdjfv/Ipim8UpPVMi+fwd3vRFWOgsZ+VShfd6WhAB7EK/cEwM9B6LUm882Kn93Yx3gnFXUCawRUpW0cSOHvFqd+3AX/lkKEdgNULaSrG4uTNFq7Lsi5t6liUFOViimrWcAK5zFPgaUfwALsyGu+xbEK3N83rY6dkGIpyPIG8JUxyDIYxUyrotjbuaW/G2WAzTrcDWdMazhvosZ7+EsyF1qfetfKuaaxCfIXNpaFtT+bd1uVrn3EkUH68UNViqBxcaPbf48MVyrqeyqsMfZDsW7mbUchgdSG4uT9VZISl6lUGR9qEKTlMtYr3Ux7hZA8ZuKmuXcjJwMQHbs2GvziAbhWv5KYevzPsTIvg8xWP8qz83PsO4tuPq1Cr1axwN6C3C9KwDQ7SBfmxE6PByv9So+N1GhPn1+gu40KGo9aJuJ+is61bY+Nr4qQNRY63DGUY9OV3OvnshLpcOdkl4VBajsxQpJnlNQjolO4SfAALszoDSUfjusyEI+Z8f02tnvs/ibAWqtov2ztbEx1DvBv1lhl9YmUPE9sSLLHJsdDZgfwT2KgWnKhS58Is6C2dth9YYxqdZ2zh9EZ02KmwHSBbgMb8GG3kJIVrQxmP9ZsovegOihAI3Ftu7F8F2iaItevGfmamJQjyt0CzqGYP/jirafNqnjy8TsPPkTFHoeWDOWdxS2Nfdl3A3KP++9AuO7SqF/w5eQ74OQsccJH92ljq/l/L8IplmFpM9cjHEl6/IJIZgeGKxGfrfAxTI/xCDfDgAfRZjQkoZLEnTHQHA49+zK/1cgi10dGFYrKpOzKpTVLp66ANlcoajyw6pYphQI+5UMqC0KGfhpIL6c21/jbtqPGGkaZRuB8vWCgTbz+YGKjofd2sXaGniYoUywdc1fBRv6vaJuOAuIdVlJ1TC+P5d4y7IYY0qKh6ady17BdQ4CqMcqOlysUILGN9mw3UHdAd4tFDUVXo2AvKNQeTBF0R77OudO9gO8BhA6aVqHyZD4DiSbmy0S3PXhCs0/fLf7Jude+0x/tfKbefQi0bAvIRvrLNRRCSvL+O5PGEiKtlSOVnQawyoXE00p/0TQCuW3IrSQxhHE+y2ktS6OyVlXANiRxtzm7ifM0VUKu5r2QXbeQ1+64+Jn0N8dYZ5z+XcWg3Y/HsZZhJwKHUG9UlHvha7O88gQUpyuaDNHbwC9i0IVwVAMbY0jdabXltRs5P1aqfNVaOupKdu1bgH8roHNELCVgK4V9/d1LmN3RTWndmjXdEXnr1vf0kYYxcvu/gMU6sQehjUcrVACsxQF+VuBRS20lzrt/tZTIXN4Cvetij37hzzvBsqvkS2008mAdgFz0h/DMo73V/nccj4zh/noARMeynN9j+93JqAmHRWStBtqFZbZb9mUC+GUo2jWMm9NB489HippcEagImGsXcq8lxm9NesY6HLOwKU6iRl35PUs6fhNCMrRxE4PwXj+DN3fipxLViGx2Z8wy3LcbNt1l0Z/funIVG/l15inHKBaA/BZ6FRGUR/nnpCWGQ701yhqZ1jD3xcq/9hzc/Vr+e4UldjOs6LIhKeU33HFLlSn6ETNVxQd0zxb0U6mhYDDIP5vJyra+UP1Cltav4V7fDCufR1AegJW4SaFnQ7/VqgmGAiT2xvr1aj8rXepAkptBeknESDf1P19Oe754zCo8biqNg+VKr7zx7LGPYg9/5ZF21vRgYYjWNyehBb8y5heL+V3W+pIBpKKzUdKa7fcs9frjD0JyFpL7HmQS8U8m4yiI4WzHQQK3tA/qpDJb0kYSyHQau36/kDCjgaiuIcQb3jS0s617ywAjSefmnHVv6ZQ+TNBUYnjG+jFgQqVPAv5bF+Y6mw8gH4Qmc3AgxkA3Fi8jGnKb/loLzt1oV7RsT/NfL4e2bAz5TZAvyq432BFJ+Au4X5T0dVKRdVG1zgvrNWtxhUlBPkVc5enEhebhgUaSUxiOmDRl4FbWzY7fbSHoh6XYxS1RdtcoXbsKwr7de/noX7A5/fjXvb6jUKN2hF8PlNE4Q1MN+d7HiimER+bhSVcRdz4cCbZzg5aRjhipqLGvTks7BjYtPWLPURh98bvcHn2xmp/hDEYxkJ251ojYcm9AN7p6tjqAM90khR1EPffHyG+ljV75XPopiY1t/HrvUD5bfQ6m923F+x8D4oW5e8k6qVQMbMnuYMLAJ/WxhBnUZ3Rhc3jgcXc/43Of4U8yiOQiwZ04B4Y5paEfl6AOH3JGawDCRU8w/VHQ6yWEBLYXdFZUv6MswZ0qT+McwDELF6hUeESUxlFlR5LXdignutYKNKIVsnngbXllM/XofQreAA7PtYO1+qvaAufHZWwAvC0mtFDGOgzLixwCiDbwALtpFDfaiGFnizOk4qOz71N+e0Dk8D0SADOdsHMBTje4G+9MBJ/ZhHtOk9y/Rdw05MO8DNLtz+sdjzG5ULGdzmg9S2FxN40gKtGYYfYGEVd9Ht3MPikEoxiV4R6J967MH6RAJDyGwSnOmAMioVHOstdTdrKWOjzqTLvl1XH7bFP+ncVZGR7hWTYDnhR1p7uB0VAsZgH0ZlbXM07OIU46D8VJZ3Pdnp9K8ZgBBjwHwhGDfpwGEb9W5CbCsb6EW7/dehshmu/7QyRfXYEQDvYEYjl6GIvAHs1pGY4n6tkPAtgovNdeGsF17xC+V37OxRQTRmm8m871tjKn5ZDk+1M7oP43WwY6ghFDXo3YdKvh+VO4zpbKmRbZyuUb/V0bsXpAOAsReVcxWJ3LQrlF793wnQbC3SYQsZ5NeO8VdH2yoUwglsLWGU/H1aeMZnrnkwsdBgKcQMxpaUKWebbMTh7oTg3u+v16gRWZWVq26KkX0Bxq91nGlwAXlp7z3VnsbWOvn5OHd/UubOeLY1Sb4Yc7I289HCfs2Nblqn1k3M728VPCpXYXP8Fdz7+GgNjvRQ9ex/d7e6Y90iA86uAWIVj6xX87rcKm3vmK2T+Jyu/UXgdhGeki/X7HqZpZLw/xqkPY+ijaMfcMIii4U0vcOARFx7rcED1MamlCrWfvUm8bALyz1J0vOocRQf49eX3fRms7bipVyiJms+kjwNQuypUA/SGyUlhp9QHjPl7gLGUf7CYPyb2CGKwTUzcZYDoLwgxdAfsTickkAXIvwx7TceeOantmE9YNcCE71dUh2kWeV9CCucp9HZ8nQW2I0SqFVVTdJTgd1coddohISGzQqECoZZnz6i8zG9nVyHk1gGorYv7FDL0J+He9k6Iz0+FlGzH+rR2Wuq6PEgyac4WxjwbIxtTialW47ltwbsrcv+hws7Gdx1ZaY7FvysVdk99gLHZGW/w0VjYIaXolFfbo2/173WKyvx6Mp6eeNYr+VyFoo09qyB/v1K0kaBTANVe1gdzAMxnTwbdHTfyFcD0NfedjRjc9oq2KtYw0W+5xbCMeyVj2wKhqsP9/wk0/FYWI6X885Es1rElYNrCfS5QKLl6RWG/7r9gyw0K2UkLbB8FmNqWs2wrih7vGpVxoPwLhe2v3RSa0e6LFT2EGPAQFtkAdXAHK0A1DKgLz/axwi6yV/EcXkNA//oZgcvnIR77Wb2sZKeR9X8F+fwEb20ha9VdUUnX5/VZ4ozVe3PGDl9S4RMPko7micf7r8a7XAbpetQBd5b5bEK/Ui5EaAX7/Ry+DGNeKwHPjYn7VnFfA+F7Eua3VePVFkC1fpgbKNSOLSA2sQeD2IrrPoAVqoAFNSpk9KbxIA38blNFDTbmuPvUwWZ78+8PADwD2EIPW4Wbbxbr98RrH1Qo25iqUPt5OcBni3oTgm0lYG1R0mZnNc/nGS8mjvp3Au93El6wbb1WQjWogxWkBSban+c7m/n8Euz/PkUFy+XGFde/2vdqdLL6F7yWb0FQBkAAFGNr/2vGycAuFXsOT37iZY7eu9pHUZOd5xXyLd9Cj/082jW6IOc1MMy5fKa7QmLLcjspR9gMQD9FBxsA3yfxwjPKz9G0ug6lNAKONyo21tdH0blT7wEmXwawRio0RskxwBWAah8Y3MeEBRYCpr255otuMeyY4cExl6KuwLgNyA6FeWUZ27W44lO43wCeYSbgbwtzVwcJrz9g7xLHALdQOGDsewpVEhvxGdtN1aODAdV2AllnnFrAfUNFbffaeozF+lf7XjXKP8n3IIXqkuXO/fxfiw0XA1zfi9Z+xj1A09+NYKTHoscH4JWOwQBtGCNdVZCRDcCRFCA5EhCtVbSjc4CiHhQGnquVf9BklcImlrjBuEGh0qAobpYKqB6dP+HnSBdonkZccLFCZ/7JPPhIADOFuz+dmOp8hCfHz+1gbksUlTbUMum+MYHf4pYEZCmsmFnAnxNz2VyhjlWKOtQIt1tYsw9VWkKmVCGy8Z5DnCinUAYyiPhZPxTLCsf7OqvZEaDWg7c1VDbG+jxKnHNzu/61btmc77u6Bnl/AzlZGXN3s/8/mpsqhUb1Tbj1v1DIO9wMOM5V/kaL6QBkd7yvnuiQET7rr9Ebve+jqEfHUv6/woVV+uAlvxTDlBzhswta081SANWXDaSJY9ymkJlcrehc9TkAbA66/gHxDikkrYbAEiuYlFoY46YI0Q2Kakp7EHu0npVqhXabdRul6ETChYD82QplWM0u6F2RwLo749jfNAbjfDf2q2HDlqyzYn7rgtQRzDRFbMhcnI+d+9/i7lOxnpmu01ijHYA5QdFGl+nox2oAxWS+2Rn41P+BZ0+1IrM5PMaRComom/FYX1WojjlfoSJgkKITJD5GhvuDGRUuVloDyNa6MMBAwNQ8trSiLmO1GLpX0Fkft66GSA5S1N0qXS6g2t+2VbS325jfH2E5X0UQbEvXDEBsM0WH+smxoZUMtpqHzBFXvVTRsRTCzbdGFqXsrrGxjldUfvS8ovKIekXHxmacy7XcgVmfEha+XMG2HVoPK9TppVjYQxU2GgxkTsTYatoJbj57fYJz6/8NwDYjGM0J9+mMc63WhZKmOvmeHRUWMbLwJcI/OcJjs1mb6e7aaeVve14Xz9TZ7DNXwnj6wyafhowdw7xVMk8/VagOGsd3LIm3IbozFJ3fEAwaDpHrxb/7o+dz0cPljmBZh7VHE3BlEzDiaTzegnOYbmUSKhXqKzd2YGqW9QSFItsTFTUpaOJ3qwBKu4a18+vtYh+LYZRPKDQQ8TuedlHUTWpJCUpk39vU/e5tJm0F7vynsOgFsIQqLFwOsN1d+cddF3PZ2uLm/djN06k8t5V1CUHo1k4lsTq+ryuUjVmt7F2EQqaocL/WpjIVsbWD2jpagf32TN+3NuPijhXK70lbDiiVA5zlyoEp7CDkwMb2O4Wa5Eq8u5YYsWjr/VKtGJxcO9fBz3vSu9z5t/FYQ/ieyO2lxFKbmCNrUL+nC43ZKSHNMNoq576PUthxthU6PlLRsUx9XAy2CYY6SSH5lXYs1MjJVEIyg9ri8mcce1ypaA9s1n1vKQz1fIV6zlX8bj4KXOtAYooLAqd5kGZA7Bbl7/uugaGmFEp76tV6zwHFYqICOC1GshJBrVK02WB/hYyhAcB3GV9TQkigPcBgC/Muz2q7yc4jNDKaz3RVdLxIqkwBzzhQPEihssFYzqUKZ34NQWAMdNMxEM06BUgnvFMJ7Cld4lhz7QDPCrcePsHR7H42a+0jnv0xzzkHAkljLra/P9cO4DFgsUMm71HYn55S2Dn3msK5SY+iL10Ajgbld/NKWov4mqQKrEmh+tFUG58lvgZJ76RjtjMF5t93gnsPw/JDsKc+5rWl8IB3g6XasTzHM3+D0SfrH7Ircj9SIY9Sr6hJul3bQpY9FXakZZ2sNCmUVW6oUOT/IetotampJMtZTAF2VGj6ujtW4CPlNxtJKZTf1BKwvYPBTYFybwrILgNMvgbAZWBpHyoksHwR/fYOiF9JEIp4+YUXlJoExmXWrdrFfN9VqAf9KmGKUYr6CxwJe67U2g1E2qNcKYWyrW8wzmN52z3KKe6P7wO3s3vOQxiNJVwDM79MofZWCER/GLwH1MYSEiDroujfQMOfiiAXG+uvqB9CD4xQT8cqrIfEPN7Wo7c5ASCyCWMuqatQCTFsH5ffR6FQfHP+/55Cc5+f453NwZj3cjqZdmOrU3KtZmv/ThXxGnJtfJYUILUBbK23omx6Pfq+CLd6EfNfXyRHkYvN908UErnHKmzEuU35XbeeYD6PU2gCLoW67v0USjeHYqQ+ApyHICfWHnQvMGiFomOjx/Od95V/9M05hGh+DBZO5lq1KtB0uqIIq7LmsK/B6I4HwTMxoKlQyNCPhOXdr1DH9aRCycNmCMxzDHyVwhbNHAmjuLU8BEDrqaibVTZBMJIEoiEGrmv42V/RCa4phYTZwbjFJypqgLCnQuH/iUyeHPtrT9LKEgvvEIc5LCa0loWvLiOM0OJir4cq7PjaxX3mxwq7zP4FM30bQFqm6HA6f7zvXgq1shWOffiqh0rnpVhopF6hDOxTtb9XqFdeu84o4o07EMsfhtfRJ2Y8C71WI0tzFbLoLyv0Zpju5i+TMO72lM/5srmdFHZFHevG+5zC6RKX4or+XFEbugrl92pN8fvrACpbj0yMNVbF5rBKYbfeY21cl3TsWWy76P4Km2Y2czmHYq9lCuWJswCrSeDJp87A9YJRTud+yxX1tfXrkXUMdTnE60CF3YBVrLXVqH6AlzaYMawEaGuR/Rp0zQ4CvQgyaARsO4V+HF0B1RNZj+ecd6dSAdWEyWhzLxI83wAgH44xSmvGejUTdT4P+zLsbxAPuw8P9iUebG9FDQkMIHbHAlQCBnUqb+vXQvfvgYCiVROkmUTrQ/A72Jx1z7qPCRwPwP6RGOfsGCtsS2mVV85zFR2Naxndlfz/4xIScCbgW7AeRys63VMKWdGfKzqK4k7mwUqk7AzzCpecy8DQx7QBQGzd2xsbtWcegaIcxFoMTPhOs6Li+Jxj15atNUW3XpnDYRinIQtv4o38XVGfzY5oHm0NPPbFG9vOzfsShUTkowqnAfdUqEu2OViuKEFpHpW1hfxyG8byMICaasMzmL6NIx5/APIWf7Uov41iNkaQeilsItkao286OkvRgYnDiW/urKgRUs653r59aBpidDvjOoi1nKX8SqSnSV4dBxZl0YHb+dyBDheeUlQK+iW81q4KO9X+AtiOwfXvnhAqKxlQe3Fhi33+TKG0aYCiYvV4QuQ24kQHouh74t60YNFqSXAdCphmYgzoJFjcHlyrtX3M8deb7t/bApK9mJAPHAPqAVP+raQrFQreJyiUauzA815CMPo/jOUV5R+fEd/nXyqozuJdrtts96vlufaI/f0dhS25Cxj3lwhtLARo6tx17dSAJbhlDY6Z+u79nqnkXKinpwuhNLcTgEwpJzDuQxMC/7NZsxo3Jn+u0JsKtYOvoxzdcK8HMl9j8KA2wlvZl/e5gNzNjvm1tOM5zsOL88nFJcjQsxiIxxjTH5CzT2FR/RSdKtBEuKJZ+QdBKhYX9gkfk+uurSl9Cc8xGJ34uqLOcYJtvoxRPgSGl00Yh63PMxiQ7UkO1bK2SaGtoYradGYTvEIPsv8EW1bj5f5A0WYVO2VioaIG+fHXjbH/jyV80BcC0oxMHUAc9nrAdBjGu76QF1Ns66lZ+pkKLbpmQn+vxGI+jBs5LcYMV8LA/oFyXMvEf4xbeQnXqnQJoGYmZj6AdpeLtbaUAVaTAIh+sN0W2PU4l0Fs5nfDEeQBuFQ3KZRpHKLQhHoE4z4T6/QCMZ1HiM/EBVEqrc1bqoDLUCo4VwIMFvesUGhzdjXg8lWe7xHiwV1g5P7aBoyPEX5ocMwgrfyz070i26mhf1S0b7rc5EYuprz9UIiTFNXH1iPQEwHJfXkWH45Ku7jqroDVLJT4JmTsApjfrax7FYb2QOZwc4DtUNjrnDaCqs3BSMDUssdvc91JyP7GgPheKOi7Luts7mYOkD2Oa/jNHmbkKmNGTi78ckQbE6imh4cRe7fuaysAsJddUu036E06JsvxQz+3QvauYHwngQO9ANXxhEXsSJTW4rt+Hn5JvPUjfl7MvPukazohRut1sBm8+SFM9d+A6jHg2FmKjkqyMORS5TdhKhlQKwAc66D9ZRTwJ1j+vXlXc7MnFJ2fbQXK9xI7uQqX605odNolUpoIB9hOqlV8phzBNss1G7p/JEJ6EgbgSWI31mKwJ89UD0j+nTGewuQezrOdghLUuOddgII8xiK8Fxtna+Da3q2EWebIN4U5GCWtVlRbdwmsYCfAJetAUVxjX8BnlVPAeOepXCyzK7yNJrW9T6gp7wSSlWNczPPvrOEMhQLv21nPJhdjXoJsWlVIX8dKN1c4D+0PKP5NMMe7uO+HAO3GhKcGALBPI+PvtMP9Xxlj7ENgN9YYOYfS3gFLelVRV/mMc/sHMP6+yq++UGxtso7h2770BpXfo8OY3VmQC3vdiVe6I6zVst3GwBeh91NcIndD5G5bElbHQlJ+zHcuAZzf4xm3xeiPLDFZZp7EB8jKaQrlUn9gXefF8h5JSTqbrwEYoTtg930Y72zIYxfu8VfI3uXK73+hcgB1hYspvgr935IH+isCPRfh3pOEyDHEhV5TVBs4FYAa7GJtFiKwI1EuQ9AOwu1TGwTaJusmhT6MLQDiXQoFwWdh1apZdGOZPfjs1cSJvqxQs/lPAHlDAGsPBHwA/z8YIZqCO/c4rGplQqKlo7a0ysXVfEfyTRM+tyHrM8zFa+34moxz3QcoKtcq91Wl0nbbJSnvIYRSrIfB3SjzliQ3f4qgH+W+ezufewe5y7GeA2BOR3JdKVSRjESefqvo9E1r4PwkbOwqvJlRuOb7IxttAVVrBWd61T/BvZ0PM21w2fM1ivagW8nOUL7b1q3IlWWsRwt5hF87WT0PMnQ5c3YExqEbn3kA0JlR4LpboXPHgSM/g6n+nTUaDtubjUHdoIxns0M2/4OHszNe2V8woo/Eni9+LI/1//0mHvZW6MY2rMFmkJBr8HoG8/0tAO6C+FRRxH3+2CVxRnLj3fk5DDf/CJRgEgCbAZjOV1Ssb4L5qfLr5JpYqJ/hQp5C5nNuG90uo/lPooi2J/ivsLcRKNyDMIE9YA3LCFjvxOTNdez0UJjL7wldbM0c7KioA/luvL+PIv5XodJhYixZk+kgYG3m+iOVXxfagBs7zHkIaUXHYNe5RI43aJbUmY/xq3QCE4/feaZkCYJVZRqDFoy0B9NLYRm/QbifxDAdxeeXkGl9sMB15+JJ3Unc6zoUdn+Y4LdxV59jPTcAMPbDaF6NMd+IeOqXFFWElBMffxvPpckRihzMZzPYdBPzZk2UVztWamCcdYC7irCHeX652Bp4b8gnhqaXwPhMNwcyZ/a8JyM//1TUt7QHhigLgfiKon6hSSzyLQDrYUhOX0I7lwDG5+KdWHOg4bFsfq5EUP2jS9J+H2O8G+swSVFnOj8XjcRy90PuBwLIBzOOJeDbeH73MGEl2yCULhdQ0yzyKoTgUUAmBdtcDFuoA6wmIbzPA5DWFX+F8guOmx1QHsaknk/89HFc6Io2Jjq8S3QezHcsbtftTMz1KNc1jM32uo8FZB8CfB5DCTZEqU9BaZ+B8d6AUn6BxbOWhZvw/hqux3MKZUtPKdrxlW4jA/cJpdNiz2ys75cIlMXA0y7xZ+6o769pp5pW88ynaO1ORypBMVMqvct/JazQwPQqPKB/s06ziGXu4GJVfwFMq2KgkUvwBB5mrZ9UdDrCgbicv+d+MwBSOxzyZNZ6Ywzt8Xy2VFk0mf4j73hoY290KF4aZslBW4euyi8Hs14QX0We0gmZ9FQr65RtRV9yLgQiZGgeoPdTvM9PYfCGDbcAShaySzqR1kJHd7Ged6GLP8EDfBZSModwn53osVKlbxYxUL0WL+RoZPgKPM39GftU3sZUh7DGVh872yUxn8ULsnG8C0M9DzlJtdXlF0L8ZUoH/oWr9WWFEqp+WM5tYGazEd6XGMS3mby40G2NMPfFgo1TVEKSaUfWOOcUcCGu3lMI6PaApZWA/BRr80sEww7mWgW4dEV5P+Ez1mhhe1zJPrhDL8MWawDwA3g+ayl2FO+pCNTtxI6SgLWc2sf4ltuk0039VtQqF4+ztogprd0cJdVGsC82vqTm37bNdxrJy7/jJXxK+KIS5mbX6edAuyUBPHxpTRVrc5GiM8e+AzBMATD/C6C/iTE8DNf2X1zneIC2RcknyObKXJec1t6IYRUb1gioinVpVrSDp8UZvELbUXMljKOYERxO3NCSYX+HeNysaCPMEhi0PftyFT8cM+fGXgnhOhY86U6I7ycAm4XILPS0skRd8PqTwihM5PfdkPe56OO+inZEdXFrMAdDMRz9fx4Z6cl6rEReL2XMM1oLBaWLBH5TWPkBCONowPNZrO2eimogv8FiTIPBLiVOcjqu1Fdgo3/DulUAXrvghl+g/ILoTMwCx/+dSgCCVCyD/Qrjs3Zf45mwxdD35wHYc2EnzTDOSgT6MdyBOsB3OW7UfQDpAMZ+Be7oalyagxRtJ1zGvceQhXwB92kXx7T8tsqUSt/7nPT5XGwNfS1fi0uALCsQsI9fs5S3EsA8VwTsxypqrv0CMlXNfK0h6TeOubYa0T0Q8uYCz+rvZaGOf8N8U8QjN2LdepBMWaHo3KDTkV07f92SKn4/dylMPX6CQ6rAGtnGiRXIYwXKvtrJbyYhQZgqog/FZCEJTE33d1W01fsx59XNgmyscgkoG8MmsUy6ilQWGAOfqFAsnwPATiQUYDrSV9HW8VQr+p+OhaSsg90NuPFdGPe73DvH/ysIB/6Sv21ArNRqg99xIZCRhPwugoC9oORNICUzVLNg13NB60C/HRm2pUxsH24+2lmvfjDVb6AINaC99X20Yuv3sSLvFHCv0lq7zi3OfHIFXLAMFnFfAsnjGOstxNGu4X5HudjJp3z3Y0BwMjHJEdznEwB2KYalBSa6MYy8J+zHQh/LiLeeyM/ezMlXYUNXuqxyIaZZShggl7CevtGGZY992KVZa+/ll0qvq1URUC32/a7uc6sVHTlhmzjewbCtJg63MwI+yClfMaZoWeB6vJLt+P2WeAdH8NzNKN5HzM12eBubA/C7AcBtfRUqg/N9BSxRuJi16q2oDjVXQO5bA/dUASOZK3Cdzd3vnyeX8JHy62G3RIesMdL5yPkzivottBSRT6sNvYn535v7XOxCCVJ+/XGh7b829s0wjq87OX8ZQtMFYzWa8NhhEMCheCTPAZTbov8DCQvNQPftIL9pxNdLLuGsKKE84XWFI5avwN1dBID0J5EwlonYBeVYgrXpqlBS8RELNYLPWJH5VITYzoay9ll78XMSD1hIcUoJWme4zq6wxzMA9z1xOx/l/rcBuIdC7Z/DkvkmD03O2rYo2i44nWSEfX4c8T8rKv4n2dABxIr3Yd6PZREvV9jn7Q1IOaVIqSLehwn7QMfwmhU1ni4l1lYKoJfz2blOWbbBa7mQLPMMlLcK76DKJc0aEpSttXn5yLHM0cRX7Ux2ucRPvaITd+21sTrnlXZj2Ji1MNY1Qvl9DIp5kcXi1KkSDI+9fMx2AaGtD/l3A8zym/z7DwBUf4zPjyBcDQ5PskWAP0ficW/W9Ewne2lF5XOpAqBqv78Qg7fIJcLfBvzrMcoN3OdrxLUfAzxPQPd/hhfzGqC+MSGYanDtTfdc6VKT5BUlgFIaNtUASPwd18h6i04DIBfC5obz3e8ATCIutjMW4k4maEvcsBn8fyQTU8e9DodNPqS21wXa+FdgVf9DlnFPBOkA3m8AfN9jQvdUKPf4mQP/h3nWebhDkzEm1rC5Doa7iUL97Rv8fSvCH5MBz5sVal3HYkmvZS7OxG0p91mLneljWeK5LtuZdW5mqgRgLqa45bzsmV5mPGaE98LgfB3QW4kCH6zoiJp3iXe11ssh/lrqZKC/q0pYiYxZudJUjM4ip9x9S0y2lWv0ci4hZScDZxywb+iSVP7zpaxFrg1zFPcqlqPDvZERO+H4N4BTmqRSN4WO+odBCB5xIRpp7Xps8zStxni0+/sy5uKTBIMZ3wjyNbzOO8nbHAZROpM1na+oBt4Sx4+hs7+D3F0KQ92G3MbrWrv8yzfQKVkGKkpUhDSxw7eINx3pXF9Bj6sAxRcU9pJbAfkXFcpQBhIG+BcBaSupMitwIor2Z6z2BFzjd6DhbW1YkXUM4AXG8iUSY3ugONvwbsQ6PcYzZHELxpOMW8zEr4H12rbOFcxFX8IMm7Bw2yGYIwHrYyT9CWPxTYzOGp59KKx1cRsSVKkENmPu2WAU5GNFjVhqEtY+1QEg3tp3MoDW1ShoFln4N1llYwFfYa5s7a7mWYq5Xb6kyz632o3V2G4/5sQYWDcArAvelSUuhvFztdp/1lgqJo9N3HcT5R9RY03GfYyzWEw9pTJP5Ux4LVH+UcwfIbf1Ln58syNIh+Pq/wRQ3IX3WxCWh2B98c0uORfmuQIvbgokZTpg2hgDYf9cllw9mNDNP7iGzWW1e44aWPYUiMvBxFerIDYnK1SOWG7DMv3VjP0eRRtHynpVlAFKGVD+ewDE9vysQUmm4h6s4iEmwPQMcLKKtrT1YmLnOWvcBbCpZWKfZsL2AWRLpt0FlLnFKdpDvLcExA6DRVcBsntgMN7gmf6mqCH27rgOOcBzoqL2cF1Qkt4uHrQGQ3EqC3Ya7Pc4kn5/4zP7En44wsU2S62BzBVI1LQ4AO3F/2uJEc2KAfC6OAjO2OJ1MMaL+P9XeMdfqxXKVe6PrX9SAiYbu08K4PRnt9sus1UAhr2XY8TrY/HojupsH08QmrGrUP75RgMVbQ5IlRDeyHWAoXvD3eMrEIkLCBGtVNRl7Er08T7A6Cu41KfiaW7F+yJA6Rnek1xiy1jfX7V2P5BSDILNzWLGdgD3/Ac6NAJ8qefz/2WM2/Bd29iyknDfVyF526DbVrX0RRj3LeUaqooylcGEeCbveLLh6wSbu6HAq1iws3h48fsmHqASa/ghFP0sGMTtPFzahRByHaTQPkv4Nu8rAf/DAMwNAZ6deYtE3DMuI2hF/d8ksL+IBZihqKFwE8ZkIEqzisD8OEXdrvYnnCBiqlcglBm1fWunB8jVinpU+sbF1covyl5Xx2IY67wMg3QabH+QY9CfwPB/jxxkHNPJFkj29MeY7YChHEviwsCip0sENcNAljBPy1DGKq29PbEjXvE+CrYpwk6QWKno2OLKWJIy24nrIOLGc2Dk+ynU6z5IPsFOAl6Fd7cY3T4YPb+XmOQYPLjdMRBf4H0pLPE+RdUxvpwqG0ve5VoxFMsUnVxcC0veCq8yR2gtg06LENwCiN8oRdtGU4Du2xiDmRjfzRVKLV+AVG2Bjq4pFVQr2igY8fjC2bjR7/AeyufeZKATFbWmsw5AHyHAh5G8ep6H7woIH4bSz+9ghfd76dNOYO7n3RsQ3RewG804rWj/WyzARFjuIzyTuanvwbwt+VLH9StxbYYwL30A11NxQe4G8M5DoJ9T+TvG0glssA/r0eRYUrcEBpbWuntZpvtl3jbGNII+V9F5X0lz0B0FGYlx2hZlGJUg01Z5cj9A2g+Dae6+APOkeFlHAWomNr81yNmWyPgS5KOv8rcUW7I220lrkEFWbyO3UEl45SxyCoNgmGmIz0I8qn8BqBfynfuR2VsA5gMA1C6K+iuci0d2C59vjBnJUmQ7i86dDJG5XaHapo+ido9TAfoUZGYJGDQQQDUM2xy8eQej8BZjt4T6I3jZP2M+0qXIREU7FqQZYbgVBL+KAQ0ANKYDTPfHrG41yj0V5TkGS3YLD5UCzPZzE1iucJdK0X1RfdolMh7k3Q0XYF/Y6JaKysRG4rZ/AsO8y7nsZxATvENRAbcADTMar8Eeb4cdXwuYCvZ2gPIboJQb27Q5r1PUFMbAaUWRuVhXL39y5BLlnx0WZ9pDnEs5QSEjO1j5reXkkiq2RfATQKAbIQ47GNJa5ll50lLAwwNqpYqfL1ZuDNXHdw1gbRxWbbBGa5ev5ToB4OOG7de4v6NgZpdCEP6KHl7PPFq80jZPnEaoZASEajg6fA9yvQl6M57vHcT7FYXM+208e7oEj8CI3MPo5NchPAuYzx4QnV+jV77ksg6gNHnqjkfzCsD+PqTnA9bgdbDxz8zF1xX1Um3paED1xbW3wch+S7B6NC7XW7i8yxhoLdTaWFszwHs9yrGtQgZ8PlZtA8D2OhSh1GxrSoVLR4qBRi4WnzNFXwUTncj/N1XISu9FIH4gyv5N3v8l+P1nEk13wjz/wVz35rnMtZuLtb8KK/kVrreLQt3qC2Wy1HQCoNr2xZUYswbl95bsLGWNG7ckw2BjiNcgD0EJd8TYbKTkBi6NeDozeC9yCZ4RsNfhGLKdcd9aXFxQ7vPxxJbKSAaV86p2MtaIcTPD2egYafykivbet1huZJFCkvY+jM7RGKszFZUedcG1tv3xKwgVrCS8Mg253YYcwxoA7s8K1QBfUEhmG0bsACBfBkj6UFwxstBMWGwSRKcXLPshyNsaJ9dpgLZK0akGOeShAV00cjMX/RsPe72TZ/upQsnlfYq20uc6GlCzCqUSSxWaT5yNAHdnYF1B+SEI0Luwi4mK2rANYXJ+DBjvgztWx+f+zffKKSMqZOXKrZeMg6u5Xu85AzIaFnksil9Bou6vLPYFgOmVClsZX3UK0+jmfybPPoa46s8wQAcBqG0NdZiSVgEqVS4OZVscWzoRUIttj/VbMY0V9oVxHMF8Dkm45mJctNcAUmN0GzJ/27MufRO+u9IpWU+MtrFCO1Kl1BhquXMVN3S+G5VVI2RR9PgWYL/dNtcBhi3+O0vWPgNLvRXD/0XA5Vpk0uKmA/AuF6CvGeR5KUC3NdceAdu9HE/hKYUKoY0VKgY2hEjdq5CsvkSlN0ZJkct4NAEfMk5fxzLeJhc6lJP/d2Dlg9HrCph0N0KOWytUOExGR+9WK8nxijYIRhbWsJVCTeq5WKf3ofe2K2qKokYc72ORhDWpYRGGohh3MdhqlzSQ1m4GkSugrPa5vbF4TTy0xQ3tmN4L1XqvgDijSsos5xj3bwHBnRWaMhyOUdmRGOgPFHZGPcLC/kdRp/slio7JfoUkwI0YlBrmK6W29zYwMF2OQM92z/Opom5I6mBlTZUARp51jyF0crSixtmWTHuddZtDrPV1RbWF26OQWyYYnUXEqetgMTXOiDUBBp+6pMgylxdId4KBSSW42Q2s/UzWyEIM28RCDc1qWwVGoSqBVIFEWYYw1V4KJW27IbM/I3lzIyxtc5jmDpCEh/i79cSoRe4W4oHeCLjuR1jvHlzoLyokX6sVKoc2VLSFuxCoxhuU+/rWdExfN8XzewEw9MctrWKss9HdpXg4EyGDzchaDbHjlx2gdmgM1YThZCzLJ9x4oBPwScSwVsAwe/Fv6y60ENBpBJRnsAB2tIBUvHFI0mQboA4j05j0OoAJeaEVK5Mr4qZmY/c0C/8C7xvIPO7P81yBRd5boQzseJi3scU65mU5c9dMiGMs4NJP0XlYbYlxNirq4boUpa3EIq9042hr0i9Vwv9zCQmaFljzBYCpj4U+h+JOgTkOQI6WK7RnO4HfxwH0PVjWy3x+JuC0jwMmK4vqAUhXcq2+inobZMp4lnL0xr/WcO8NFDVm7sJ6V2ntjHd7drG11o1KMVB9EyN0tsKGi6EYrd8xZ/fgBjcis7uSB6lm7icqqsuuVHTqwPOsyXjinL8GVG9nHo7ks0e7sEeuiFFqKUCuhoNPuyITHyIzewD8aUVHENlmDmsd2KCQPN8YjHobHZ1NOKBGRY4/ibsipbDTHIidUihpeYiJ2444y3sKGfoVinaiNMVY5ycuzrFTARZYKNuaKhDot7/74P40mOE0GEgOy1jofPKkxhOttUVriSUaXlUofbpG0Rbb42Cvxyg6bbFa0RnslggbwncW8LuuBZIupSquP+rburl3V+EGLJl2AkWqQCw7CUwPRsHOVLSX/8+4+39G0H+HAXoXg/Q4STsD01l89hiUdA88gocUlfR1SRiDMUPf+KQyFrtUByWEUgX0zO5Tjyz0cbHVcnc6FTNy5RqBFufC/xLAvFRRM/ahrNmDCvWqXUguncvPChjfTgolRwNggsshXo9Baj5WqBbYG9d6AfN/KEY2frJoqhXG74nQP8hnTFXYKrucEJF5jznm/QPkay5ec51ConmGM8azwBLrANalnNhOqZ/dV6FUoQEr8G0YVZ2iY2K7YPU/ZLAD+GnC9CZAOwhm26y1j+AoBHDFhNz2SXdR1Gz4VAcWhyMU2YQFyym5Jq5UQTRhzCpsc/25ovO7L+Rv/8VdrUGJrB/rKkXVAE3Oe6hqpzLZ3urugEZ3RQfdxY9iSZVx/VQB97HY/BmYnkiIx84Q+o9C/eDLxNbOQKnegFmcyfx15/MvEkbZHiZiWxCzzrBVunhldSx2WQFDtebpi2Epq9S+AwfLedU6ILdi9UrnqTUrv1wqXaaRK+esr5TTm0zs/wtgo5ZAel7RFuZtMGB34YnVKiSp7aiZ70ImTLcstp3BWzuL9T2Ja5u3dy6fbVHhwzBzBbyHcWDN28zrBPDJyN3Rzgv5G3gwAJmyXrtvIXu7AvDTFW1wSHUEoKbcw0qhWPo1gGELQGIeAjlVUd2l9eB8kzjZTHfNh3E7X2XBtndK3hybuNaKfQs9zxqFYuNhsJYU1vJYrb1XuKPiZZ6xfh9WVYuAnahQ2zeWcdQoaijcRflnrieFGMpNflQ441KtaHtwT1zLlhiAlHMYYq7MuTMw/aZC7a197xzW/1RYvO1ieh2j9A/YbCNC/W1ie7cRCsnEDLBvZuMNrM2HbUvsj1wMJb43VFFHpFI6ZrXnlWMdarhfjaKtwH34mzXiSaltmzvKPY036+bOu9tWgbGYdduNkNoP0d0GnmECv7uLNX2ddZukkOH/BTLXBb2s41nvBNTSAFwGzDi6TIZtIPk9hZ1PF0L6zgCv9iBG+2VF1S9TIT2/dCHIBhJQs1wo8svocIMLSbYLUL3ymOJXAAYP87sNYaMp3KlmF7frTkjgOTdJ7zuKfT8Pdjtu3lnEMMo9UVPKr69Mw4DPJVNnCaqTWdysOqeY3W9zvMYJ7K5Y/CUotClVD8dYKpyb36T84xvKdcEr3E8DbhtXo0valRtDbes573uxvsbkTyEm9wpy8G9cwhEKFSTnosCNzIMl7bIO+Hyz5taqO3xYyQCkXlGPAH/ia0clopJCVT4e3sslcXzizD9PWuU3ril3fUYpJJq/TiLpHOUf5Zx2c/RfGOlOrM/30G0ry9sL9/92EkxHgg1fBdwGYjSXQ8Q+VNgsc4eikr4DuVZLCc9j49qbWO8zhPneJgn2tqLKljWOtFVjAG5SKF0c4RKZffleLQC7DddodcdUucJjbugMFGEAkzqZiekKaBiIzIbSv0vs1DOAuXx3saLDu6oVak93TGBrpby8BbG9u7aP10oexuBqtPXws1KZagrXYS73HeoMTk/nQqxmXs0QDXeJliUxkG4NSNMJv1/GPKzBwFl1QVvPoC93g4Vtc/2JoubdNyEPN8Js/sB4NlFUGnU8360iFPC0C4G0qPw+B3FX2itGvWPruXY8q1S8Abb3HJp51nqIwDJAqTEW7sq0weUvlUgdi4z+V6Gs6TZCLOe7eKPPF/hwQDMYcDUMcB+XuBJ69geFTPv3ANDzuOYId83HIFD1jpSNdrHyVInP+xWA9CVnBHpgtKwcbqLzgLdRqJv9Awb8T+DEMnRyNni2xBm7XGtrkW4DUFgz2b6wrtGg+Xzntlsj6S2wHNfEEk59sSaf8P0scbMaqP9BsMhmld8P0gOqJcROZrGtI/rZblEznQSqVp5hHbmsuNhKZEx5qmDwTyPEVkNpsZtUGc9cCMx6KWRSh/LurlBr513+3p3g6hpoTeBtc/JPhfrjjxH6TfjsMNzFQYpOAJ0Dg0gr2tlU6qtG+c2szSvpzXyMgDENZJ7a0xClWCKpJaZzBkwbKNp2O0hRc5S0C0FUuDhwqgPXRRCiLRU1zmlmfQYolDnFASRXAFxzgOsZhAJ/oej8+i8qbC2/EiZ7AUDVXdEJEi3cc66LMfcow2D3V1TGNRPZHu7m0iqI5rnv9iL8lib0cCFM+RzI12p0c5VCxc2bpehHuYBqDHADLJCVR7zNg9g2snsAjWuIJdr56eZGbI8A9cay7crA7wRQhdXIlClI6Vj8sZ5Y2wTG/FuuOQzG1JksNT4mSxKlXXIkxRz0Id66j/veKzGXptBY/e/jR1g3IxiL8BzmYsSWIcBr3OeHK78zU0cq7q7OoE7keTfH6E5nHB/DBpY5AJGipsFtOVbcN4l+z4V95jEf1rXImptXxOSno7bjNsZcVOt6tcy5vgtgRRYGsBMWekEuOgpQ/TVmObD/AyyvGd39jgtFpVqJvcqFS2YBTvvhmQp9+wugugbSsNqFucxjsBBUtaI+C63pVgoQryK5VMd8dWdNrRHNakXNUaTo3CgjHW8Qz90eRv0sazIAg/9muQBUSlywBSEcRlDX4qQfK+qUnSUg/XsSDq9gPRrdwtiWsVEA3S4kIF4ivvoAD3FambHO+F52ixc+p1CgfCvXF/EiOy63ooMFNR4ikQvGd+f3I5zSfwwTO5LxrmYOynVB/W6QHqxVH743mPeG/L2PovI2wZL6lmkoSl2Xwe7fH/H/xQBIrZsX63nQ4GJdVWWujy89OtAp/n2Kzh/qgUIN5d85RSVlLc7DqeqAGKWx4wbHvuy0hyruP1LRqQrWynKxY1LDyoxxZ1S85Z/J0QzGkgHM7sUbSKGTZ5fhxfkWhZWwxQMwmFmFmvPtFBLEYxR1ALOYcpOikxSaS0kAuWfZG7l6l+v2gMDVOsCeg+6bzG7qCIh5wssVdc/aQVFv41pFPZmzHcVQ7bNvKpQnrGbQM5iMlxCKWxUy2qcCZL0Q3JaYgEnR+Utv8lC1ihpbTCJxMboMUG2JuXtZByz1uCTfdpb111g3s8rtUZxcguUcqagv6hxYyVBFlRBbK2wCuIhY8xDG8RAWs9yC/gXu30OYS+tiZE14u7pYrRUtG+COcwrZmsJmlXzeV2vGpk5RgnM0TLWXA9NhrJed3DBK0Q6qTAn3sb4AXybRYodNvukAsguegcXaFqHcWcfaB8F0fFLIM/hS9vybTHzqQj/9FZVqDXLfr3EJqr4OHFIK9aCleA7mzbQUifelYuOyrl6jFEqdXlFUd3oxQNhcRmgs6wzhbLxCm7edkckRik4f7aMow76Fk+PZRUiEDx/2UqhDfgYPrAaiN1rRUT8DidW2OPndRKFEyrNtiw1fAOGaC7hO1dq1se0G1JxzRccqqt17gt9fAqV/CZCYrGiLnZ2dYw/0UwS8F0peg3CNRbBfhu1+CktN2j6XpMgVMYZqhdMpgPt0GPGZTF4VzHgbRQ1/2+tWeYZ0kGNAL7LQPZm7DUjK/RwQOc0lj65MEP5S1maqcy+3IQxjJSrNjvEsR8iGsn52n1OVf9552r0tnmd/3wOF88d3J82DYqGFPgCKVRmsdomXRTCjlQ4Au5O4kvMmfMemjPudNW4+iIRXFW71BSizlb70Rz668u8c62GHBNpGiN2VX1UQ7wSVLnFd5jmAGMEcvOO8hy7Oc6lXyKA/6ubuWNbLDH8mti6+6qEX87WR8k/VTZInOxLGPJr+eI8mf10VNk/0UVSdUSpWmK5PVVQCZr06rJ9CF5jgcwoVAL357mS8p3SR69vf9uYZJ7pcQH+uPVjRgY0POtI1ju+8H5sTk/sF4NzxgPxLpeYX2gKoH/DvHYiXTCfJ0Fdhp8uNTsEsjjmQBzXr0IDCWD3mYEUlRP1YaAPVvRQdFeF3/iTFFXMxa20t60by7zsQkNcU9vxXoUj3OqaqNsRu4yzBGkyf7ljcXYQYliFUh8Hmn1AoVbGO/z9nbsrJwntAnaVoR9sAvIAtAa6uWN1FTmD+yNw0EkP6gQMvf1SvJS16El/7F4bxT4pKXDIxg5Jz8UtjLzsgM5bNtd101YqOlzmBa9sOpq8QXx+maG97S2xcdgKtHb420H13d0VnthuLWapo19QcjPdOipoqNypkuzdzybBxAN3V7nnSar1vQbOizvjVChsZ7ufapiMLiPc/h1GZAauyRkK3oBtN7tl9/aiFOJ5QaEhyD9f37DI+zjrn1QxQdEaTnZ6RwYu6xTHKTAKpSTryWW4eTR78CQC2W3I0c3GC0+c7EvIP8bd99iD02XRmI0Wn5Fps/CnnrQmZeMeRqIzzRExf/6WwgaS7y2d0OKBanKGegb/Kje/BnV4as4jGGqxJhQfA23BxugKko5iIjbjGu4DBchhGKZ1/4nvtG1wW0fZN382CPaJwamMaRX2Q+2SUX3tXqkvr29B1AbitafJ9/G0nFOUUhXrbvzOWGhb7LthBqU1344q7nHtZR/QzAOhqjJK1iusKiHxB0d5nC5H8CBf5BJJJWymUsR2hUAT9kkIHon7Iwcms/2Dl92/1lv9xRWVhm+OJ/BpXbTBjteTcB1yznjCIeR1HKfRLuAYl2grAmMDYfs3YrOHGCgzEcBKcadjGA4pOZMigMF1g88coVFtMxthuzFzcg3w8RbLlQoxhF+VvVy32esAp7MkYlReZY5O33gBQGi/qHEX9PvfFrb2Q72zDHOyBd3MP8rMt19hcoU58d61dLZNz4aR5znOpww0+h7l+hM8dpLCjbVDMcBYK66SdDO/tMGGqov4do/BwLuLZNneeZPzIm6R8To513IF5aWD+BiJTPVz44XcOHyqJ7b7A75qUvyvNiMBU5uQNrl2hTtjsYdbpW2QFbwYYzMUuBD6ns1CVyt+98kd+/xAL9n1Y0zZ8bgC/m6qo6UkSe8y4ZJdZ6zsIPM/Gaj8Gu3jCsYK9AFF/FMNTCKUSBKTQ279Gcy+73nTY4vv8/36A7GuKzmPPoXDd28iMfQ/XzZwRyQESZ8B+fgZg3wpw3o0S7cLnVsbYf5Oiurz4ttL3+bx9Z4qLdaZj8VYh1LaPehaK9RBG+RKFesWbyLDehRAfzLq/k3D/ZSThksZ2t0LD498qOoY6i3JsA0u9B2/qFoz7L1D0B5nD15W8nbbRrdlTsMfWDtJLAeCvuOvciYGdx3Ofz3gvhwHX40VtwRz5MdgRLovcWOxtZ8uvVtS39HinJ6nYulzl5vME9OMaDPORgGrOrfFeRXQjHjLbE5JlVQ37sJbTidOe5bw4q0jZsUC8PEnfLwEY7fjt8cj1vTD9t5hXufj5Mci1VYDsxNpvH5PdWmR2VDnkM9MGxc1hNX/NBJwdc09zuPJHAhgr+P85sJSXXebtfRJYSxwdX+ZY7acuYL4nQlgoCZTjc1/n/28r7NaYhUC+irDNgzF9yuT+VVHbsq5c41jc5EaeYY0K71c3a78lc/ErlFawnu/wrlJoNPEc7ONiRbWPtyL0bT1hM+VY6gL+vzdCuj+M8nWUdRPmJgOwfKqwseJVfq6BedXyrnFrsxxQ+B7KtY+LXS+BcS9V8i6hN2CS/QgbbMe8DEPod4BhrkTgpyjasfMDXLpqF3uzrbuVgO9M5OMy/n0JrrUcWxoMM78SxevGMy2Bfb3F+CYAam8CWotR3EkYzGon87dp7cbDqQRj1wgxOE7RMeozFepxz8LVnsW1ujMXRwMW5xM2qXZeXS3zYCGF6Qrdzn7F+Acq2hhxL6w7E5PZHMByIPP4FIx+JOGNo5mHDMmZ/qzhYPRouQuH+K5YA3jO38EUM8z5BNjhm4D2CDwo0+GzGKvHk1QCgFsS9Vp0/BH+v5eiksxuuPnfcyGsDdDBVWDAIkIb9Yz3UeXXfr+s/KOtS1LEtiRcrAzlRVhPhZuA3izCaly4k3BRzuJ7N+OKVLIYJ8NCJzKRC2EeTwMCKa5xlkKfxj9p7Q7vtgB7OnZo53wPVbRXeg2APRcBncOk3sqC/Ij4iu/yNBuweU1hJ8ZyFxcaDNPagYWsdd97CqOyMSBWB+M6WlGd5RoA4FonLO2pffR9IW/Ek2hSdFbVK9x/W4Sul3P3egAod8MeurB+dm76+wBAhvX4rouH/RdFm63i7RV35PqDncE5l7U7kjFZVcIHLh62AEB7nTnrydvY7lSXkb3YAakA+ftQPMs+n8r6/IK5WO2YXyWejWBrf+W7Gyvs4tubz8xRKFqfUuK6mYyeAxmxhKn11N0VD2sDFz7pBngux+N6R9FW4p58ZhZyuQA5/BHzVomh+CYg5WO9viftISRmazAOz2Ls6hTVSf+J5z7P6cYyQPxDRc2+q9GH8cpvEP4n5Gd3ReVrJys6ALMJT/E3JeQO7O83wt6/AVHaVVHJUz9k/lhCh4Y1f0EedlO0U+8S4vW/Ro7vSAD0XDkKWO7LhGc7BPE9p8gtzqpeiyvzbQTvAMD391iNN92D/o6HfJXfrUK5n0BYNkSJ92Yh3ok9tP17ZyyPL55v7TWP9xuMqR/xulJLdTxjbmJxf8vYNybmti1g4rclPuCYYUc05Igf/ZKGsZzmPvMKxmMaLGIc8UwrsB6p6Kyj57H85qbuSJjiMKcsLRjI78FMiwGL/W0LAGor98z/RNAbMUx2dlelokbkQ7jHi6zTFFiXcO8PR2GNTc/Fnb2Be/wUsK3D8N0MgAxGbjbFsFiYZjJAvZw45dmKdu9MwwC8VaYRNDk9HSZpWyJnADqvYMg25d2T5x8GuC7FsD/FPCwBQI5QKBPbzt3rZQzq2wVAKu2ShI8zFkvkrobYvAu5+QiishH6/QXkp0prlxvaq57v/QI5sn6ndvilvaYTknpMrZ/0a0TqUNbz+4TQNlfoFbAT+tsHQ/1vhzFns75XgDU/gZXO4vP34TH9V/nnUeXKVcKOjK8aoG7vYhcWP5sC0GyDVTgXK5/Bsv0NAHpXUcfvyVjXWdD54/nsCbHYkd17FyysAcRchP5FLFIPhGKUovrGuEAsx7r1caAhrb1XW7FAtlUvvIcwba61GyHXowzXubKYtu6pL2VdczD7S2B6cmDzKkr3ESDTqKhRSFeErz9u2ubMlX/21ynPeaAMdm3P2gcX8BuO1bdwzWcBgRXKb4loZU59UJoRLsHlPQM7mfMax5jNLf4ZSRC/1hNZk0+Uv113GHK8c2zu/onszm3j2vnTJa5ysTtjfW8CrG8Tasi5dekGk+xL9n083k+X2PPfAJDVFRmjT+xMUf7utKTXCsDvA+65qfJbTfoa3UqexSomdmIO+7vrLcG4X+USb8XA1J5jPEzzNpKk/SFbO8Luh/D8P3dguhNhtuMU7SA8Dfmbimw/TWipo8/tKkswkoqbBxEn/A4DvRSXopsL7G4Pg611DLA7CYFp/HyYTPlX3ULsCiX/QUKQPYWgPQzD/SkTXOjVQ1G/xH/gktQXSEI0uWSE1TLWI7BWO9qgqPGCf7cgsD9XdAxMPJHUGS+fKBlCaGFKkTiwPWNzkc/MxWW3ZtlJclBOZcl2uF2zE+5VDyNbBEiYoSs09ld5xo1jjCZe2nMI4YPmVuLi8fckWHBbKmQKzUE1Sv5EgTi97ZpbU0A27b2CmOv3MTTljLEa9vYjjO+ZXOcaEsVvOWCPz3kdMcdVjNOPtdD8Tgfsx5SRy7G/j1DUErAKXDgDI/cMRuiH7ju2a+sWQDUurxsx/9t2NJPpyOtZoPtCAHM+gfdlMbbwTZTyBkfluyuUYY0kNiNY7ESo/XLcOwPB29137d7VfH9qEYVPsoQ9Gfd4JngU1ts3zij2anEKMAuAfo3364oKqDuLlbbGCgXD2xXhmqDoNNGahOdrhEXMZi4fQZind8Bz+Fi8cLv3xcMYj+L00NpbPy1ZuZowzTTG9AzeTL0bV9LRIcYO04RiDuKeg2HkVqnSxLPPIPTxJCy2UR3XLzU+dzsoOitrG9alSwJzrEcP5rMuzyNjL8dCYFl1DNOqIRFnW0c3VbQDsMaFCuKvZsB1MTo8CUM2UdG22lLGafM0CuB8AnKyMVhgybKheCZXKP94ol3wbL8V86LiHlWHMNPOaAzS2gFbpkzdYakXMsE2cbXEXndUtO9+EYvxEIr0NUD1BmJvFW5ysq0oVRJDLPS53ii3Zf97KdofbAXVTYxvFoK+HCbXnCAY5ZwPVOz45bYmq+LgZx2OevJcJohrYD2LeZbGhGt1hMJ6wbdXraL2bR5U7XTQxYpKpuoSYmytNTWJA1kV7v0AF/6p47nntPJdddK69GNt+jhjbnXV1oJxYcxIt0XG/LwlHYBZaI3tXHvbbddd+YXxK9DTuc67aMs4Tc6GK5S53Um4bD/yMt3xQjcgBn2tA2mb1/O5/5/c+sV7zbb13K519vJglcQQzRW7MkbFvYtyFomiF3E9/kTyYxP+bn1WT459v62utG9HVq4bW0gYKlS8UcVnsS4ZlV8u5+elM8eV7oA5TnXwPGTWwRraeCpUfrvKto6vPUektEfuyu0cNxRX/hxCeidCuO4nX/G0oiRXvO+CYLMHdLL85gFbZzBTb+2yBdwBuWSDd8VtQq7HnblYodB6GZZ7ALT/fhIJP8Vl+7F7pracDRTv+l5oa13S9+IuYE7ltX/rrGM3kmojs1q7wUdrz5Vt4z3Lmfuk47rVyrhyWrvZdK6N94vPQ05rn7vVkWsS15eWBDKSKvH5S1n3XBvXKOk0hNb0IumInJYy58i8h78pJKbvx5vdxMXJ74CxrigSPrA4aind/zskvtaZbn58si0T+A1iedvBPpckCEFGoXznP7g2WzGRfRWSLEMVMqL/IZC+p0LmvFHF91eXupiphJhrNuFd7uF+SQfddUZWMVWGshR7txYHTXWCoBYbS64T5qu1Z0+t47Vp67qkSlirzpizbExHcu1cJ3P1r0Cfb1dIRG2Ne/8krvx/FJ1rlVQWlgMv7PSHExTKs1qbp8+Vq58qgcafoJB0OjH2+yTAt+v1UEhkPaZQEP6SQjnWsUz07xQSBwe1QQlSnSx8n+XCpToQFFKtGIZUJ45fnXz9VDvc4rbeq7NlLbUOZKqjx28kbxuFZO5BhP3mKGxV37IAPhQaZ4VCze9yhRKtYniT+rxOeCkvOzSr1BiOWaAaYiYHM+kVTPzTCkHyUxSKtq9W23YedQZjTLXD5fo83iuVENrJdcK9/H068tqFtol2Zv1ha15croOu19keT66T5dfY5uWw0f4KVQWXKJRE2mfKDUUNV+hxkLT+uY6epM+CyebKBLykjOhohYzfvoQDVgGqbynsHilFUT6zQt71r/Wv/7FXZx+xbbpYgZs/SqGq40RFZ9ZJn/OM/Ge9OG35XlLGrr/CVsot1fGHmq1/rX+tf62bl+n1pbj61vehPQl0I2Pr8aCEyc+sn6j1r/Wv/5O6XRED2c/96/8DpnlC0ijjuRQAAAAASUVORK5CYII=") center/contain no-repeat;
+}
+html[data-theme="dark"] .stats-title { filter: invert(1); }
+.tab-row { display: flex; gap: 6px; }
+.tab-btn {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap; /* a pill that wraps to two lines is not a pill */
+}
+.tab-btn.active { background: var(--ink); border-color: var(--ink); color: var(--on-fill); }
+/* The back link and the theme switch travel together at the right end, so
+   space-between puts the whole pair there rather than spreading them. */
+.header-right { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.back-link { color: var(--ink-muted); font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
+.back-link:hover { color: var(--ink); }
+
+/* --- PLAYER SWITCH --- */
+.player-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+#btn-pick-player {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#btn-pick-player .switch-hint { font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; }
+#player-name { font-size: 1.1rem; }
+
+/* --- PANELS --- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.panel-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.sub-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 18px 0 8px;
+}
+.panel-foot { font-size: 0.75rem; color: var(--ink-muted); margin: 12px 0 0; }
+.empty-note { font-size: 0.82rem; color: var(--ink-muted); margin: 0; }
+
+/* --- FIGURES --- */
+.hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.hero { min-width: 120px; }
+.hero-value {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  /* proportional figures on purpose: tabular-nums reads loose at this size */
+}
+.hero-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+.tile-row { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
+.tile {
+  flex: 1 1 130px;
+  min-width: 130px;
+  border-left: 2px solid var(--hairline);
+  padding-left: 10px;
+}
+.tile-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.tile-value { font-size: 1.35rem; font-weight: 600; line-height: 1.2; margin-top: 2px; }
+.tile-sub { font-size: 0.72rem; color: var(--ink-muted); }
+
+/* --- MARKS --- */
+.meter {
+  height: 8px;
+  background: var(--accent-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.meter-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+/* Banded rates. The track is tinted to match its fill so a red meter does not
+   sit in a blue trough. */
+.meter.lvl-poor { background: var(--lvl-poor-track); }
+.meter.lvl-poor .meter-fill { background: var(--lvl-poor); }
+.meter.lvl-low { background: var(--lvl-low-track); }
+.meter.lvl-low .meter-fill { background: var(--lvl-low); }
+.meter.lvl-mid { background: var(--lvl-mid-track); }
+.meter.lvl-mid .meter-fill { background: var(--lvl-mid); }
+.meter.lvl-high { background: var(--lvl-high-track); }
+.meter.lvl-high .meter-fill { background: var(--lvl-high); }
+
+/* Leaderboard bars take the band colour but keep the trackless look. */
+.barline.lvl-poor .barline-fill { background: var(--lvl-poor); }
+.barline.lvl-low .barline-fill { background: var(--lvl-low); }
+.barline.lvl-mid .barline-fill { background: var(--lvl-mid); }
+.barline.lvl-high .barline-fill { background: var(--lvl-high); }
+
+.barline { height: 10px; }
+.barline-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0; /* rounded data end, square at the baseline */
+  min-width: 2px;
+}
+
+.chart { width: 100%; height: auto; display: block; }
+.col { fill: var(--accent); }
+.axis-line { stroke: var(--axis); stroke-width: 1; }
+/* Gridlines stay well behind the columns — present enough to read a value off,
+   never competing with the data. */
+.grid-line { stroke: var(--hairline); stroke-width: 1; }
+.axis-text { fill: var(--ink-muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.mark-text { fill: var(--ink-2); font-size: 11px; font-weight: 600; }
+.spark-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.spark-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+
+/* Tall segmented bar: one whole split in two, 2px surface gap, share inside. */
+.segbar { display: flex; gap: 2px; height: 28px; }
+.segbar-part {
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.segbar-text { color: var(--on-fill); font-size: 0.78rem; font-weight: 700; }
+.seg-red { background: var(--team-red); }
+.seg-black { background: var(--team-black); }
+.segbar-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.legend-item { font-size: 0.78rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* --- FORM DOTS (letter carries the result, not just the colour) --- */
+.form-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.dot-win { background: var(--good-wash); color: var(--good); }
+.dot-loss { background: var(--bad-wash); color: var(--bad); }
+
+/* --- TABLES (each one doubles as the table view of its bars) --- */
+.table.breakdown, .table.people, .table.board { font-size: 0.85rem; }
+.table.breakdown th, .table.people th, .table.board th { font-weight: 600; }
+.table.breakdown thead th, .table.people thead th, .table.board thead th {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  border-bottom-color: var(--hairline);
+}
+.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table .num-text { font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.table .meter-col { width: 30%; min-width: 92px; }
+.table .meter-col .num-text { display: inline-block; margin-top: 3px; }
+/* The share bar is scaled against the total, so most rows are short by design —
+   it needs room to stay readable at a few percent. */
+.table .share-col { width: 34%; min-width: 96px; }
+.table .share-col .num-text { display: inline-block; margin-top: 3px; }
+.table .rank { width: 2.2rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.board-sub { display: block; font-size: 0.7rem; color: var(--ink-muted); font-weight: 500; }
+.board tr.is-me { background: var(--row-me); }
+.board-controls { margin-bottom: 10px; max-width: 260px; }
+
+.suit-glyph { font-size: 1rem; line-height: 1; }
+.suit-red { color: var(--team-red); }
+
+.rookie-tag, .thin-tag, .you-tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--hairline);
+  color: var(--ink-2);
+  vertical-align: middle;
+}
+.you-tag { background: var(--accent); color: var(--on-fill); }
+
+/* --- PEOPLE --- */
+.person-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.person {
+  flex: 1 1 150px;
+  min-width: 150px;
+  border-left: 2px solid var(--hairline);
+  padding-left: 10px;
+}
+.person-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.person-name { display: block; font-size: 1.05rem; font-weight: 600; }
+.person-sub { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+
+/* --- RECORDS --- */
+.record-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.record {
+  flex: 1 1 180px;
+  min-width: 180px;
+  border-left: 2px solid var(--hairline);
+  padding-left: 10px;
+}
+.record-icon { font-size: 0.95rem; }
+.record-value { font-size: 1.2rem; font-weight: 600; margin-left: 4px; }
+.record-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.record-sub { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+
+/* --- BADGES --- */
+/* SHARED: one badge look, drawn by badgeCards() + badgeMedal() in both the global
+   hall of fame and a player's "Titles held". Any restyling here lands in both
+   places, which is the point — do not fork a variant for one of them.
+
+   These cards are the one part of the page dressed in the card deck's palette
+   rather than the dashboard's, and each one is dressed in its own badge's colour:
+   the hue on the name plate, a near-white mix of it for the face and a mid mix for
+   the edge, all three set per card by badgeSkin() in stats.js. Every line of text
+   is centred under the rosette. */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 10px;
+}
+/* The card is cut to a pentagon — flat top, pointed foot, like a shield.
+   A clip-path cuts the border off with the corners, so
+   the outline is drawn instead as two stacked pseudo-elements wearing the same
+   shape: the edge colour at inset 0, the face 2px inside it. Anything the shape
+   bites into needs its padding back — the 32px at the foot is what keeps the
+   point from going through the last line of text. Two shapes that also worked, if
+   this one ever wants swapping:
+     hexagon  polygon(50% 0, 100% 26px, 100% calc(100% - 26px),
+                      50% 100%, 0 calc(100% - 26px), 0 26px)   + 20px/30px padding
+     octagon  polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px),
+                      calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px) */
+/* badgeSkin() in stats.js sets a light and a dark value for each part of the
+   card off the badge's single hue; these pick a set. They have to be declared
+   HERE rather than on :root — a var() is substituted on the element that
+   declares it, and the -l/-d values live on the card. */
+.badge-card {
+  --badge-face:  var(--badge-face-l);
+  --badge-edge:  var(--badge-edge-l);
+  --badge-plate: var(--badge-plate-l);
+  --badge-clip: polygon(0 0, 100% 0, 100% calc(100% - 28px), 50% 100%, 0 calc(100% - 28px));
+  position: relative;
+  padding: 14px 10px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+html[data-theme="dark"] .badge-card {
+  --badge-face:  var(--badge-face-d);
+  --badge-edge:  var(--badge-edge-d);
+  --badge-plate: var(--badge-plate-d);
+}
+/* ::after is the last thing in the box, so without these z-indexes the face
+   paints straight over the rosette and every line of text. */
+.badge-card::before,
+.badge-card::after {
+  content: '';
+  position: absolute;
+  clip-path: var(--badge-clip);
+  z-index: 0;
+}
+.badge-card::before { inset: 0; background: var(--badge-edge); }
+.badge-card::after { inset: 2px; background: var(--badge-face); }
+.badge-card > * { position: relative; z-index: 1; }
+
+/* The rosette is taller than it is wide — the tails hang below it — so this is a
+   64:82 box, not a square. Keep the two in step if ROS in stats.js changes. */
+.badge-medal { display: block; width: 70px; height: 90px; margin-bottom: 2px; }
+
+/* Cut like the name banner on the cards: a flat bar with a notch bitten out of
+   each end. It wears the badge's own hue. */
+.badge-title {
+  display: inline-block;
+  max-width: 100%;
+  background: var(--badge-plate);
+  color: var(--badge-plate-ink);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 3px 14px;
+  margin-bottom: 2px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
+}
+.badge-holder { font-size: 0.95rem; font-weight: 600; }
+.badge-value { font-size: 0.78rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.badge-detail { font-size: 0.7rem; color: var(--deck-muted); font-variant-numeric: tabular-nums; }
+.badge-blurb { font-size: 0.7rem; color: var(--deck-muted); line-height: 1.25; }
+
+/* Sits under a sub-title to say what a group of badges is measuring. */
+.group-note { font-size: 0.75rem; color: var(--ink-muted); margin: -4px 0 10px; }
+
+/* --- COMPARE ROWS --- */
+.compare-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 3.2rem;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.compare-label { font-size: 0.78rem; color: var(--ink-2); }
+
+/* --- PICKER MODAL --- */
+.player-option { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pick-name { font-weight: 600; }
+.pick-meta { font-size: 0.72rem; color: var(--ink-muted); text-align: right; }
+.player-option.active .pick-meta { color: rgba(255,255,255,0.8); }
+
+/* The title, two pills and the back link stop fitting on one line well above
+   phone width, so the header drops to two rows early: title, then controls. */
+@media (max-width: 767px) {
+  .stats-header .container { flex-wrap: wrap; row-gap: 8px; }
+  .stats-title { flex-basis: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 575px) {
+  .stats-title { font-size: 0.9rem; }
+  .hero-value { font-size: 2.6rem; }
+  /* stack the hero above its tiles, and let the tiles run three across */
+  .hero-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero-row .tile-row { width: 100%; }
+  .tile, .person, .record { flex-basis: 96px; min-width: 96px; }
+  .tile-value { font-size: 1.2rem; }
+  .compare-row { grid-template-columns: 7rem 1fr 2.8rem; }
+  /* The widest breakdown table carries five columns (bid, count, share, made,
+     net points); at 375px the two bar columns have to give up the room. */
+  .table .meter-col { width: 30%; min-width: 68px; }
+  .table .share-col { width: 30%; min-width: 68px; }
+  .table.breakdown { font-size: 0.8rem; }
+  .table.breakdown > :not(caption) > * > * { padding-left: 0.2rem; padding-right: 0.2rem; }
+  .table.breakdown thead th { font-size: 0.62rem; letter-spacing: 0.03em; }
+  /* Two badges across is the point of a trophy shelf; at 375px the panel has
+     317px to give, so the desktop minimum would drop it to a single column. */
+  .badge-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .badge-medal { width: 62px; height: 80px; }
+  .badge-card {
+    --badge-clip: polygon(0 0, 100% 0, 100% calc(100% - 22px), 50% 100%, 0 calc(100% - 22px));
+    padding: 12px 7px 26px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <!--
+      The stats dashboard. In the GAS project this file is `stats.html` (with
+      stats.css/stats.js inlined) and doGet serves it for ?page=stats. The split
+      into three files here is for readability and git history only — see CLAUDE.md.
+    -->
+    <div class="stats-header">
+      <div class="container d-flex align-items-center justify-content-between gap-2">
+        <!-- The wordmark is a background image on the heading, so the text
+             stays in the document for screen readers and the page title. -->
+        <h1 class="stats-title"><span class="visually-hidden">Pepper Stats</span></h1>
+        <div class="tab-row">
+          <button id="tab-player" type="button" class="tab-btn active">Player Profile</button>
+          <button id="tab-global" type="button" class="tab-btn">Global Stats</button>
+        </div>
+        <!-- The two of these ride together at the far right, so the tabs keep
+             the middle to themselves. -->
+        <div class="header-right">
+          <a id="back-link" class="back-link" href="#">
+            <i class="fas fa-arrow-left me-1"></i><span class="d-none d-sm-inline">Scorekeeper</span>
+          </a>
+          <!-- Sun/moon switch. The knob carries the theme that is on and sits at
+               that end, so it never covers the other icon. -->
+          <button id="theme-toggle" class="theme-toggle" type="button" role="switch"
+                  aria-checked="false" aria-label="Dark mode">
+            <i class="fas fa-sun ghost s" aria-hidden="true"></i>
+            <i class="fas fa-moon ghost m" aria-hidden="true"></i>
+            <span class="theme-knob" aria-hidden="true">
+              <i class="fas fa-sun"></i><i class="fas fa-moon"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="loading" class="text-center text-muted py-5">
+        <div class="spinner-border text-secondary" role="status" aria-hidden="true"></div>
+        <p class="mt-3 mb-0 small">Crunching the archive...</p>
+      </div>
+
+      <div id="fatal" class="alert alert-warning d-none mt-4" role="alert">
+        <strong>No stats to show.</strong> <span id="fatal-text"></span>
+      </div>
+
+      <div id="content" class="d-none">
+        <section id="view-player">
+          <div class="player-switch">
+            <button id="btn-pick-player" type="button">
+              <span id="player-name">&nbsp;</span>
+              <span class="switch-hint"><i class="fas fa-repeat me-1"></i>change player</span>
+            </button>
+          </div>
+          <div id="player-card"></div>
+        </section>
+
+        <section id="view-global" class="d-none">
+          <div class="form-check form-switch my-3">
+            <input class="form-check-input" type="checkbox" id="chk-regulars">
+            <label class="form-check-label small text-muted" for="chk-regulars">
+              Regulars only (10+ games)
+            </label>
+          </div>
+          <div id="global-card"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="modal fade" id="playerModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Whose stats?</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="text" id="player-search" class="form-control mb-2" placeholder="Search names...">
+            <div id="player-list" class="list-group" style="max-height: 320px; overflow-y: auto;"></div>
+            <p class="small text-muted mt-2 mb-0">
+              Sorted by the people you play with most, same as the scorekeeper.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
