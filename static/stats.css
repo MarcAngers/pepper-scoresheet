@@ -239,6 +239,34 @@ html[data-theme="dark"] .stats-title { filter: invert(1); }
 .back-link { color: var(--ink-muted); font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
 .back-link:hover { color: var(--ink); }
 
+/* --- THE COLD-START WAIT ---
+   Shown only on a first visit, while Apps Script wakes up and hands over the
+   whole archive. The bar is time-based rather than real progress — the bridge
+   reports none — so it eases toward an end it never reaches on its own, and the
+   note under it is doing the real work: saying this happens once per device. */
+.load-bar {
+  width: min(260px, 70vw);
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: var(--accent-track);
+  overflow: hidden;
+}
+.load-bar > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.4s ease-out;
+}
+.load-note {
+  margin: 8px auto 0;
+  max-width: 34ch;
+  color: var(--ink-muted);
+  min-height: 1.25em;   /* reserved, so the block does not jump when a line lands */
+}
+
 /* --- PLAYER SWITCH --- */
 .player-switch {
   display: flex;

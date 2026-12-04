@@ -34,7 +34,18 @@ not touch it). Those two files are **committed build output**: after changing an
 the paste-and-deploy steps, including the new-version step that makes `/exec` actually serve
 the change. The build asserts the two rules below rather than trusting a hand recombine.
 
-Three things the recombine must preserve:
+Four things the recombine must preserve:
+- **The page script is inlined in `<head>`, where jQuery does not exist yet** — jQuery and
+  Bootstrap load at the end of `<body>`. So nothing in `script.js` or `stats.js` may touch
+  `$` at the top level: both wait for `DOMContentLoaded`, which fires after those bottom
+  scripts have run. A top-level `$()` throws as the page is parsed and takes every statement
+  below it down with it, while the page still *looks* right, because function declarations
+  are hoisted before any of it runs. That shipped once: the dashboard spun forever and the
+  scorekeeper quietly lost everything its ready handler wires up. `deploy/build.py` now
+  refuses to build a page whose script touches jQuery at brace depth 0, and `app.py` no
+  longer reorders the script for preview — a preview that cannot reproduce this is worse
+  than none. The error lands in the GAS iframe's console (`userCodeAppPanel`), not the top
+  frame, which is why it can look like a page with no errors at all.
 - **`stats.css` is deliberately loaded *after* Bootstrap** in `host-stats.html`; its rules are
   meant to win the cascade. Inline it in that same position.
 - The host templates carry **no viewport meta tag** — `doGet` adds it with `addMetaTag`.
@@ -109,6 +120,7 @@ pointed at the light neutral.
   arrives that way wins and is stored.
 
 **Stats dashboard (`static/stats.js`)** — A second page, not a second app. The backend hands over the raw parsed game archive (`getStatsData`) and **all aggregation happens client-side**, so a new stat is a `stats.html` change with no `Code.gs` redeploy. The archive is cached in `localStorage` under `pepper_stats_data_v1` and revalidated by game count (`getStatsData(knownCount)` returns `{unchanged:true}` when nothing has been logged since).
+- **The first visit on a device waits 20–35 seconds** on a cold Apps Script plus the whole archive crossing the bridge, so `startLoadingProgress()` runs on that path only (with a cached archive the block is hidden before it paints). The bar is a function of elapsed time, not real progress — the bridge reports none — so it eases toward 95% and never arrives on its own; the staged lines under it carry the point, which is that the wait happens once per device. Measured on the live deployment: ~30s cold, ~4s warm.
 - `buildStats(games)` walks every game once and produces per-player cards, global aggregates, leaderboards and badges. Per-round point swings are derived from `runningScore` deltas — `pointsDelta` exists on only ~33 of 2,100 archived rounds and can't be relied on.
 - The risk weights in `RISK` mirror `updateMasterStats()` in the backend so Risk Tolerance matches the `MasterStats` sheet. **Keep the two in sync.**
 - Tunables at the top of the file: `ROOKIE_GAMES` (leaderboard rookie tag), `PEOPLE_MIN` (shared games before a best-partner/nemesis verdict), `BADGE_MIN` (games before a player can hold a title), `RATE_BADGE_MIN` (the higher floor for per-game titles, which a short record would otherwise swing), `RECENT_GAMES` (the "recent performance" window and the form dots).

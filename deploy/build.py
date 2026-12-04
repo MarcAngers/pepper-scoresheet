@@ -20,6 +20,7 @@ survived, and a viewport meta (doGet adds that one with addMetaTag).
 """
 import io
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +30,25 @@ OUT = os.path.join(ROOT, "deploy")
 def read(*parts):
     p = os.path.join(ROOT, *parts)
     return io.open(p, encoding="utf-8", newline="").read().replace("\r\n", "\n")
+
+
+JQ = re.compile(r"(^|[^\w.$])\$[.(]")
+
+
+def top_level_jquery(src):
+    """Statements that touch jQuery at brace depth 0, i.e. as the file is parsed.
+
+    Crude on purpose — it counts braces and skips comment lines rather than
+    parsing JS — but depth 0 is exactly the thing that cannot be allowed here,
+    and anything deeper is inside a function that runs later.
+    """
+    out, depth = [], 0
+    for i, line in enumerate(src.split("\n"), 1):
+        bare = line.strip()
+        if depth == 0 and JQ.search(line) and not bare.startswith(("//", "*", "/*")):
+            out.append((i, bare[:72]))
+        depth += line.count("{") - line.count("}")
+    return out
 
 
 def build(host, css_tag, css, js_tag, js, dst):
@@ -42,6 +62,18 @@ def build(host, css_tag, css, js_tag, js, dst):
     for name, body, bad in ((css[-1], read(*css), "</style"), (js[-1], read(*js), "</script")):
         if bad in body:
             sys.exit("%s contains a literal %s> and cannot be inlined as is" % (name, bad))
+
+    # The page script is inlined where the template has it: in <head>, before
+    # jQuery, which loads at the end of <body>. A top-level $() there throws as
+    # the page is parsed and takes every statement below it with it — and the
+    # page still looks right, because function declarations are hoisted first.
+    # That shipped once. Anything needing jQuery waits for DOMContentLoaded.
+    early = top_level_jquery(read(*js))
+    if early:
+        sys.exit("%s: %s touches jQuery at the top level, where it runs before\n"
+                 "  jQuery has loaded:\n%s\n  Wait for it instead: "
+                 "document.addEventListener('DOMContentLoaded', ...)."
+                 % (dst, js[-1], "\n".join("    line %d: %s" % h for h in early)))
 
     h = h.replace(css_tag, "<style>\n" + read(*css) + "\n    </style>", 1)
     h = h.replace(js_tag, "<script>\n" + read(*js) + "\n    </script>", 1)
