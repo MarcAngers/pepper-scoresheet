@@ -90,7 +90,12 @@ function gasAvailable() {
 
 let booted = false;
 
-$(document).ready(function () {
+// DOMContentLoaded, NOT $(document).ready: this file is parsed in <head>, where
+// jQuery does not exist yet — it loads at the end of <body>. A top-level $() here
+// throws before the rest of the file is reached, which on this page means nothing
+// ever boots and the spinner spins forever. DOMContentLoaded fires after those
+// bottom scripts have run, so $ is there inside the callback.
+document.addEventListener('DOMContentLoaded', function () {
   $('#theme-toggle').on('click', function () {
     setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
@@ -134,8 +139,12 @@ function boot() {
 
   const cache = readStatsCache();
   if (cache) {
+    // Painted from the device's copy straight away; the fetch below only
+    // revalidates, so there is nothing to wait for and nothing to explain.
     applyData(cache.games, cache.roster);
-    $('#loading').addClass('d-none');
+    hideLoading();
+  } else {
+    startLoadingProgress();
   }
   loadStatsData(cache ? cache.gameCount : 0);
 }
@@ -179,16 +188,71 @@ function readUrlParam(key) {
   return null;
 }
 
+// --- THE COLD-START WAIT ------------------------------------------------------
+// A first visit has to wake Apps Script up and pull the entire archive across the
+// google.script.run bridge, which measured 20-35 seconds. That used to be a bare
+// spinner on a dark page, and it reads exactly like a page that is broken.
+//
+// The bridge reports no progress, so the bar is a function of elapsed time and is
+// honest about it by never arriving: it eases toward 95% and the dashboard simply
+// replaces the whole block when the data lands. The staged lines carry the part
+// that actually helps — that this is one slow fetch, and only on this device's
+// first visit.
+const LOAD_STAGES = [
+  { at: 0, text: 'Crunching the archive...' },
+  { at: 3, text: 'Fetching every game from the Google Sheet...',
+    note: 'The first visit pulls the whole archive.' },
+  { at: 10, text: 'Still fetching...',
+    note: 'Google can take half a minute to wake the script up. Your device keeps a copy, so this only happens once.' },
+  { at: 25, text: 'Nearly there...',
+    note: 'Still waiting on Google. Your device keeps a copy, so this only happens once.' }
+];
+const LOAD_HALFLIFE = 11;   // seconds for the bar to cover half the ground left
+
+let loadTimer = null;
+
+function startLoadingProgress() {
+  const bar = document.getElementById('loading-bar');
+  const text = document.getElementById('loading-text');
+  const note = document.getElementById('loading-note');
+  if (!bar || !text || !note) return;
+
+  bar.classList.remove('d-none');
+  const t0 = Date.now();
+  let shown = -1;
+
+  const tick = function () {
+    const t = (Date.now() - t0) / 1000;
+    let i = 0;
+    while (i + 1 < LOAD_STAGES.length && LOAD_STAGES[i + 1].at <= t) i++;
+    if (i !== shown) {
+      shown = i;
+      text.textContent = LOAD_STAGES[i].text;
+      note.textContent = LOAD_STAGES[i].note || '';
+    }
+    bar.firstElementChild.style.width =
+      ((1 - Math.pow(2, -t / LOAD_HALFLIFE)) * 95).toFixed(1) + '%';
+  };
+
+  tick();
+  loadTimer = setInterval(tick, 250);
+}
+
+function hideLoading() {
+  if (loadTimer) { clearInterval(loadTimer); loadTimer = null; }
+  $('#loading').addClass('d-none');
+}
+
 function loadStatsData(knownCount) {
   const onData = function (res) {
     if (!res) return;
-    if (res.unchanged) { $('#loading').addClass('d-none'); return; }
+    if (res.unchanged) { hideLoading(); return; }
     writeStatsCache(res);
     applyData(res.games || [], res.roster || []);
-    $('#loading').addClass('d-none');
+    hideLoading();
   };
   const onFail = function (err) {
-    $('#loading').addClass('d-none');
+    hideLoading();
     if (!games.length) {
       $('#fatal').removeClass('d-none');
       $('#fatal-text').text('Could not load the game archive. '
@@ -1618,7 +1682,9 @@ function renderGlobal() {
     { label: 'Black wins', value: g.blackWins, cls: 'seg-black' }
   ]));
 
-  const ORDER = ['leaderboards', 'bids', 'suits', 'records', 'hallOfFame', 'activity', 'teams'];
+  // Who is winning first (leaderboards, titles, records), then how the game gets
+  // played (bids, suits), with the two house-level panels last.
+  const ORDER = ['leaderboards', 'hallOfFame', 'records', 'bids', 'suits', 'activity', 'teams'];
   ORDER.forEach(function (key) { html += panel[key]; });
 
   $('#global-card').html(html);

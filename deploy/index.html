@@ -638,7 +638,13 @@ const STORAGE_KEY = 'pepper_game_v1';
         return typeof google !== 'undefined' && google.script && google.script.run;
       }
 
-      $(document).ready(function() {
+      // DOMContentLoaded, NOT $(document).ready: this file is parsed in <head>,
+      // where jQuery does not exist yet — it loads at the end of <body>. A
+      // top-level $() here throws before the rest of the file is reached, taking
+      // every statement below with it, and the page still looks fine because
+      // function declarations have already been hoisted. DOMContentLoaded fires
+      // after those bottom scripts have run, so $ is there inside the callback.
+      document.addEventListener('DOMContentLoaded', function() {
         $('#theme-toggle').on('click', function() {
           setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
         });

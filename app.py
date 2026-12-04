@@ -63,9 +63,13 @@ def snapshot_games():
 def preview(template_name, script_name):
 	"""Render a GAS host template for a plain browser load.
 
-	The host templates list their script in <head> (it only runs there after the GAS
-	recombine reorders things). For a straight browser load, move it to the bottom so
-	jQuery/Bootstrap load first, and inject the mock backend just before it.
+	The page script stays exactly where the template puts it — in <head>, which is
+	where the deployed GAS file has it too. This used to move it to the bottom "so
+	jQuery loads first", and that is precisely what hid a page-breaking bug: a
+	top-level $() in a file parsed in <head> throws in the real deployment and
+	could not throw here. The preview is only worth having if it fails the same way
+	production does, so the only thing injected is the mock bridge, immediately
+	before the script that uses it.
 	"""
 	html = Path(app.root_path, "templates", template_name).read_text(encoding="utf-8")
 	html = html.replace("../static/", "/static/")
@@ -78,12 +82,13 @@ def preview(template_name, script_name):
 		'<head>\n    <meta name="viewport" content="width=device-width, initial-scale=1">',
 		1,
 	)
-	html = html.replace('<script src="/static/%s"></script>' % script_name, "", 1)
+	page_script = '<script src="/static/%s"></script>' % script_name
+	if page_script not in html:
+		raise RuntimeError("%s: cannot find %s — has the template changed?"
+		                   % (template_name, page_script))
 	html = html.replace(
-		'<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>',
-		'<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>\n'
-		'    <script src="/static/dev-mock.js"></script>\n'
-		'    <script src="/static/%s"></script>' % script_name,
+		page_script,
+		'<script src="/static/dev-mock.js"></script>\n    ' + page_script,
 		1,
 	)
 	return html
